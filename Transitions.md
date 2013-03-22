@@ -1,44 +1,45 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Core]] ▸ **Transitions**
 
-A transition is a special type of [[selection|Selections]] where the operators apply smoothly over time rather than instantaneously. You derive a transition from a selection using the [[transition|Selections#wiki-transition]] operator. While transitions generally support the same operators as selections (such as [attr](Transitions#wiki-attr) and [style](Transitions#wiki-style)), not all operators are supported; for example, you must append elements before a transition starts. A [remove](Transitions#wiki-remove) operator is provided for convenient removal of elements when the transition ends.
+트랜지션은 연산자를 즉시 적용하지 않고 부드럽게 시간을 두고 적용하는 특수한 타입의 [[selection|Selections]]이다. [[transition|Selections#wiki-transition]] 연산자를 사용해서 선택물에서 트랜지션을 끌어낸다. 트랜지션은 전부는 아니지만 일반적으로 [attr](Transitions#wiki-attr)와 [style](Transitions#wiki-style)같은 선택물의 연산자를 지원한다. 사용 예를 들면, 트랜지션을 시작하기전에는 문서요소를 추가해야하고, [remove](Transitions#wiki-remove) 연산자로 트랜지션이 끝난후에 문서요소를 제거할 수 있다. 
 
-Transitions may have per-element delays and durations, computed using functions of data similar to other operators. This makes it easy to stagger a transition for different elements, either based on data or index. For example, you can sort elements and then stagger the transition for better perception of element reordering during the transition. For more details on these techniques, see [["Animated Transitions in Statistical Data Graphics"|http://vis.berkeley.edu/papers/animated_transitions/]] by Heer & Robertson.
+트랜지션은 다른 연산자와 비슷하게 연산된 데이터의 함수들을 사용해서 문서요소 별로 지연(delay)과 지속(duration)을 갖고 있을 수 있다. 이를 통해서 데이터나 색인값 중 하나를 기반으로 각 문서요소에서 트랜지션 적용의 시차를 쉽게 둘 수 있다. 예를 들어, 문서요소를 정렬한 후에 트랜지션 중에 문서요소가 재 정렬되는 걸 인지하기 쉽게하기 위해서 트랜지션에 시차를 둘 수 있다.이 기법의 보다 자세한 내용은 Heer와 Robertson의 [["Animated Transitions in Statistical Data Graphics"|http://vis.berkeley.edu/papers/animated_transitions/]]를 참고하라. 
 
-D3 has many built-in interpolators to simplify the transitioning of arbitrary values. For instance, you can transition from the font string "500 12px sans-serif" to "300 42px sans-serif", and D3 will find the numbers embedded within the string, interpolating both font size and weight automatically. You can even interpolate arbitrary nested objects and arrays or SVG path data. D3 allows custom interpolators should you find the built-in ones insufficient, using the [attrTween](Transitions#wiki-attrTween) and [styleTween](Transitions#wiki-styleTween) operators. D3's interpolators provide the basis for [[scales|Scales]] and can be used outside of transitions; an interpolator is a function that maps a parametric value *t* in the domain [0,1] to a color, number or arbitrary value.
+D3는 임의의 값을 간단한 트랜지셔닝하기 위한 빌트인 interpolator를 많이 갖고 있다. 예를 들어 폰트 문자열 "500 12px sans-serif"을 "300 42px sans-serif"로 트랜지션을 시도하면 D3는 폰트 크기와 높이를 보간(interpolate)할 숫자를 문자열에서 자동으로 찾는다. 임의의 중첩 객체와 배열, SVG path 데이터도 값 사이를 보간할 수 있다. [attrTween](Transitions#wiki-attrTween)과 [styleTween](Transitions#wiki-styleTween)를 사용해서 빌트인 되어있지 않은 커스텀 interpolator를 만들 수 있다. D3의 interpolator는 [[scales|Scales]]를 위한 기준을 제공하며 interpolator가 칼라, 숫자, 어떤 임의의 값과 [0,1] 범위내의 t를 매핑하는 함수이므로 트랜지션가 아니고도 사용할 수 있다. 
 
-Only one transition may be *active* on a given element at a given time. However, multiple transitions may be *scheduled* on the same element; provided they are staggered in time, each transition will run in sequence. If a newer transition runs on a given element, it implicitly cancels any older transitions, including any that were scheduled but not yet run. This allows new transitions, such as those in response to a new user event, to supersede older transitions even if those older transitions are staged or have staggered delays. Multi-stage transitions (transitions that are created during the "end" event of an earlier transition) are considered the same "age" as the original transition; internally this is tracked by monotonically-increasing unique IDs which are inherited when multi-stage transitions are created.
+주어진 문서요소에서는 한 순간에 한 트랜지션만 *활성화* 된다. 하지만, 동일 문서요소에서 여러 트랜지션이 *스케줄링* 될 수는 있다. 주어진 시간내에 시차를 두고 제공되는 동일 문서요소에서 각 트랜지션이 순서대로 동작한다. 새로운 트랜지션이 주어진 문서요소에서 실행되면 이전 트랜지션들은 스케줄링된 아직 실행되지 않은 트랜지션까지 모두 바로 취소된다. 이를 통해서 이전 트랜지션이 동작 중이거나 시차를 두고 지연 되어있더라도 사용자 이벤트 응답같은 새로운 트랜지션으로 대체할 수 있다. 
+여러단계의 트랜지션(이전 단계의 트랜지션의 "end"이벤트에서 생성된 트랜지션)는 동일 "세대"로 여겨진다. 여기서 "세대"란 여러단계의 트랜지션이 생성될 때 내부적으로 상속되는 단순증가형 유일 ID로 추적하는 오리지널 트랜지션과 같은 "세대"임을 의미한다.
 
-For more on transitions, read the [Working with Transitions](http://bost.ocks.org/mike/transition/) tutorial.
+트랜지션에 대한 더 자세한 내용은 튜토리얼  [Working with Transitions](http://bost.ocks.org/mike/transition/)를 참고하라. 
 
 ## Starting Transitions
 
-Transitions are created using the [[transition|Selections#wiki-transition]] operator on a selection. Transitions start automatically upon creation after a delay which defaults to zero; however, note that a zero-delay transition actually starts after a minimal (~17ms) delay, pending the first timer callback. Transitions have a default duration of 250ms.
+트랜지션은 선택물에서 [[transition|Selections#wiki-transition]]를 사용해서 생성한다. 트랜지션은 기본값이 0(zero)인 지연값(delay) 이후에 자동으로 시작한다. 하지만, 지연값이 0인 트랜지션은 실제로는 첫 타이머 콜백 대기를 위한 약간의 지연(~17ms) 후 시작한다. 트랜지션 지속시간의 기본값은 250ms이다. 
 
 <a name="d3_transition" href="#wiki-d3_transition">#</a> d3.<b>transition</b>([<i>selection</i>])
 
-Create an animated transition. This is equivalent to `d3.select(document).transition()`. This method is used rarely, as it is typically easier to derive a transition from an existing selection, rather than deriving a selection from an existing transition.
+애니메이션 되는 트랜지션을 생성하며 `d3.select(document).transition()`와 같다. 이 메서드는 트랜지션에서 선택물을 얻는게 아니라, 선택물에서 트랜지션을 얻으므로 잘 사용하지 않는다. 
 
-When called with an optional *selection*, this method typically returns the specified selection; i.e., it is a no-op. However, within the context of [transition.each](#wiki-each), this method will create a new transition for the specified selection that inherits the delay, duration and other properties of the parent transition. This is useful for implementing [reusable components](http://bost.ocks.org/mike/chart/) that can be called either on selections or on transitions, in the latter case supporting deriving concurrent transitions. An example of this is D3’s [axis component](SVG-Axes).
+이 메서드에 *selction* 인자를 넘겨서 호출할 때는 지정한 선택물을 반환한다. 즉, 내부에서 별도 조작이 없는 함수다. 그러나  [transition.each](#wiki-each)의 컨텍스트에서는 이 메서드가 지정한 선택물을 위한 새로운 트랜지션을 생성한다. 그 선택물은 부모 트랜지션의 지연시간과 지속시간, 다른 프로퍼티를 상속한다. 이는 동시에 일어나는 트랜지션을 지원해야 하는 상황에서 [재사용할 수 있는 컴포넌트](http://bost.ocks.org/mike/chart/)를 구현할때 유용하다. 재사용할 수 있는 컴포넌트는 선택물이나 트랜지션에서 호출될 수 있다. D3에서 [axis component](SVG-Axes)가 그 예다. 
 
 <a name="delay" href="Transitions#wiki-delay">#</a> transition.<b>delay</b>(<i>delay</i>)
 
-Specifies the transition *delay* in milliseconds. If *delay* is a constant, then all elements are given the same delay; otherwise, if *delay* is a function, then the function is evaluated for each selected element (in order), being passed the current datum `d` and the current index `i`, with the `this` context as the current DOM element. The function's return value is then used to set each element's delay. The default delay is 0.
+밀리초로 트랜지션 *지연시간* 을 지정한다. *delay* 인자가 상수면 모든 문서요소는 같은 지연시간을 갖지만 *delay* 가 함수면 그 함수는 선택한 각 문서요소에서 순서대로 동작한다. 전달인자는 데이텀 `d`, 색인값 `i`이고 `this` 컨텍스트는 해당 DOM 문서요소다. 함수의 반환값은 각 문서요소의 지연시간을 지정하는데 사용된다. 기본지연값은 0이다. 
 
-Setting the delay to be a multiple of the index `i` is a convenient way to stagger transitions for elements. For example, if you used a fixed duration of *duration*, and have *n* elements in the current selection, you can stagger the transition over 2 \* *duration* by saying:
+문서요소의 트랜지션에 시간차를 두기 위해서는 색인값 `i`를 곱해서 지연시간을 세팅하는 간편한 방법이 있다. 예를 들며, 지속시간 *duration* 이 고정되어있고 해당 선택물에 *n* 개의 문서요소가 있다면, 2 \* *duration* 동안 순차적으로 트랜지션을 동작할 수 있다. 
 
 ```javascript
 .delay(function(d, i) { return i / n * duration; })
 ```
 
-You may also compute the delay as a function of the data, thereby creating a data-driven animation.
+데이터를 이용한 함수로 지연시간을 계산할 수도 있다. 그렇게 해서 데이터 중심의 애니메이션을 생성할 수 있다. 
 
 <a name="duration" href="Transitions#wiki-duration">#</a> transition.<b>duration</b>(<i>duration</i>)
 
-Specifies per-element *duration* in milliseconds. If *duration* is a constant, then all elements are given the same duration; otherwise, if *duration* is a function, then the function is evaluated for each selected element (in order), being passed the current datum `d` and the current index `i`, with the `this` context as the current DOM element. The function's return value is then used to set each element's duration. The default duration is 250ms.
+밀리초로 문서요소당 지속시간을 지정한다. *duration* 이 상우이면 모든 문서요소는 같은 지속시간을 갖지만 *duration* 이 함수면 선택한 각 문서요소에서 순서대로 동작한다. 전달인자는 데이텀 `d`, 색인값 `i`이고 `this` 컨텍스트는 해당 DOM 문서요소다. 함수의 반환값은 각 문서요소의 지속시간을 지정하는데 사용된다. 기본 지속시간 값은 250ms이다. 
 
 <a name="ease" href="Transitions#wiki-ease">#</a> transition.<b>ease</b>(<i>value</i>[, <i>arguments</i>])
 
-Specifies the transition [[easing function|http://www.robertpenner.com/easing/]]. If *value* is a function, it is used to ease the current parametric timing value *t* in the range [0,1]; otherwise, *value* is assumed to be a string and the arguments are passed to the [d3.ease](Transitions#wiki-d3_ease) method to generate an easing function. The default easing function is "cubic-in-out". Note that it is not possible to customize the easing function per-element or per-attribute; however, if you use the "linear" easing function, you can apply custom easing inside your interpolator using [attrTween](Transitions#wiki-attrTween) or [styleTween](Transitions#wiki-styleTween).
+트랜지션 [[이징(easing) 함수|http://www.robertpenner.com/easing/]]를 지정한다. 인자 *value* 가 함수이면 그 함수를 범위 [0,1]에서 해당 파라미터 타이밍 값 *t* 를 이징하는데 사용한다. 함수가 아니면 *value* 은 문자열로 가정하고 *arguments* 는 이징함수를 생성하기위해서 [d3.ease](Transitions#wiki-d3_ease) 메서드로 전달된다. 기본 이징 함수는 "cubic-in-out"이다. 이 메서드로 문서요소나 속성 별로 커스텀 이징 함수를 만드는건 불가능하다. 하지만 "선형(linear)" 이징 함수를 사용한다면 [attrTween](Transitions#wiki-attrTween)나 [styleTween](Transitions#wiki-styleTween)를 사용하는 사용자 interpolator에서 커스텀 이징을 적용할 수 있다. 
 
 ## Operating on Transitions
 
@@ -46,15 +47,16 @@ Specifies the transition [[easing function|http://www.robertpenner.com/easing/]]
 
 <a name="attr" href="Transitions#wiki-attr">#</a> transition.<b>attr</b>(<i>name</i>, <i>value</i>)
 
-Transitions the value of the attribute with the specified *name* to the specified *value*. The starting value of the transition is the current attribute value, and the ending value is the specified *value*.  If *value* is a constant, then all elements are transitioned to the same attribute value; otherwise, if *value* is a function, then the function is evaluated for each selected element (in order), being passed the current datum `d` and the current index `i`, with the `this` context as the current DOM element. The function's return value is then used to transition each element's attribute. Null values are not supported because the interpolator would be undefined; if you want to remove the attribute after the transition finishes, listen to the [end](Transitions#wiki-each) event.
+속성명이 *name* 인 속성을 값 *value* 으로 변환(transition)한다. 속성의 현재값이 *value* 로 변환되며, *value* 가 상수면 모든 selector들이 동일 값으로 변환하고 함수이면 개별적으로 판단한다. 함수일 때는 전달인자 `d`, `i`를 가진다. 각각 현재 datum과 index이며, 함수 안에서 `this`는 해당 DOM Elmenet이다. 함수의 반환값이 속성의 트랜지션 값으로 사용된다. null은 반환값으로 사용할 수 없다. 트랜지션 종료후 속성 삭제를 원하면 [end](Transitions#wiki-each)이벤트에 리스너를 등록하라.  
 
-An interpolator is selected automatically based on the ending value. If the ending value is a number, the starting value is coerced to a number and [interpolateNumber](Transitions#wiki-d3_interpolateNumber) is used. If the ending value is a string, a check is performed to see if the string represents a color of the form `/^(#|rgb\(|hsl\()/`, or one of the [[CSS named colors|http://www.w3.org/TR/SVG/types.html#ColorKeywords]]; if so, the starting value is coerced to an RGB color and [interpolateRgb](Transitions#wiki-d3_interpolateRgb) is used. Otherwise, [interpolateString](Transitions#wiki-d3_interpolateString) is used, which interpolates numbers embedded within strings.
+사용할 interpolator는 종료값( *value* ) 기반으로 자동으로 선택된다. 종료값이 숫자면 시작값도 숫자로 여기고 [interpolateNumber](Transitions#wiki-d3_interpolateNumber)를 사용한다. 종료값이 문자면 정규식 `/^(#|rgb\(|hsl\()/`를 통해서 색상 값인지, [CSS Name Color](http://www.w3.org/TR/SVG/types.html#ColorKeywords) 인지 확인한다. 만약 맞으면 시작값을 RGB 칼라로 보고 `interpolateRgb`를 사용한다. 둘다 아니면 문자열안에 파뭍힌 숫자들로 보간 작업을 하는 `interpolateString`를 사용한다. 
 
 <a name="attrTween" href="Transitions#wiki-attrTween">#</a> transition.<b>attrTween</b>(<i>name</i>, <i>tween</i>)
 
-Transitions the value of the attribute with the specified *name* according to the specified *tween* function. The starting and ending value of the transition are determined by *tween*; the *tween* function is invoked when the transition starts on each element, being passed the current datum `d`, the current index `i` and the current attribute value `a`, with the `this` context as the current DOM element. The return value of *tween* must be an interpolator: a function that maps a parametric value *t* in the domain [0,1] to a color, number or arbitrary value.
+지정한 *name* 속성값을 *tween* 함수로 트랜지션한다. 트랜지션의 시작과 끝 값은 *tween* 으로 결정되며, *tween* 함수는 트랜지션이 각 요소에서 시작될 때 호출 된다. *tween* 의 인자는 `d`atum, `i`ndex, `a`tribute 이고 `this`는 해당 DOM element이다. 이 함수의 반환값은 반드시 **interpolator**여야 한다. interpolator는 칼라, 숫자 아니면 어떤 임의의 값과 [0,1] 범위내의 `t`를 매핑하는 함수다.
 
-For example, the attr operator is built on top of the attrTween operator. The tween function used by the attr operator depends on whether the end value is a function or a constant. If the end value is a function:
+예를 들면, `attr`는 `attrTween` 기반으로 만들어졌고, 
+attr 연산자는 종료값에 의지해서 tween 를 사용한다. 종료값은 함수일 수도 있고 상수일 수도 있다.  다음은 종료값이 함수인 경우다. 
 
 ```javascript
 function tween(d, i, a) {
@@ -62,7 +64,7 @@ function tween(d, i, a) {
 }
 ```
 
-Otherwise, if the end value is a constant:
+다음은 종료 값이 상수인 경우. 
 
 ```javascript
 function tween(d, i, a) {
@@ -70,21 +72,21 @@ function tween(d, i, a) {
 }
 ```
 
-The attrTween operator is used when you need a custom interpolator, such as one that understands the semantics of SVG path data. One common technique is *dataspace interpolation*, where [interpolateObject](Transitions#wiki-d3_interpolateObject) is used to interpolate two data values, and the result of this interpolation is then used (say, with a [[shape|SVG-Shapes]]) to compute the new attribute value. Use the attr operator for the simpler common case where an interpolator can be automatically derived from the current attribute value to the desired end value.
+`attrTween`는 사용자 정의 interpolater가 필요할 때 사용한다. 이를 위해서는 SVG 패스 데이터의 의미를 이해하는 것이 필요하다. 범용 테크닉중 *dataspace interpolation(데이터 보간법)* 이 있다. [interpolateObject](Transitions#wiki-d3_interpolateObject)는 값 두 개를 보간할 때 사용하는데 보간 결과 값은 속성의 새로운 값을 연산하는데 사용된다([[shape|SVG-Shapes]] 같은). 일반적으로는 이 과정을 자동 처리해주는 `attr`를 사용한다. 
 
 <a name="style" href="Transitions#wiki-style">#</a> transition.<b>style</b>(<i>name</i>, <i>value</i>[, <i>priority</i>])
 
-Transitions the value of the CSS style property with the specified *name* to the specified *value*. An optional *priority* may also be specified, either as null or the string "important" (without the exclamation point). The starting value of the transition is the current computed style property value, and the ending value is the specified *value*.  If *value* is a constant, then all elements are transitioned to the same style property value; otherwise, if *value* is a function, then the function is evaluated for each selected element (in order), being passed the current datum `d` and the current index `i`, with the `this` context as the current DOM element. The function's return value is then used to transition each element's style property. Null values are not supported because the interpolator would be undefined; if you want to remove the style property after the transition finishes, listen to the [end](Transitions#wiki-each) event.
+전달인자인 *name* 과 *value* 로 CSS 스타일 프로퍼티의 값을 트랜지션 한다. *priority* 인자는 옵션 인자로 null이거나 "important" 문자열(느낌표 없음)을 갖는다. 트랜지션 시작값은 연산된 해당 스타일 프로퍼티 값이고, 종료 값은 *value* 로 지정한 값이다. *value* 가 상수일 때는 모든 문서요소가 같은 스타일 프로퍼티로 트랜지션 되고, 함수일 때는 선택된 각 문서요소별로 트랜지션을 순서대로 시작하기위해서 함수를 실행한다. 이때 전달인자는 데이텀 `d`와 해당 색인값 `i`이고 `this` 컨텍스트는 해당 DOM 문서요소다. 함수의 반환값은 각 문서요소의 스타일 프로퍼티 값을 트랜지션 하는데 사용하며 null 값은 지원하지 않는다. 트랜지션이 끝난 후에 스타일 프로퍼티를 제거하고 싶다면, [end](Transitions#wiki-each) 이벤트에 이벤트 리스너를 설정하라. 
 
-An interpolator is selected automatically based on the ending value. If the ending value is a number, the starting value is coerced to a number and [interpolateNumber](Transitions#wiki-d3_interpolateNumber) is used. If the ending value is a string, a check is performed to see if the string represents a color of the form `/^(#|rgb\(|hsl\()/`, or one of the [[CSS named colors|http://www.w3.org/TR/SVG/types.html#ColorKeywords]]; if so, the starting value is coerced to an RGB color and [interpolateRgb](Transitions#wiki-d3_interpolateRgb) is used. Otherwise, [interpolateString](Transitions#wiki-d3_interpolateString) is used, which interpolates numbers embedded within strings.
+interpolator는 종료 값 기반으로 자동으로 선택된다. 종료 값이 숫자면 시작 값도 숫자로 여기고 [interpolateNumber](Transitions#wiki-d3_interpolateNumber)를 사용한다. 종료값이 문자면 정규식 `/^(#|rgb\(|hsl\()/`를 통해서 색상 값인지, [[CSS named colors|http://www.w3.org/TR/SVG/types.html#ColorKeywords]] 인지 확인한다. 만약 맞으면 시작값을 RGB 칼라로 보고 [interpolateRgb](Transitions#wiki-d3_interpolateRgb)를 사용한다. 둘다 아니면 문자열안에 파뭍힌 숫자들로 보간 작업을 하는 [interpolateString](Transitions#wiki-d3_interpolateString)를 사용한다.
 
-Note that the computed starting value may be different than the value that was previously set, particularly if the style property was set using a shorthand property (such as the "font" style, which is shorthand for "font-size", "font-face", etc.).  Moreover, computed dimensions such as "font-size" and "line-height" are always in pixels, so you should specify the ending value in pixels too if appropriate.
+적용된 시작 값은 지정했던 값이 아닐 수도 있다. 특히 스타일 프로퍼티가 축약형 프로퍼를 사용해서 지정했다면 말이다. (예를 들면 "font-size", "font-face"의 축약형은 "font"이다. ) 더군다나 "font-size", "line-height" 같은 계산된 면적은 항상 단위가 픽셀이다. 그래서 적절하게 픽셀로 종료 값을 지정해야 한다. 
 
 <a name="styleTween" href="Transitions#wiki-styleTween">#</a> transition.<b>styleTween</b>(<i>name</i>, <i>tween</i>[, <i>priority</i>])
 
-Transitions the value of the CSS style property with the specified *name* according to the specified *tween* function. An optional *priority* may also be specified, either as null or the string "important" (without the exclamation point). The starting and ending value of the transition are determined by *tween*; the *tween* function is invoked when the transition starts on each element, being passed the current datum `d`, the current index `i` and the current attribute value `a`, with the `this` context as the current DOM element. The return value of *tween* must be an interpolator: a function that maps a parametric value *t* in the domain [0,1] to a color, number or arbitrary value.
+전달인자 *tween* 함수를 따라서 CSS 스타일 프로퍼티 "name"의 값을 트랜지션한다. *priority* 인자는 옵션 인자로 null이거나 "important" 문자열(느낌표 없음)을 갖는다. 트랜지션의 시작과 종료 값은 *tween* 함수로 결정된다. *tween* 함수는 각 문서요소에서 트랜지션이 시자될 때 호출된다. 전달인자는 데이텀 `d`, 색인값 `i`, 해당 속성 값 `a`이고 `'this` 컨텍스트는 해당 DOM 문서요소다. *tween* 함수의 반환 값은 interpolator 여야만 한다. interpolator는 색상, 숫자, 임의의 값과 범위 [0,1]의 파라미터 값 *t* 를 매핑하는 함수다. 
 
-For example, the style operator is built on top of the styleTween operator. The tween function used by the style operator depends on whether the end value is a function or a constant. If the end value is a function:
+예를 들어, `style` 연산자는 이 `styleTween` 연산자로 만들어져있다. style 연산자는 종료값에 의지해서 tween 함수를 사용한다. 종료값은 함수일 수도 있고 상수일 수도 있다. 다음은 종료값이 함수인 경우다.
 
 ```javascript
 function tween(d, i, a) {
@@ -92,7 +94,7 @@ function tween(d, i, a) {
 }
 ```
 
-Otherwise, if the end value is a constant:
+다음은 종료 값이 상수인 경우.
 
 ```javascript
 function tween(d, i, a) {
@@ -100,17 +102,17 @@ function tween(d, i, a) {
 }
 ```
 
-The styleTween operator is used when you need a custom interpolator, such as one that understands the semantics of CSS3 transforms. Use the style operator for the simpler common case where an interpolator can be automatically derived from the current computed style property value to the desired end value.
+styleTween 연산자는 사용자 정의 interpolater가 필요할 때 사용한다. 이를 위해서는 CSS3 트랜지션의 의미를 이해하는 것이 필요하다. 일반적으로는 style 연산자를 사용하는데 이 연산자에는 계산된 해당 스타일 프로퍼티 값을 원하는 종료 값으로 자동으로 바꾸는 interpolator가 있다. 
 
 <a name="text" href="Transitions#wiki-text">#</a> transition.<b>text</b>(<i>value</i>)
 
-The `text` operator is based on the [[textContent|http://www.w3.org/TR/DOM-Level-3-Core/core.html#Node3-textContent]] property; setting the text content will replace any existing child elements.
+`text` 연산자는 [[textContent|http://www.w3.org/TR/DOM-Level-3-Core/core.html#Node3-textContent]] 프로퍼티 기반으로 되어있다. 텍스트 컨텐츠를 지정하면 기존에 있던 하위 문서요소는 교체된다. 
 
-Set the text content to the specified value on all selected elements when the transition starts. If *value* is a constant, then all elements are given the same text content; otherwise, if *value* is a function, then the function is evaluated for each selected element (in order), being passed the current datum `d` and the current index `i`, with the `this` context as the current DOM element. The function's return value is then used to set each element's text content. A null value will clear the content.
+트랜지션이 시작할 때 선택한 모든 문서요소에 지정한 value로 텍스트 컨텐츠를 지정한다. *value* 가 상수이면 모든 문서요소는 같은 텍스트 컨텐츠로 지정하고 함수면 트랜지션에 선택한 개별 문서요소에서 시작할 때 작동한다. 이 함수의 전달함수는 데이텀 `d`, 색인값 `i`이고 `this` 컨텍스트는 해당 DOM 문서요소다. 함수의 반환값은 각 문서요소의 텍스트 컨텐츠로 사용된다. null 값은 모든 컨텐츠를 제거한다. 
 
 <a name="tween" href="Transitions#wiki-tween">#</a> transition.<b>tween</b>(<i>name</i>, <i>factory</i>)
 
-Registers a custom tween for the specified *name*. When the transition starts, the specified *factory* function will be invoked for each selected element in the transition, so as to compute the tween function. If the factory returns null, then the tween is not run on the selected element. This method is used internally by the [attr](#wiki-attr) and [style](#wiki-style) tweens, and can be used to interpolate other document content. For example, to interpolate text content:
+전달인자 *name* 으로 사용자 tween을 등록한다. 트랜지션이 시작할 때 전달인자 *factory* 함수는 tween 함수를 산출하기위해서 트랜지션에서 선택한 각 문서요소에서 호출된다. factory가 null를 반환하면 tween은 선택한 문서요소에서 동작하지 않는다. 이 메서드는 [attr](#wiki-attr)과 [style](#wiki-style) tween에서 내부적으로 사용되고 다른 문서 컨텐츠를 보간(interpolate)하기 위해서 사용될 수 있다. 예를 들면, 다음은 텍스트 컨텍트를 보간한다. 
 
 ```javascript
 selection.transition().tween("text", function() {
@@ -121,77 +123,55 @@ selection.transition().tween("text", function() {
 });
 ```
 
-Tweens are typically written as reusable functions (say, closures) rather than the above example which hard-codes the transition to "yellow". See D3's source for inspiration.
+tween은 일반적으로 트랜지션을 "yellow"로 하드코딩한 위의 예제같은 방식이 아닌 재사용 가능한 함수(클로저라 부른다.)로 작성된다.  참고하려면 D3를 소스를 참고하라. 
 
 <a name="remove" href="Transitions#wiki-remove">#</a> transition.<b>remove</b>()
 
-Remove the selected elements at the end of a transition. If a newer transition is scheduled on any of the selected elements, these elements will not be removed; however, the "end" event will still be dispatched.
+트랜지션이 끝났을 때 선택한 문서요소를 제거한다. 하지만 새로운 트랜지션이 선택된 문서요소에 스케줄되어 있으면, 그 문서요소는 제거하지 않고, "end" 이벤트는 여전히 발생한다.
 
 ### Subtransitions
 
-Transitions may be derived from existing transitions, in a similar manner to subselections. Subtransitions inherit easing, duration and delay from the parent transition.
+트랜지션은 이미 존재하는 트랜지션에서 일어날 수도 있다. 하위선택물과 비슷한 형태다. 하위트랜지션은 부모 트랜지션에서 이징, 지연시간, 지속시간을 상속한다. 
 
 <a name="select" href="Transitions#wiki-select">#</a> transition.<b>select</b>(<i>selector</i>)
 
-For each element in the current transition, selects the first descendant element that matches the specified *selector* string. If no element matches the specified selector for the current element, the element at the current index will be null in the returned selection; operators (with the exception of [data](Transitions#wiki-data)) automatically skip null elements, thereby preserving the index of the existing selection. If the current element has associated data, this data is inherited by the returned subselection, and automatically bound to the newly selected elements. If multiple elements match the selector, only the first matching element in document traversal order will be selected.
+현재 트랜지션에서 각 문서요소에 대해 *selector* 문자열에 해당하는 첫번째 자손 문서요소를 선택한다. 해당 문서요소에 해당하는 문서요소가 없다면, 반환되는 해당 색인값의 문서요소는 null이다. [data](Transitions#wiki-data)를 제외한 연산자들은 null 문서요소를 자동으로 무시한다. 그렇게 함으로써 기존 선택물의 색인값을 유지할 수 있다. 해당 문서요소가 관련된 데이터가 있다면 그 데이터는 반환되는 하위선택물로 상속된다. 그리고 새롭게 선택된 문서요소와 자동으로 엮인다. 셀렉터에 해당하는 문서요소가 여러개면 문서 문서상 첫번째 문서요소만 선택된다. 
 
-This method is approximately equivalent to:
+이 메서드는 다음과 거의 비슷하다. 
 
 ```javascript
 selection.select(selector).transition()
 ```
 
-where *selection* is the current transition's underlying selection. In addition, the returned new transition inherits easing, duration and delay from the current transition.
+*selection* 이 현재 트랜지션 아래의 선택물이고 그러면 반환되는 새로운 트랜지션은 해당 트랜지션의 이징, 지연시간, 지속시간을 상속한다. 
 
 <a name="selectAll" href="Transitions#wiki-selectAll">#</a> transition.<b>selectAll</b>(<i>selector</i>)
 
-For each element in the current transition, selects descendant elements that match the specified *selector* string. The returned selection is grouped by the ancestor node in the current selection. If no element matches the specified selector for the current element, the group at the current index will be empty in the returned selection. The subselection does not inherit data from the current selection; however, if data was previously bound to the selected elements, that data will be available to operators.
+현재 트랜지션의 각 문서요소에서 *selector* 문자열에 해당하는 자손 문서요소들을 선택한다. 해당 선택물의 조상 노드로 그룹핑된 선택물을 반환한다. 해당 문서요소에서 셀렉터에 해당하는 문서요소가 없으면 반환 선택물에서 해당 색인값의 그룹은 빈 상태가 된다. 하위선택물은 해당 선택물에서 데이터를 상속하지 않는다. 하지만 데이터가 사전에 선택된 문서요소와 엮였다면 그 데이터는 제어할 수 있다. 
 
-This method is approximately equivalent to:
+이 메서드는 다음과 거의 비슷한다.
 
 ```javascript
 selection.selectAll(selector).transition()
 ```
 
-where *selection* is the current transition's underlying selection. In addition, the returned new transition inherits easing, duration and delay from the current transition. The duration and delay for each subelement is inherited from the duration and delay of the parent element in the current transition.
-
-<a name="filter" href="#wiki-filter">#</a> transition.<b>filter</b>(<i>selector</i>)
-
-Filters the transition, returning a new transition that contains only the elements for which the specified *selector* is true. The *selector* may be specified either as a function or as a selector string, such as ".foo". As with other operators, the function is passed the current datum `d` and index `i`, with the `this` context as the current DOM element. Like the built-in array [[filter|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Array/Filter]] method, the returned selection *does not* preserve the index of the original selection; it returns a copy with elements removed. If you want to preserve the index, use [select](#wiki-select) instead. For example, to select every other element:
-
-```javascript
-var odds = transition.select(function(d, i) { return i & 1 ? this : null; });
-```
-
-Equivalently, using a filter function:
-
-```javascript
-var odds = transition.filter(function(d, i) { return i & 1; });
-```
-
-Or a filter selector:
-
-```javascript
-var odds = transition.filter(":nth-child(odd)");
-```
-
-Thus, you can use either select or filter to apply tweens to a subset of elements.
+*selection* 은 현재 트랜지션의 하위 선택물이고 그러면 반환되는 새로운 트랜지션은 해당 트랜지션의 이징(easing), 지연시간, 지속시간을 상속한다.  각 하위 문서요소의 지속시간과 지연시간은 해당 트랜지션에서 부모 문서요소의 지속시간과 지연시간을 상속한다. 
 
 <a name="transition" href="Transitions#wiki-transition">#</a> transition.<b>transition</b>()
 
-Creates a new transition on the same selected elements that starts with this transition ends. The new transition inherits this transition’s duration and easing. This can be used to define [chained transitions](http://bl.ocks.org/4341417) without needing to listen for "end" events.
+동일한 문서요소에서 상위 트랜지션의 지연시간과 지속시간을 상속한 신규 트랜지션을 생성한다. 프로퍼티들에서 각각 이징(easing)을 적용한 동시적용되는 트랜지션 생성에 사용하거나 지연시간 지속시간만 달리해서 트랜지션을 덥어쓸 때 사용할 수 있다. 또한 현재 트랜지션의 종료 시점에 반환되는 트랜지션의 지연시간을 지정함으로써 트랜지션의 순서를 정의하는데 사용할 수도 있다. 
 
 ### Control
 
 <a name="each" href="Transitions#wiki-each">#</a> transition.<b>each</b>([<i>type</i>, ]<i>listener</i>)
 
-If <i>type</i> is specified, adds a listener for transition events, supporting both "start" and "end" events. The listener will be invoked for each individual element in the transition, even if the transition has a constant delay and duration. The start event can be used to trigger an instantaneous change as each element starts to transition. The end event can be used to initiate multi-stage transitions by selecting the current element, `this`, and deriving a new transition. Any transitions created during the end event will inherit the current transition ID, and thus will not override a newer transition that was previously scheduled.
+전달인자 *type* 을 넘기면 트랜지션 이벤트를 위한 리스너를 추가한다. "start", "end"이벤트도 여기에 포함된다. 이렇게 추가한 이벤트 리스너는 트랜지션 안에서 지연시간과 지속시간이 반복되더라도 개별 문서요소별로 호출된다. start 이벤트를 개별 문서요소가 트랜지션 시작 같은 즉각적인 변화를 일으키기위해서 사용될 수 있다. end 이벤트는 해당 문서요소 `this`를 선택하고 새 트랜지션을 이끌어는 과정을 통해서 다단계 트랜지션을 일으키기위해서 사용할 수 있다. end 이벤트에서 생성된 모든 트랜지션은 현재 트랜지션 ID를 상속한다. 이를 통해서 이미 예약된 신규 트랜지션을 덥어쓰는일을 방지한다. 
 
-If <i>type</i> is not specified, behaves the same as [selection.each](Selections#wiki-each).
+*type* 이 없으면 [selection.each](Selections#wiki-each)와 동일하게 동작한다. 
 
 <a name="call" href="Transitions#wiki-call">#</a> transition.<b>call</b>(<i>function</i>[, <i>arguments…</i>])
 
-Invokes the specified *function* once, passing in the current transition along with any optional *arguments*. The call operator always returns the current transition, regardless of the return value of the specified function. The call operator is identical to invoking a function by hand; but it makes it easier to use method chaining. For example, say we want to set a number of attributes the same way in a number of different places. So we take the code and wrap it in a reusable function:
+현재 트랜지션에서 옵션 인자 *arguments* 와 함께 *function* 를 한번 호출한다. call 연산자는 함수가 반환하는 값과 관계없이 항상 현재 트랜지션을 반환한다. call 연산자는 수동으로 함수를 호출하는 경우와 동작이 동일하지만 메서드 체인을 적용하기 쉽다는 장점이 있다. 예를 들어 각기 다른 곳에서 같은 방법으로 속성을 지정하려 한다고 하면 다음 같은 재사용 가능한 함수를 만든다. 
 
 ```javascript
 function foo(transition) {
@@ -201,87 +181,93 @@ function foo(transition) {
 }
 ```
 
-Now, we can say this:
+이걸 이렇게 부를 수도 있지만,
 
 ```javascript
 foo(d3.selectAll("div").transition())
 ```
 
-Or equivalently:
+이렇게 해도 같다. 
 
 ```javascript
 d3.selectAll("div").transition().call(foo);
 ```
 
-In many cases, it is possible to call the same function *foo* on both transitions and selections, due to identical methods on both selections and transitions! The `this` context of the called function is also the current transition. This is slightly redundant with the first argument, which we might fix in the future.
+대부분은 트랜지션과 선택물에서 모두 동일한 함수 *foo* 를 호출할 수 있는데, 이는 선택물와 트랜지션이 동일 메서드를 바라보기 때문이며 이경우, 호출된 함수의 `this` 컨텍스트도 현재 트랜지션이다. 이 연산자와 첫 번째 전달인자는 불필요한 면이 좀 있어서 차후에 개선될 지도 모른다.
 
 ## Easing
 
 <a name="d3_ease" href="Transitions#wiki-d3_ease">#</a> d3.<b>ease</b>(<i>type</i>[, <i>arguments…</i>])
 
-Returns a built-in easing function of the specified *type*, with any optional *arguments*. An easing function takes the current parameterized time value *t* in the domain [0,1], and maps it to another value in a similar range; it is typically used to set transition [easing](Transitions#wiki-ease). The following easing types are supported:
+옵션 인자 *arguments* 를 가지고 지정한 *type* 의 내장 이징(easing) 함수를 반환한다. 이징 함수는 범위 [0,1] 내에서 파라미터 타임 값 *t* 를 취하고 이를 유사한 범위를 가진 다른값과 매핑한다. 일반적으로 트랜지션 [easing](Transitions#wiki-ease)를 지정할 때 사용한다. 다음 타입의 이징을 지원한다. 
 
-* linear - the identity function, *t*.
-* poly(k) - raises *t* to the specified power *k* (e.g., 3).
-* quad - equivalent to poly(2).
-* cubic - equivalent to poly(3).
-* sin - applies the trigonometric function *sin*.
-* exp - raises 2 to a power based on *t*.
-* circle - the quarter circle.
-* elastic(a, p) - simulates an elastic band; may extend slightly beyond 0 and 1.
+* linear - the identity function, *t*. 독자적 함수. 
+* poly(k) - raises *t* to the specified power *k* (e.g., 3). *t* 를 *k* 만큼 거듭제곱 해서 증가시킨다. 
+* quad - equivalent to poly(2). poly(2)와 동일
+* cubic - equivalent to poly(3). poly(3)와 동일
+* sin - applies the trigonometric function *sin*. 삼각함수 *sin* 를 적용. 
+* exp - raises 2 to a power based on *t*. *t* 에 기초해서 2를 거듭제곱으로 증가한다. 
+* circle - the quarter circle. 1/4의 호
+* elastic(a, p) - simulates an elastic band; may extend slightly beyond 0 and 1. 
 * back(s) - simulates backing into a parking space.
 * bounce - simulates a bouncy collision.
 
-These built-in types may be extended using a variety of modes:
+이런 내장 타입들은 다음 모드를 사용해서 확장될 수 있다. 
 
-* in - the identity function.
-* out - reverses the easing direction to [1,0].
-* in-out - copies and mirrors the easing function from [0,.5] and [.5,1].
-* out-in - copies and mirrors the easing function from [1,.5] and [.5,0].
+* in - the identity function. 독자적인 함수. 
+* out - reverses the easing direction to [1,0]. [1.0]으로 이징 방향 변경. 
+* in-out - copies and mirrors the easing function from [0,.5] and [.5,1]. [0,.5]와 [.5,1]에서 이징 함수를 복제하고 밀러링한다. 
+* out-in - copies and mirrors the easing function from [1,.5] and [.5,0]. [1,.5]과 [.5,0]에서 이징 함수를 복제하고 밀러링한다. 
 
-The default easing function is "cubic-in-out" which provides suitable [[slow-in slow-out|http://en.wikipedia.org/wiki/12_basic_principles_of_animation#Slow_in_and_slow_out]] animation.
+기본 이징 함수는 적당한 [[slow-in slow-out|http://en.wikipedia.org/wiki/12_basic_principles_of_animation#Slow_in_and_slow_out]] 애니메이션을 지원하는   "cubic-in-out" 이다.
 
 <a name="_ease" href="Transitions#wiki-_ease">#</a> <b>ease</b>(<i>t</i>)
 
-Given a parametric time *t* in the range [0,1], returns the eased time. The returned value is typically in the range [0,1] as well, but may extend slightly beyond this range for certain easing functions, such as "elastic".
+범위 [0,1] 안에서 파라미터 타임 *t* 를 인자로 주면 이징된 타임을 반환한다. 반환된 값도 일반적으로 범위 [0,1]안에 있다. 하지만 "elastic" 처럼 
+ 명확한 이징 함수의 범위를 약간 넘을 수도 있다. 
 
 ## Timers
 
-D3 internally maintains an efficient timer queue so that thousands of timers can be processed concurrently with minimal overhead; in addition, this timer queue guarantees consistent timing of animations when concurrent or staged transitions are scheduled. If your browser supports it, the timer queue will use [[requestAnimationFrame|http://paulirish.com/2011/requestanimationframe-for-smart-animating/]] for fluid and efficient animation. The timer queue is also smart about using setTimeout when there is a long delay before the next scheduled event.
+D3는 수천개의 타이머를 최소한의 오버헤드로 동시에 처리할 수 있는 고효율의 타이머 큐를 내부에서 유지한다. 또한 이 타이머 큐는 트랜지션이 동시에 일어나거나 순차적으로 일어나도록 스케줄 되었을 때 애니메이션 타이밍이 일관되도록 보장해준다. 브라우저가 지원한다면 타이머 큐는 유연하면서 효율적인 애니메이션을 위해서 [[requestAnimationFrame|http://paulirish.com/2011/requestanimationframe-for-smart-animating/]]를 사용한다. 뿐만아니라 타이머 큐는 다음 이벤트 발생과의 간격이 길 경우에도 setTimeout에 비해서 현명하게 동작한다. 
 
 <a name="d3_timer" href="Transitions#wiki-d3_timer">#</a> d3.<b>timer</b>(<i>function</i>, [<i>delay</i>, [<i>mark</i>]])
 
-Start a custom animation timer, invoking the specified *function* repeatedly until it returns true. There is no way to cancel the timer after it starts, so make sure your timer function returns true when done!
+사용자 정의 애니메이션 타이머를 시작한다. 이 타이머는 전달인자 *function* 이 true를 반환할 때 까지 반복적으로 계속 함수를 호출한다. 타이머를 시작하면 취소할 방법이 없으므로 동작이 끝나면 타이머 함수가 반드시 true를 반환해야 한다. 
 
-The optional numeric *delay* [unit: integer, millisecond] may be specified when the given *function* should only start to be invoked after *delay* milliseconds have expired after the specified *mark* timestamp [unit: integer, milliseconds since epoch]. When *mark* is omitted, [Date.now()](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Date/now) is assumed instead. Otherwise, you may use [Date.getTime](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Date/getTime) to convert your Date object to a suitable *mark* timestamp.
+정해진 타임스템프 *mark* 에서부터 *delay* 밀리초 이후에 주어진 함수 *function* 를 호출해야만 한다면 옵션 전달인자 *delay* 를 사용한다. *delay* 를 밀리초를 나타내는 정수고 *mark* 는 특정시점 이후를 밀리초로 나타낸 타임스템프 정수다. *mark* 를 생략하면 [Date.now()](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Date/now)라 가정하며, 적절한 타임스템프를 위한 data 객체 변환을 위해 [Date.getTime](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Date/getTime)를 사용할 수도 있다. 
 
-You may use *delay* and *mark* to specify relative and absolute moments in time when the *function* should start being invoked, e.g. a calendar-based event might be coded as
+*function* 이 호출되야 하는 시점이 특정 시점에서 상대적이도록 지정하기 위해서 *delay* 와 *mark* 를 사용할 수 있다.  예를 들면, 날짜기반의 약속은 다음 코드처럼 할 수 있다. 
+
 ```
 var appointment = new Date(2012, 09, 29, 14, 0, 0); // @ 29/sep/2012, 1400 hours
 ...
-// flash appointment on screen when it's due in 4 hours or less: note that negative (delay) is okay!
+// 네시간 혹은 그 전에 화면에 약속을 환기시킨다. delay에는 음수도 쓸 수 있다!
 d3.timer(flash_appointments_due, -4 * 3600 * 1000, appointment);
 ```
 
 <a name="d3_timer_flush" href="Transitions#wiki-d3_timer_flush">#</a> d3.timer.<b>flush</b>()
 
-Immediately execute any zero-delay timers. Normally, zero-delay transitions are executed after an instantaneous delay (<10ms). This can cause a brief flicker if the browser renders the page twice: once at the end of the first event loop, then again immediately on the first timer callback. By flushing the timer queue at the end of the first event loop, you can run any zero-delay transitions immediately and avoid the flicker.
+타이머를 지연없이 즉시 실행한다. 일반적으로 '지연없는' 트랜지션은 약간의 지연(10ms 미만) 후 실행된다. 이는 브라우저가 페이지를 두 번 랜더링 할 때 살짝 깜박이는 원인이 된다. 두번의 랜더링은 첫 번째 이벤트 루프가 끝났을 때 한 번 일어나고 나서 첫 타이머 콜백에서 바로 다시 일어난다. 만료된 타이머를 첫 번째 이벤트 루프의 종료 지점에 큐로 쌓아서 지연없는 트랜지션을 바로 실행하고 깜박임을 피할 수 있다. 
 
 ## Interpolation
 
-D3 has many built-in interpolators to simplify the transitioning of arbitrary values; an interpolator is a function that maps a parametric value *t* in the domain [0,1] to a color, number or arbitrary value.
+
+> 옮긴이: Interpolation은 두 값 사이를 등간격의 값들로 매꾸는 보간을 뜻한다. interpolator는 그 역활을 하는 함수로 굳이 옮기면 '보간자'이지만 잘 와닫지 않는건 동일하기에 그냥 외래어 '인터폴레이터'로 표기한다. 
+
+
+D3는 임의 값들을 간단히 보간(interpolate)하기 위한 많은 종류의 인터폴레이터(interpolator)를 내장하고 있다. 인터폴레이터는 정의역 범위가 [0,1]인 파라미터 값 *t* 를 색상, 숫자, 임의 값과 매핑한 함수다. 
 
 <a name="d3_interpolate" href="Transitions#wiki-d3_interpolate">#</a> d3.<b>interpolate</b>(<i>a</i>, <i>b</i>)
 
-Returns the default interpolator between the two values *a* and *b*. The type of interpolator is based on the type of the end value *b*. If *b* is a number, *a* is coerced to a number and [interpolateNumber](Transitions#wiki-d3_interpolateNumber) is used. If *b* is a string, a check is performed to see if *b* represents a color of the form `/^(#|rgb\(|hsl\()/`, or one of the [[CSS named colors|http://www.w3.org/TR/SVG/types.html#ColorKeywords]]; if *b* is a color, *a* is coerced to an RGB color and [interpolateRgb](Transitions#wiki-d3_interpolateRgb) is used. Otherwise, [interpolateString](Transitions#wiki-d3_interpolateString) is used, which interpolates numbers embedded within strings. The behavior of this default interpolator may be extended to support additional types by pushing custom interpolators onto the [d3.interpolators](Transitions#wiki-d3_interpolators) array.
+*a* , *b* 두 값 사이의 기본 인터폴레이터를 반환한다. 인터폴레이터의 타입은 종료값 *b* 에 기반한다. *b* 가 숫자면, *a* 를 숫자로 판단하고 [interpolateNumber](Transitions#wiki-d3_interpolateNumber)를 사용한다. *b* 가 문자열이면, `/^(#|rgb\(|hsl\()/` 형태의 색상으로 표현가능한지, [[CSS named colors|http://www.w3.org/TR/SVG/types.html#ColorKeywords]] 중 하나인지 확인 작업을 한다. 그래서 *b* 가 색상이면, *a* 도 RGB 색상으로 보고 [interpolateRgb](Transitions#wiki-d3_interpolateRgb)를 사용한다. 이 둘이 아니면 [interpolateString](Transitions#wiki-d3_interpolateString)를 사용한다. 그래서 문자열에 들어있는 숫자를 보간(interpolate) 작업한다. 이같은 기본 인터포레이터 타입은 추가 타입을 지원하기 위해서 [d3.interpolators](Transitions#wiki-d3_interpolators) 배열에 사용자 정의 인터폴레이터를 넣어서(push) 확장할 수 있다. 
 
 <a name="_interpolate" href="Transitions#wiki-_interpolate">#</a> <b>interpolate</b>(<i>t</i>)
 
-Given a parameter *t* in the range [0,1], returns the associated interpolation value. Interpolators are commonly used in conjunction with scales to map an input domain (such as a quantitative dimension) to an output range (such as a range of colors or pixel positions).
+범위 [0,1]의 파라미터 *t* 를 받아서, 연관된 보간 값을 반환한다. 인터폴레이터는 일반적으로 입력값 정의역(특정량의 수치값)을 출력값 치역(색상이나 픽셀 좌표의 범위)으로 매핑하기위한 스케일(scale) 결합에서 사용된다. 
 
 <a name="d3_interpolateNumber" href="Transitions#wiki-d3_interpolateNumber">#</a> d3.<b>interpolateNumber</b>(<i>a</i>, <i>b</i>)
 
-Returns a numeric interpolator between the two numbers *a* and *b*. The returned interpolator is equivalent to:
+두 숫자 *a*, *b* 사이의 숫자형 인터폴레이터를 반환한다. 반환 인터폴레이터는 다음과 같다. 
 
 ```javascript
 function interpolate(t) {
@@ -289,71 +275,70 @@ function interpolate(t) {
 }
 ```
 
-Caution: avoid interpolating to or from the number zero when the interpolator is used to generate a string (such as with [attr](Transitions#wiki-attr)). Very small values, when stringified, may be converted to scientific notation and cause a temporarily invalid attribute or style property value. For example, the number 0.0000001 is converted to the string "1e-7". This is particularly noticeable when interpolating opacity values. To avoid scientific notation, start or end the transition at 1e-6, which is the smallest value that is not stringified in exponential notation.
+주의사항: [attr](Transitions#wiki-attr) 같은 문자열을 생성하기위해서 인터폴레이터를 사용할때 숫자 0에서 시작하거나 끝나는 보간작업은 피해야 한다. 문자화 했을 때, 매우 작은 값은 과학적 표기법(scientific notation)으로 변환될수도 있다. 이는 무의미한 속성값이나 스타일 프로퍼티 값을 야기한다. 예를 들어, 0.0000001는 문자열 "1e-7"로 변환된다. 이는 불투명도 값을 보간할 때 확실히 들어난다. 과학적 표기법을 피하기위해서는 1e-6에서 트랜지션을 시작하거나 끝내야 한다. 1e-6은 문자열화 할 때, 지수 표기법(exponential notation)이 되지 않는 가장 작은 값이다. 
 
 <a name="d3_interpolateRound" href="Transitions#wiki-d3_interpolateRound">#</a> d3.<b>interpolateRound</b>(<i>a</i>, <i>b</i>)
 
-Returns a numeric interpolator between the two numbers *a* and *b*; the interpolator is similar to [interpolateNumber](Transitions#wiki-d3_interpolateNumber), except it will round the resulting value to the nearest integer.
+*a*, *b* 두 수 사이를 보간하는 숫자형 인터폴레이터를 반환한다. 이 인터폴레이터는 [interpolateNumber](Transitions#wiki-d3_interpolateNumber)와 유사하지만 결과값을 반올림 한다. 
 
 <a name="d3_interpolateString" href="Transitions#wiki-d3_interpolateString">#</a> d3.<b>interpolateString</b>(<i>a</i>, <i>b</i>)
 
-Returns a string interpolator between the two strings *a* and *b*. The string interpolator finds numbers embedded in *a* and *b*, where each number is of the form:
+문자열 *a*, *b* 사이를 보간하는 문자열 인터폴레이터를 반환한다. 이 인터폴레이터는 다음 정규식으로 *a* 와 *b* 문자열에서 숫자를 찾는다. 
 
 ```javascript
 /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g
 ```
 
-For each number embedded in *b*, the interpolator will attempt to find a corresponding number in *a*. If a corresponding number is found, a numeric interpolator is created using [interpolateNumber](Transitions#wiki-d3_interpolateNumber). The remaining parts of the string *b* are used as a template: the static parts of the string *b* remain constant for the interpolation, with the interpolated numeric values embedded in the template. For example, if *a* is "300 12px sans-serif", and *b* is "500 36px Comic-Sans", two embedded numbers are found. The remaining static parts of the string are a space between the two numbers (" "), and the suffix ("px Comic-Sans"). The result of the interpolator at *t* = .5 is "400 24px Comic-Sans".
+이 인터폴레이터는 *b* 문자열에 들어있는 각 숫자에 대해서 *a* 에서 일치하는 숫자를 찾는다. 일치하는 숫자를 찾으면, [interpolateNumber](Transitions#wiki-d3_interpolateNumber)를 사용해서 숫자형 인터폴레이터를 생성한다. *b* 문자열에서 남은 부분은 템플릿으로 사용한다. *b* 문자열의 변하지 않는 부분이 보간작업을 위한 상수가 되고 보간된 숫자 값이 그 템플릿에 포함된다. 예를 들어, *a* 가 "300 12px sans-serif"이고 *b* 가 "500 36px Comic-Sans"이면, 포함된 숫자는 두 개다. 문자열의 남은 변하지 않은 부분은 숫자들 사이의 공백(" ")과 접미사("px Comic-Sans")다. 그래서 *t* = .5 에서 해당 인터폴레이터의 결과값은 "400 24px Comic-Sans"이다. 
 
 <a name="d3_interpolateRgb" href="Transitions#wiki-d3_interpolateRgb">#</a> d3.<b>interpolateRgb</b>(<i>a</i>, <i>b</i>)
 
-Returns an RGB color space interpolator between the two colors *a* and *b*. The colors *a* and *b* need not be in RGB, but they will be converted to RGB using [[d3.rgb|Colors#wiki-d3_rgb]]. The red, green and blue channels are interpolated linearly in a manner equivalent to [interpolateRound](Transitions#wiki-d3_interpolateRound), as fractional channel values are not allowed. The return value of the interpolator is always a string representing the RGB color, such as "rgb(255,0,0)" for red.
+두 색상 *a*, *b* 사이를 보간하는 RGB 색공간(color space) 인터폴레이터를 반환한다. 색상 *a* 와 *b* 이  RBG일 필요는 없지만 [[d3.rgb|Colors#wiki-d3_rgb]]를 사용해서 RGB로 변환된다. 빨강, 초록, 파랑 채널은 분수값이 없기 때문에 [interpolateRound](Transitions#wiki-d3_interpolateRound)와 같은 방식으로 선형 보간된다. 이 인터폴레이터의 반환 값은 RGB 색을 나타내는 문자열이다. 빨강인 경우 "rgb(255,0,0)"이다. 
 
 <a name="d3_interpolateHsl" href="Transitions#wiki-d3_interpolateHsl">#</a> d3.<b>interpolateHsl</b>(<i>a</i>, <i>b</i>)
 
-Returns an HSL color space interpolator between the two colors *a* and *b*. The colors *a* and *b* need not be in HSL, but they will be converted to HSL using [[d3.hsl|Colors#wiki-d3_hsl]]. The hue, saturation and lightness are interpolated linearly in a manner equivalent to [interpolateNumber](Transitions#wiki-d3_interpolateNumber). (The shortest path between the start and end hue is used.) The return value of the interpolator is always a string representing the RGB color, such as "#ff0000" for red; an RGB color string is returned for browser compatibility, as not all browsers support HSL colors in CSS.
+두 색상 *a*, *b* 사이를 보간하는 HSL 색공간(color space) 인터폴레이터를 반환한다. 색상 *a* 와 *b* 이 HSL일 필요는 없지만 [[d3.hsl|Colors#wiki-d3_hsl]]를 사용해서 HSL로 변한된다. 색상, 채도, 명도는 [interpolateNumber](Transitions#wiki-d3_interpolateNumber)와 동일한 방식으로 선형 보간된다. (시작과 끝 색상사이 최단 경로가 사용된다.) 이 인터폴레이터의 반환값은 RGB 색상을 나타내는 문자열이다. 빨강인 경우 "#ff0000"이다. RGB 색상으로 반환하는 이유는 브라우저가 CSS에서 HSL 색상을 모두 지원하지는 않으므로 브라우저 호환성을 위해서 RGB 색상 문자열로 반환한다. 
 
 <a name="d3_interpolateLab" href="#wiki-d3_interpolateLab">#</a> d3.<b>interpolateLab</b>(<i>a</i>, <i>b</i>)
 
-Returns a L\*a\*b\* color space interpolator between the two colors *a* and *b*. The colors *a* and *b* will be converted to L\*a\*\b* if necessary using [[d3.lab|Colors#wiki-d3_lab]]. The color channels are then interpolated linearly in a manner equivalent to [interpolateNumber](Transitions#wiki-d3_interpolateNumber). The return value of the interpolator is always a string representing the RGB color, such as "#ff0000" for red.
+두 색상 *a*, *b* 사이를 보간하는  L\*a\*b\* 색공간(color space) 인터폴레이터를 반환한다. 필요하다면 [[d3.lab|Colors#wiki-d3_lab]]를 사용해서 L\*a\*b\* 로 변환한다. 색상 채널은 [interpolateNumber](Transitions#wiki-d3_interpolateNumber)과 동일한 방식으로 선형 보간된다. 이 인터폴레이터의 반환 값은 RGB 색상 문자열로 반환한다. 빨강인 경우 "#ff0000"이다.
 
 <a name="d3_interpolateHcl" href="#wiki-d3_interpolateHcl">#</a> d3.<b>interpolateHcl</b>(<i>a</i>, <i>b</i>)
 
-Returns an HCL color space interpolator between the two colors *a* and *b*. The colors *a* and *b* will be converted to HCL if necessary using [[d3.hcl|Colors#wiki-d3_hcl]]. The color channels are then interpolated linearly in a manner equivalent to [interpolateNumber](Transitions#wiki-d3_interpolateNumber). (The shortest path between the start and end hue is used.) The return value of the interpolator is always a string representing the RGB color, such as "#ff0000" for red.
+두 색상 *a*, *b* 사이를 보간하는 HCL 색공간(color space) 인터폴레이터를 반환한다. 필요하다면 [[d3.hcl|Colors#wiki-d3_hcl]]를 사용해서 HCL로 변환한다. 색상 채널은 [interpolateNumber](Transitions#wiki-d3_interpolateNumber)와 같은 방식으로 선형 보간된다. (시작과 끝 색상 사이 최단 경로가 사용된다.) 이 인터폴레이터의 반환 값은 RGB 색상 문자열로 반환한다. 빨강인 경우 "#ff0000"이다.
 
 <a name="d3_interpolateArray" href="Transitions#wiki-d3_interpolateArray">#</a> d3.<b>interpolateArray</b>(<i>a</i>, <i>b</i>)
 
-Returns an array interpolator between the two arrays *a* and *b*. Internally, an array template is created that is the same length in *b*. For each element in *b*, if there exists a corresponding element in *a*, a generic interpolator is created for the two elements using [interpolate](Transitions#wiki-d3_interpolate). If there is no such element, the static value from *b* is used in the template. Then, for the given parameter *t*, the template's embedded interpolators are evaluated. The updated array template is then returned. For example, if *a* is the array [0, 1] and *b* is the array [1, 10, 100], then the result of the interpolator for *t* = .5 is the array [.5, 5.5, 100].
+두 배열 *a*, *b* 사이를 보간하는 배열 인터폴레이터를 반환한다. 내부적으로 배열의 탬플릿을 *b* 배열의 길이와 동일하게 생성한다. *b* 배열의 각 원소 색인에 해당하는 *a* 배열의 원소가 존재하면 두 원소를 위해 [interpolate](Transitions#wiki-d3_interpolate)를 사용하는 제네릭 인터폴레이터가 생성된다. 원소가 일치하지 않으면 템플릿에서 *b* 의 배열 원소값을 고정값으로 사용하여 파라미터 *t* 를 위한 템플릿의 내장된 인터폴레이터들을 평가한다. 그리고 이렇게 업데이트된 배열 탬플릿을 반환한다. 예를 들어 배열 *a* 가 [0, 1]이고 배열 *b* 가 [1, 10, 100] 이면, 이 인터폴레이터의 반환값은 *t* = .5일 때, [.5, 5.5, 100]이다. 
 
-Note: no defensive copy of the template array is created; modifications of the returned array may adversely affect subsequent evaluation of the interpolator. No copy is made because interpolators should be fast, as they are part of the inner loop of animation.
+주의: 탬플릿 배열의 방어 복사본(defensive copy)을 만들지 않는다. 그러므로 반환된 배열의 변경은 이 인터폴레이터의 다음 평가에 안좋은 영향을 줄수도 있다. 인터폴레이터는 애니메이션 루프문의 일부일 수 있도록 빨라야만 하기 때문에 복사본를 만들지 않는다. 
 
 <a name="d3_interpolateObject" href="Transitions#wiki-d3_interpolateObject">#</a> d3.<b>interpolateObject</b>(<i>a</i>, <i>b</i>)
 
-Returns an object interpolator between the two objects *a* and *b*. Internally, an object template is created that has the same properties as *b*. For each property in *b*, if there exists a corresponding property in *a*, a generic interpolator is created for the two elements using [interpolate](Transitions#wiki-d3_interpolate). If there is no such property, the static value from *b* is used in the template. Then, for the given parameter *t*, the template's embedded interpolators are evaluated and the updated object template is then returned. For example, if *a* is the object {x: 0, y: 1} and *b* is the object {x: 1, y: 10, z: 100}, the result of the interpolator for *t* = .5 is the object {x: .5, y: 5.5, z: 100}.
+*a* 와 *b* 객체 사이를 보간하는 객체 인터폴레이터를 반환한다. 객체별 템플릿은 *b* 객체를 기준으로 동일한 프로퍼티를 생성한다. *a* 객체에 *b* 객체의 프로퍼티와 일치하는 프로퍼티가 있다면 [interpolate](Transitions#wiki-d3_interpolate)를 사용해서 두 프로퍼티간의 제네릭 인터폴레이터를 생성한다. 일치하는 프로퍼티가 없는 경우는 템플릿에 *b* 객체의 프로퍼티 값을 고정값으로 사용하여 파라미터 *t* 를 위한 탬플릿의 내장된 인터폴레이터들을 평가한다. 그리고 이렇게 업데이트된 배열 탬플릿을 반환한다. 예를 들어 객체 *a* 가 {x: 0, y: 1}이고 객체 *b* 가 {x: 1, y: 10, z: 100}이면, 이 인터폴레이터의 반환값은 *t* = .5일 때,  {x: .5, y: 5.5, z: 100}이다. 
 
-Object interpolation is particularly useful for *dataspace interpolation*, where data is interpolated rather than attribute values. For example, you can interpolate an object which describes an arc in a pie chart, and then use [[d3.svg.arc|SVG-Shapes#wiki-arc]] to compute the new SVG path data.
+객체 보간작업은 데이터가 속성이 아닌 보간되는 *데이터스페이스 보간작업(dataspace interpolation)* 에 특히 유용하다. 예를 들어 파이 차트의 호(arc)를 기술하는 객체를 보간하는 경우 신규 SVG 패스 데이터를 계산하기 위해서 [[d3.svg.arc|SVG-Shapes#wiki-arc]]를 사용한다.  
 
-Note: no defensive copy of the template object is created; modifications of the returned object may adversely affect subsequent evaluation of the interpolator. No copy is made because interpolators should be fast, as they are part of the inner loop of animation.
+주의: 탬플릿 객체의 방어 복사본(defensive copy)을 만들지 않는다. 그러므로 반환된 객체의 변경은 이 인터폴레이터의 다음 평가에 안좋은 영향을 줄수도 있다. 인터폴레이터는 애니메이션 루프문의 일부일 수 있도록 빨라야만 하기 때문에 복사본를 만들지 않는다. 
+
 
 <a name="d3_interpolateTransform" href="Transitions#wiki-d3_interpolateTransform">#</a> d3.<b>interpolateTransform</b>(<i>a</i>, <i>b</i>)
 
-Returns an interpolator between the two 2D affine [transforms](Math#wiki-transform) represented by *a* and *b*. Each transform is decomposed to a standard representation of translate, rotate, *x*-skew and scale; these component transformations are then interpolated. This behavior is standardized by CSS: see [matrix decomposition for animation](http://www.w3.org/TR/css3-2d-transforms/#matrix-decomposition).
+*a* 와 *b* 로 표현되는 두개의 2D 아핀(affine) [변환(transform)](Math#wiki-transform)  사이의 인터폴레이터를 반환한다. 각 변환은 표준 표현인 이동(translate), 회전(rotate), x축 비틀기(x-skew), 크기변경(scale)으로 분해해서 각 변환 컴포넌트들이 보간된다. 이는 CSS에 표준화되어있는 동작이다. [matrix decomposition for animation](http://www.w3.org/TR/css3-2d-transforms/#matrix-decomposition)를 참고하라. 
 
-<a href="Geo-Paths#wiki-d3_geo_interpolate">#</a> d3.geo.<b>interpolate</b>(<i>a</i>, <i>b</i>)
-
-See [d3.geo.interpolate](Geo-Paths#wiki-d3_geo_interpolate).
+>[affine transform](http://en.wikipedia.org/wiki/Affine_transformation)은 HTML 캔버스와 CSS에서 사용하는 2D 기하학 변환법이다. 
 
 <a name="d3_interpolators" href="Transitions#wiki-d3_interpolators">#</a> d3.<b>interpolators</b>
 
-The array of built-in interpolator factories, as used by [d3.interpolate](Transitions#wiki-d3_interpolate). Additional interpolator factories may be pushed onto the end of this array. Each factory may return an interpolator, if it supports interpolating the two specified input values; otherwise, the factory should return a falsey value and other interpolators will be tried. The initial value of this array, in the order of evaluation, is:
+[d3.interpolate](Transitions#wiki-d3_interpolate)에서 사용하는 내장 인터폴레이터 팩토리 배열이다. 이 배열의 끝에 확장 인터폴레이터 팩토리를 추가(push)할 수 있다.  전달인자로 넘기는 두개의 입력값에 대한 보간을 지원하면 각 팩토리는 인터폴레이터 함수를 반환한다. 그렇지 않으면 팩토리는 false 값을 반환하고 다른 인터폴레이터를 시도해본다. 이 배열의 초기값은 시도하는 순서대로 다음과 같다. 
 
-* interpolateNumber - if the type is number.
-* interpolateRgb - if the type is a color.
-* interpolateString - if the type is a string.
-* interpolateArray - if the type is an array.
-* interpolateObject - as a last resort.
+* interpolateNumber - 타입이 숫자인 경우 
+* interpolateRgb - 타입이 색상인 경우
+* interpolateString - 타입이 문자열인 경우
+* interpolateArray - 타입이 배열인 경우
+* interpolateObject - 마지막 종착지
 
-For example, to register a custom interpolator that formats dollars and cents, you might say:
+예를 들어, 화폐 표기(달러와 센트)를 위한 사용자 정의 인터폴레이터를 등록하는 경우에, 다음과 같이 한다. 
 
 ```javascript
 d3.interpolators.push(function(a, b) {
@@ -368,4 +353,4 @@ d3.interpolators.push(function(a, b) {
 });
 ```
 
-Then, d3.interpolate("$20", "$10")(1/3) returns $16.67.
+d3.interpolate("$20", "$10")(1/3) 는 $16.67를 반환한다. 

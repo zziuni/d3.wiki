@@ -2,42 +2,33 @@
 
 ## Pseudorandom Number Generation
 
-You can use the built-in [Math.random](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Math/random) to generate uniform distributions. For example, to generate a random integer between 0 and 99 (inclusive), you can say `Math.floor(Math.random() * 100)`. 
-
 <a name="d3_random_normal" href="#wiki-d3_random_normal">#</a> d3.random.<b>normal</b>([<i>mean</i>, [<i>deviation</i>]])
 
-Returns a function for generating random numbers with a [normal (Gaussian) distribution](http://en.wikipedia.org/wiki/Normal_distribution). The expected value of the generated pseudorandom numbers is *mean*, with the given standard *deviation*. If *deviation* is not specified, it defaults to 1.0; if *mean* is not specified, it defaults to 0.0.
-
-<a name="d3_random_logNormal" href="#wiki-d3_random_logNormal">#</a> d3.random.<b>logNormal</b>([<i>mean</i>, [<i>deviation</i>]])
-
-Returns a function for generating random numbers with a [log-normal distribution](http://en.wikipedia.org/wiki/Log-normal_distribution). The expected value of the random variable’s natural logrithm is *mean*, with the given standard *deviation*. If *deviation* is not specified, it defaults to 1.0; if *mean* is not specified, it defaults to 0.0.
-
-<a name="d3_random_irwinHall" href="#wiki-d3_random_irwinHall">#</a> d3.random.<b>irwinHall</b>(<i>count</i>)
-
-Returns a function for generating random numbers with an [Irwin–Hall distribution](http://en.wikipedia.org/wiki/Irwin–Hall_distribution). The number of independent variables is specified by *count*.
+정규분포에서 난수를 생성하는 함수를 반환한다. 생성될 유사난수(pseudorandom numbers) 값은 평균값 *mean* 에서 표준편차가 *deviation* 인 값이다. *deviation* 인자가 없으면 1.0이 기본값이고, *mean* 인자가 없으면 0.0이 기본값이다. 
 
 ## 2D Transforms
 
 <a name="d3_transform" href="#wiki-d3_transform">#</a> d3.<b>transform</b>(<i>string</i>)
 
-Parses the given 2D affine transform string, as defined by SVG's [transform attribute](http://www.w3.org/TR/SVG/coords.html#TransformAttribute). The transform is then decomposed to a standard representation of translate, rotate, x-skew and scale. This behavior is standardized by CSS: see [matrix decomposition for animation](http://www.w3.org/TR/css3-2d-transforms/#matrix-decomposition).
+SVG의 [transform attribute](http://www.w3.org/TR/SVG/coords.html#TransformAttribute)에 정의된 것 처럼. 주어진 2D 아핀변환 문자열 *string* 을 파싱한다. 그리고 나서 그 변환은  translate, rotate, x-skew, scale의 표준형태로 분해된다. CSS에 이 과정이 표준화 되어있으니 [matrix decomposition for animation](http://www.w3.org/TR/css3-2d-transforms/#matrix-decomposition)를 참고하라. 
+
 
 <a name="transform_rotate" href="#wiki-transform_rotate">#</a> transform.<b>rotate</b>
 
-Returns the rotation angle θ of this transform, in degrees.
+변환의 회전 각도 θ를 반환한다. 단위는 도(degrees)다. 
 
 <a name="transform_translate" href="#wiki-transform_translate">#</a> transform.<b>translate</b>
 
-Returns the [dx, dy] translation of this transform, as a two-element array in local coordinates (typically pixels).
+변환의 이동 [dx, dy]을 반환한다. 지역 좌표로 원수가 두개인 배열이다. (보통은 단위가 픽셀이다.)
 
 <a name="transform_skew" href="#wiki-transform_skew">#</a> transform.<b>skew</b>
 
-Returns the *x*-skew φ of this transform, in degrees.
+변환의 x축 비틀림(x-skew) φ를 반환한다. 단위는 도(degrees)다. 
 
 <a name="transform_scale" href="#wiki-transform_scale">#</a> transform.<b>scale</b>
 
-Returns the [kx, ky] scale of this transform, as a two-element array.
+변환의 척도(scale) [kx, ky]를 반환한다. 원소가 두개인 배열이다. 
 
 <a name="transform_toString" href="#wiki-transform_toString">#</a> transform.<b>toString</b>
 
-Returns a string representation of this transform, in the form "translate(dx,dy)rotate(θ)skewX(φ)scale(kx,ky)".
+변환 표현 문자열을 "translate(dx,dy)rotate(θ)skewX(φ)scale(kx,ky)"같은 형태로 반환한다. 

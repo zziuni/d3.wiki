@@ -1,308 +1,139 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Geo]] ▸ **Geo Projections**
 
-Several common projections are included with default build of D3; these are highlighted green (*). Numerous less-common projections are available in the [extended geographic projections plugin](https://github.com/d3/d3-plugins/tree/master/geo/projection) and the [polyhedral projection plugin](https://github.com/d3/d3-plugins/tree/master/geo/polyhedron).
+## Mercator
 
-<table class="highlight">
-  <tr height="146" valign="top">
-    <td>d3.geo.aitoff<br><a href="http://bl.ocks.org/3682698"><img src="https://raw.github.com/gist/3682698/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.albers *<br><a href="http://bl.ocks.org/3734308"><img src="https://raw.github.com/gist/3734308/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.albersUsa *<br><a href="http://bl.ocks.org/4090848"><img src="https://raw.github.com/gist/4090848/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.armadillo<br><a href="http://bl.ocks.org/4463127"><img src="https://raw.github.com/gist/4463127/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.august<br><a href="http://bl.ocks.org/3797581"><img src="https://raw.github.com/gist/3797581/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.azimuthalEqualArea *<br><a href="http://bl.ocks.org/3757101"><img src="https://raw.github.com/gist/3757101/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.azimuthalEquidistant *<br><a href="http://bl.ocks.org/3757110"><img src="https://raw.github.com/gist/3757110/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.baker<br><a href="http://bl.ocks.org/4476279"><img src="https://raw.github.com/gist/4476279/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.berghaus<br><a href="http://bl.ocks.org/4463049"><img src="https://raw.github.com/gist/4463049/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.boggs<br><a href="http://bl.ocks.org/4481220"><img src="https://raw.github.com/gist/4481220/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.bonne<br><a href="http://bl.ocks.org/3734313"><img src="https://raw.github.com/gist/3734313/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.bromley<br><a href="http://bl.ocks.org/4487695"><img src="https://raw.github.com/gist/4487695/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.collignon<br><a href="http://bl.ocks.org/3734316"><img src="https://raw.github.com/gist/3734316/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.conicConformal<br><a href="http://bl.ocks.org/3734321"><img src="https://raw.github.com/gist/3734321/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.conicEquidistant<br><a href="http://bl.ocks.org/3734317"><img src="https://raw.github.com/gist/3734317/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.craig<br><a href="http://bl.ocks.org/4459466"><img src="https://raw.github.com/gist/4459466/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.craster<br><a href="http://bl.ocks.org/4465118"><img src="https://raw.github.com/gist/4465118/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.cylindricalEqualArea<br><a href="http://bl.ocks.org/3712408"><img src="https://raw.github.com/gist/3712408/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.eckert1<br><a href="http://bl.ocks.org/3734322"><img src="https://raw.github.com/gist/3734322/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.eckert2<br><a href="http://bl.ocks.org/3734324"><img src="https://raw.github.com/gist/3734324/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.eckert3<br><a href="http://bl.ocks.org/3734325"><img src="https://raw.github.com/gist/3734325/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.eckert4<br><a href="http://bl.ocks.org/3734327"><img src="https://raw.github.com/gist/3734327/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.eckert5<br><a href="http://bl.ocks.org/3734328"><img src="https://raw.github.com/gist/3734328/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.eckert6<br><a href="http://bl.ocks.org/3734329"><img src="https://raw.github.com/gist/3734329/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.eisenlohr<br><a href="http://bl.ocks.org/3797585"><img src="https://raw.github.com/gist/3797585/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.equirectangular *<br><a href="http://bl.ocks.org/3757119"><img src="https://raw.github.com/gist/3757119/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.fahey<br><a href="http://bl.ocks.org/4731228"><img src="https://raw.github.com/gist/4731228/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.gnomonic *<br><a href="http://bl.ocks.org/3757349"><img src="https://raw.github.com/gist/3757349/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.gringorten<br><a href="http://bl.ocks.org/4362031"><img src="https://raw.github.com/gist/4362031/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.guyou<br><a href="http://bl.ocks.org/3763867"><img src="https://raw.github.com/gist/3763867/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.hammer<br><a href="http://bl.ocks.org/3712397"><img src="https://raw.github.com/gist/3712397/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.hammerRetroazimuthal<br><a href="http://bl.ocks.org/4459130"><img src="https://raw.github.com/gist/4459130/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.healpix<br><a href="http://bl.ocks.org/4463237"><img src="https://raw.github.com/gist/4463237/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.hill<br><a href="http://bl.ocks.org/4479513"><img src="https://raw.github.com/gist/4479513/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.homolosine<br><a href="http://bl.ocks.org/3734330"><img src="https://raw.github.com/gist/3734330/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.kavrayskiy7<br><a href="http://bl.ocks.org/3710082"><img src="https://raw.github.com/gist/3710082/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.lagrange<br><a href="http://bl.ocks.org/3797591"><img src="https://raw.github.com/gist/3797591/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.larrivee<br><a href="http://bl.ocks.org/3719042"><img src="https://raw.github.com/gist/3719042/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.laskowski<br><a href="http://bl.ocks.org/4489342"><img src="https://raw.github.com/gist/4489342/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.littrow<br><a href="http://bl.ocks.org/4459071"><img src="https://raw.github.com/gist/4459071/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.loximuthal<br><a href="http://bl.ocks.org/3867220"><img src="https://raw.github.com/gist/3867220/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.mercator *<br><a href="http://bl.ocks.org/3757132"><img src="https://raw.github.com/gist/3757132/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.miller<br><a href="http://bl.ocks.org/3734333"><img src="https://raw.github.com/gist/3734333/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.mollweide<br><a href="http://bl.ocks.org/3734336"><img src="https://raw.github.com/gist/3734336/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.mtFlatPolarParabolic<br><a href="http://bl.ocks.org/4465130"><img src="https://raw.github.com/gist/4465130/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.mtFlatPolarQuartic<br><a href="http://bl.ocks.org/4465137"><img src="https://raw.github.com/gist/4465137/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.mtFlatPolarSinusoidal<br><a href="http://bl.ocks.org/4465140"><img src="https://raw.github.com/gist/4465140/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.naturalEarth<br><a href="http://bl.ocks.org/4479477"><img src="https://raw.github.com/gist/4479477/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.nellHammer<br><a href="http://bl.ocks.org/3734342"><img src="https://raw.github.com/gist/3734342/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.orthographic *<br><a href="http://bl.ocks.org/3757125"><img src="https://raw.github.com/gist/3757125/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.peirceQuincuncial<br><a href="http://bl.ocks.org/4310087"><img src="https://raw.github.com/gist/4310087/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.polyconic<br><a href="http://bl.ocks.org/3734343"><img src="https://raw.github.com/gist/3734343/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.polyhedron.butterfly<br><a href="http://bl.ocks.org/4458680"><img src="https://raw.github.com/gist/4458680/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.polyhedron.waterman<br><a href="http://bl.ocks.org/4458497"><img src="https://raw.github.com/gist/4458497/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.robinson<br><a href="http://bl.ocks.org/3710566"><img src="https://raw.github.com/gist/3710566/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.satellite<br><a href="http://bl.ocks.org/3790444"><img src="https://raw.github.com/gist/3790444/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.sinuMollweide<br><a href="http://bl.ocks.org/4319903"><img src="https://raw.github.com/gist/4319903/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.sinusoidal<br><a href="http://bl.ocks.org/3712399"><img src="https://raw.github.com/gist/3712399/thumbnail.png" width="202"></a></td>
-    <td class="gi">d3.geo.stereographic *<br><a href="http://bl.ocks.org/3757137"><img src="https://raw.github.com/gist/3757137/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.vanDerGrinten<br><a href="http://bl.ocks.org/3796831"><img src="https://raw.github.com/gist/3796831/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.vanDerGrinten4<br><a href="http://bl.ocks.org/4489365"><img src="https://raw.github.com/gist/4489365/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.wagner4<br><a href="http://bl.ocks.org/4487674"><img src="https://raw.github.com/gist/4487674/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.wagner6<br><a href="http://bl.ocks.org/3710148"><img src="https://raw.github.com/gist/3710148/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.wagner7<br><a href="http://bl.ocks.org/4465109"><img src="https://raw.github.com/gist/4465109/thumbnail.png" width="202"></a></td>
-  </tr>
-  <tr height="146" valign="top">
-    <td>d3.geo.wiechel<br><a href="http://bl.ocks.org/4463155"><img src="https://raw.github.com/gist/4463155/thumbnail.png" width="202"></a></td>
-    <td>d3.geo.winkel3<br><a href="http://bl.ocks.org/3682676"><img src="https://raw.github.com/gist/3682676/thumbnail.png" width="202"></a></td>
-  </tr>
-</table>
+The spherical Mercator projection is commonly used by tiled mapping libraries (such as [OpenLayers](http://openlayers.org/) and [Leaflet](http://leaflet.cloudmade.com/)). It is [conformal](http://en.wikipedia.org/wiki/Conformal_map); however, it introduces severe area distortion at world scale and thus is not recommended for choropleths.
 
-## Standard Abstract Projection
+<a href="http://bl.ocks.org/2869760"><img src="/mbostock/d3/wiki/mercator.png" height="486"></a>
 
-Most projections provided by D3 are created via d3.geo.projection and are configurable: you can rotate the globe, scale or transform the canvas, etc. Unless you’re implementing a new raw projection, you probably won’t use the d3.geo.projection constructor, but you are likely to use the configuration methods.
+<a name="mercator" href="#wiki-mercator">#</a> d3.geo.<b>mercator</b>()
 
-<a name="projection" href="#wiki-projection">#</a> d3.geo.<b>projection</b>(<i>raw</i>)
+Construct a new spherical Mercator projection with the default scale (500) and translate ([480, 250]). The default Mercator projection is appropriate for displaying the entire world in a 960×500 area.
 
-Constructs a new projection from the specified *raw* point projection function. For example, a Mercator projection can be implemented as:
+<a name="_mercator" href="#wiki-_mercator">#</a> <b>mercator</b>(<i>location</i>)
 
-```js
-var mercator = d3.geo.projection(function(λ, φ) {
-  return [
-    λ / (2 * π),
-    Math.max(-.5, Math.min(+.5, Math.log(Math.tan(π / 4 + φ / 2)) / (2 * π)))
-  ];
-});
-```
+The forward projection: returns a two-element array [*x*, *y*] given the input [*longitude*, *latitude*].
 
-(See [src/geo/mercator.js](/mbostock/d3/blob/master/src/geo/mercator.js) for the full implementation.) If the raw function supports an *invert* method, then the returned projection will expose a corresponding [invert](#wiki-invert) method.
+<a name="mercator_invert" href="#wiki-mercator_invert">#</a> mercator.<b>invert</b>(<i>point</i>)
 
-<a name="_projection" href="#wiki-_projection">#</a> <b>projection</b>(<i>location</i>)
+The inverse projection: returns a two-element array [*longitude*, *latitude*] given the input [*x*, *y*].
 
-Projects forward from spherical coordinates (in degrees) to Cartesian coordinates (in pixels). Returns an array [<i>x</i>, <i>y</i>] given the input array [<i>longitude</i>, <i>latitude</i>].
+<a name="mercator_scale" href="#wiki-mercator_scale">#</a> mercator.<b>scale</b>([<i>scale</i>])
 
-<a name="invert" href="#wiki-invert">#</a> projection.<b>invert</b>(<i>point</i>)
+Get or set the projection’s scale factor. If *scale* is specified, sets the projection’s scale factor to the specified value and returns the projection. If *scale* is not specified, returns the current scale factor which defaults to 500. The scale factor corresponds linearly to the distance between projected points. Note that scale factors may not be consistent across projection types (e.g., Mercator and Albers).
 
-Projects backward from Cartesian coordinates (in pixels) to spherical coordinates (in degrees). Returns an array [<i>longitude</i>, <i>latitude</i>] given the input array [<i>x</i>, <i>y</i>]. Not all projections implement *invert*; for noninvertible projections, this method is undefined.
+<a name="mercator_translate" href="#wiki-mercator_translate">#</a> mercator.<b>translate</b>([<i>offset</i>])
 
-<a name="rotate" href="#wiki-rotate">#</a> projection.<b>rotate</b>([<i>rotation</i>])
+Get or set the projection's translation offset. If *offset* is specified, sets the projection’s translation offset to the specified two-element array [*x*, *y*] and returns the projection. If *offset* is not specified, returns the current translation offset which defaults to [480, 250]. The translation offset determines the pixel coordinates of the origin ([0, 0] in longitude and latitude). The default value is designed to place [null island](http://www.nullisland.com/) at the center of a 960×500 area.
 
-If *rotation* is specified, sets the projection’s [three-axis rotation](http://bl.ocks.org/4282586) to the specified angles λ, φ and γ ([yaw, pitch and roll](http://en.wikipedia.org/wiki/Aircraft_principal_axes), or equivalently [longitude, latitude](http://en.wikipedia.org/wiki/Geographic_coordinate_system) and roll) in degrees and returns the projection. If *rotation* is not specified, returns the current rotation which defaults [0, 0, 0]. If the specified *rotation* has only two values, rather than three, the roll is assumed to be 0°.
+## Albers
 
-<a name="center" href="#wiki-center">#</a> projection.<b>center</b>([<i>location</i>])
+Albers [등적 투영법](http://en.wikipedia.org/wiki/Map_projection#Equal-area)은 지표면의 상대적 크기를 유지하므로 [choropleth map](http://mbostock.github.com/d3/ex/choropleth.html)를 작성하기에 가장 적절하다. 하지만 개발자는 적절한 `parallels`와 `origin`을 결정해야만 한다. 
 
-If *center* is specified, sets the projection’s center to the specified *location*, a two-element array of longitude and latitude in degrees and returns the projection. If *center* is not specified, returns the current center which defaults to ⟨0°,0°⟩.
-
-<a name="translate" href="#wiki-translate">#</a> projection.<b>translate</b>([<i>point</i>])
-
-If *point* is specified, sets the projection’s translation offset to the specified two-element array [<i>x</i>, <i>y</i>] and returns the projection. If *point* is not specified, returns the current translation offset which defaults to [480, 250]. The translation offset determines the pixel coordinates of the projection’s [center](#wiki-center). The default translation offset places ⟨0°,0°⟩ at the center of a 960×500 area.
-
-<a name="scale" href="#wiki-scale">#</a> projection.<b>scale</b>([<i>scale</i>])
-
-If *scale* is specified, sets the projection’s scale factor to the specified value and returns the projection. If *scale* is not specified, returns the current scale factor which defaults to 150. The scale factor corresponds linearly to the distance between projected points. However, scale factors are not consistent across projections.
-
-<a name="clipAngle" href="#wiki-clipAngle">#</a> projection.<b>clipAngle</b>(<i>angle</i>)
-
-If *angle* is specified, sets the projection’s clipping circle radius to the specified angle in degrees and returns the projection. If *angle* is null, switches to [antimeridian cutting](http://bl.ocks.org/3788999) rather than small-circle clipping. If *angle* is not specified, returns the current clip angle which defaults to null.
-
-<a name="precision" href="#wiki-precision">#</a> projection.<b>precision</b>(<i>precision</i>)
-
-If *precision* is specified, sets the threshold for the projection’s adaptive resampling to the specified value in pixels and returns the projection. This value corresponds to the [Douglas–Peucker](http://en.wikipedia.org/wiki/Ramer–Douglas–Peucker_algorithm) distance. If *precision* is not specified, returns the projection’s current resampling precision which defaults to `Math.SQRT1_2`.
-
-<a name="stream" href="#wiki-stream">#</a> projection.<b>stream</b>(<i>listener</i>)
-
-Returns a projecting [stream](Geo-Streams) wrapper for the specified *listener*. Any geometry streamed to the wrapper is projected before being streamed to the wrapped listener. A typical projection involves several stream transformations: the input geometry is first converted to radians, rotated on three axes, clipped to the small circle or cut along the antimeridian, and lastly projected to the Cartesian plane with adaptive resampling, scale and translation.
-
-<a name="projectionMutator" href="#wiki-projectionMutator">#</a> d3.geo.<b>projectionMutator</b>(<i>rawFactory</i>)
-
-Constructs a new projection from the specified *raw* point projection function *factory*. This function does not return the projection directly, but instead returns a *mutate* method that you can call whenever the raw projection function changes. For example, say you’re implementing the Albers equal-area conic projection, which requires configuring the projections two parallels. Using closures, you can implement the raw projection as follows:
-
-```js
-// φ0 and φ1 are the two parallels
-function albersRaw(φ0, φ1) {
-  return function(λ, φ) {
-    return [
-      /* compute x here */,
-      /* compute y here */
-    ];
-  };
-}
-```
-
-Using d3.geo.projectionMutator, you can implement a standard projection that allows the parallels to be changed, reassigning the raw projection used internally by d3.geo.projection:
-
-```js
-function albers() {
-  var φ0 = 29.5,
-      φ1 = 45.5,
-      mutate = d3.geo.projectionMutator(albersRaw),
-      projection = mutate(φ0, φ1);
-
-  projection.parallels = function(_) {
-    if (!arguments.length) return [φ0, φ1];
-    return mutate(φ0 = +_[0], φ1 = +_[1]);
-  };
-
-  return projection;
-}
-```
-
-Thus, when creating a mutable projection, the *mutate* function is never exposed, but can be used to recreate the underlying raw projection easily. For the full implementation, see [src/geo/albers.js](/mbostock/d3/blob/master/src/geo/albers.js).
-
-## Standard Projections
+[![](/albers.png)](http://bl.ocks.org/2869871)
 
 <a name="albers" href="#wiki-albers">#</a> d3.geo.<b>albers</b>()
 
-<a href="http://bl.ocks.org/3734308"><img src="https://raw.github.com/gist/3734308/thumbnail.png" width="202"></a>
+Albers 등적 원추 투영(Albers equal-area conic projection)을 새로 생성한다. 기본값은 scale(1000), translate([480,250]), origin([-98,38]), parallels([29.5,45.4])이다. 기본 등적투영은 960x500 크기의 미국을 출력하기에 적당당한 크기다. parallels 값 29.5º와 45.4º은 1970년 [National Atlas](http://www.nationalatlas.gov/)에서 [USGS](http://www.usgs.gov/)가 선택했다. 
 
-The Albers projection, as an [equal-area](http://en.wikipedia.org/wiki/Map_projection#Equal-area) projection, is recommended for [choropleths](http://mbostock.github.com/d3/ex/choropleth.html) as it preserves the relative areas of geographic features. The default Albers equal-area conic projection has scale 1000, translate [480, 250], rotation [98, 0], center ⟨0°,38°⟩ and parallels [29.5, 45.5], making it suitable for displaying the United States, centered around [Hutchinson, Kansas](https://maps.google.com/maps?q=Hutchinson,+Kansas&z=5) in a 960×500 area. The default parallels are specified by the [USGS](http://www.usgs.gov/) in the 1970 [National Atlas](http://www.nationalatlas.gov/).
+
+<a name="_albers" href="#wiki-_albers">#</a> <b>albers</b>(<i>location</i>)
+
+The forward projection: returns a two-element array [*x*, *y*] given the input [*longitude*, *latitude*].
+
+<a name="albers_invert" href="#wiki-albers_invert">#</a> albers.<b>invert</b>(<i>point</i>)
+
+The inverse projection: returns a two-element array [*longitude*, *latitude*] given the input [*x*, *y*].
+
+<a name="albers_origin" href="#wiki-albers_origin">#</a> albers.<b>origin</b>([<i>origin</i>])
+
+*origin* 인자를 지정하면 [longitude(경도), latitude(위도)]의 원소가 두개인 배열로 투영법의 origin을 지정한다. 그리고 투영(projection)을 반환한다. *origin*을 지정하지 않으면 현재 origin을 반환한다. 기본값은 -98, 38이다([Hutchinson, Kansas](https://maps.google.com/maps?q=Hutchinson,+Kansas&z=5)). parallel 라인의 외곡을 최소화 하기 위해서는 origin이 관심 지역의 중심에서 가까운 곳을 지정해야만 한다. 
 
 <a name="albers_parallels" href="#wiki-albers_parallels">#</a> albers.<b>parallels</b>([<i>parallels</i>])
 
-If *parallels* is specified, sets the Albers projection’s standard parallels to the specified two-element array of latitudes (in degrees) and returns the projection. If *parallels* is not specified, returns the current parallels, which default to 29.5°N and 45.5°N. To minimize distortion, the parallels should be chosen to surround the projection’s [center](#wiki-center).
+*parallels*인자를 지정하면 위도(latitude) 원소가 두개인 배열로 투영법의 parallels를 지정한다. 그리고 투영(projection)을 반환한다.  *paralles* 인자를 지정하지 않으면 현재 paralles를 반환한다. 기본값은 [29.5, 45.5]이다. parallals 라인의 외곡을 최소하 하기 위해서는 origin을 에워싸고 관심 지역을 parallals가 덥어야 한다. 
 
-<a name="albersUsa" href="#wiki-albersUsa">#</a> d3.geo.<b>albersUsa</b>()
+<a name="albers_scale" href="#wiki-albers_scale">#</a> albers.<b>scale</b>([<i>scale</i>])
 
-<a href="http://bl.ocks.org/4090848"><img src="https://raw.github.com/gist/4090848/thumbnail.png" width="202"></a>
+투영도의 스케일 값을 get, set 한다. *scale* 인자를 지정하면 이 값으로 투영도의 스케일 값을 지정하고 투영도를 반환한다. 지정하지 않으면 현재 스케일을 반환한다. 기본값은 1000이다. 스케일은 투영된 지점들 사이거리에 선형으로 비례한다. 투영법 에 따라서 스케일 값은 일치하지 않을 수 도 있다. (예를 들어`Mercator`와 `Albers`)
 
-The Albers USA projection is a composite projection of four Albers projections designed to display the forty-eight lower United States alongside Alaska, Hawaii and Puerto Rico. Although intended for choropleths, it distorts the area of Puerto Rico by a factor of 1.5x and Alaska by a factor of 0.6x; Hawaii is shown at the same scale as the lower forty-eight.
+<a name="albers_translate" href="#wiki-albers_translate">#</a> albers.<b>translate</b>([<i>offset</i>])
 
-The projection composition is implemented as:
+Get or set the projection's translation offset. If *offset* is specified, sets the projection’s translation offset to the specified two-element array [*x*, *y*] and returns the projection. If *offset* is not specified, returns the current translation offset which defaults to [480, 250]. The translation offset determines the pixel coordinates of the [origin](#wiki-albers_origin). The default value is designed to place Hutchinson, Kansas at the center of a 960×500 area.
+
+## Albers USA (Composite)
+
+Albers USA 투영법은 네 개의 Albers 투영법의 함성 투영법이다. 알레스카, 하와이, 푸에르토리코를 아래쪽에 붙인 미국 48개주를 출력하도록 디자인되었다. choropleths map을 위해서 도안되었지만 푸에르토리코(1.5x), 알레스카(0.6x) 크기는 외곡이 있다. 하와이는 48개주와 같이 동일 스케일이다.
+
+[![](/albersUsa.png)](http://bl.ocks.org/2869946)
+
+이 합성 투영법은 다음처럼 구현되었다.
 
 ```js
-function albersUsa(location) {
-  var longitude = location[0],
-      latitude = location[1];
-  return (latitude > 50 ? alaska
-      : longitude < -140 ? hawaii
-      : latitude < 21 ? puertoRico
+function albersUsa(coordinates) {
+  var lon = coordinates[0],
+      lat = coordinates[1];
+  return (lat > 50 ? alaska
+      : lon < -140 ? hawaii
+      : lat < 21 ? puertoRico
       : lower48)(coordinates);
 }
 ```
 
-The Albers USA projection does not support inversion, rotation, or centering.
+Albers USA 투영법은 반전 투영을 아직 지원하지 않는다. 
 
-<a name="azimuthalEqualArea" href="#wiki-azimuthalEqualArea">#</a> d3.geo.<b>azimuthalEqualArea</b>()
+<a name="albersUsa" href="#wiki-albersUsa">#</a> d3.geo.<b>albersUsa</b>()
 
-<a href="http://bl.ocks.org/3757101"><img src="https://raw.github.com/gist/3757101/thumbnail.png" width="202"></a>
+Construct a new composite Albers projection for the United States.
 
-The azimuthal equal-projection is also suitable for choropleths. A [polar aspect](http://bl.ocks.org/4364903) of this projection is used for the United Nations logo.
+<a name="_albersUsa" href="#wiki-_albersUsa">#</a> <b>albersUsa</b>(<i>location</i>)
 
-<a name="azimuthalEquidistant" href="#wiki-azimuthalEquidistant">#</a> d3.geo.<b>azimuthalEquidistant</b>()
+The forward projection: returns a two-element array [*x*, *y*] given the input [*longitude*, *latitude*].
 
-<a href="http://bl.ocks.org/3757110"><img src="https://raw.github.com/gist/3757110/thumbnail.png" width="202"></a>
+<a name="albersUsa_scale" href="#wiki-albersUsa_scale">#</a> albersUsa.<b>scale</b>([<i>scale</i>])
 
-The azimuthal equidistant projection preserves distances from the projection’s center: the distance from any projected point to the projection’s center is proportional to the great arc distance. Thus, circles around the projection’s center are projected to circles on the Cartesian plane. This can be useful for visualizing distances relative to a point of reference, such as commute distances. 
+Get or set the projection’s scale factor. If *scale* is specified, sets the projection’s scale factor to the specified value and returns the projection. If *scale* is not specified, returns the current scale factor which defaults to 1000. The scale factor corresponds linearly to the distance between projected points. Note that scale factors may not be consistent across projection types (e.g., Mercator and Albers).
 
-<a name="equirectangular" href="#wiki-equirectangular">#</a> d3.geo.<b>equirectangular</b>()
+(As noted above, a scale factor of 1000 corresponds to a scale of 1500 for Puerto Rico and 600 for Alaska.)
 
-<a href="http://bl.ocks.org/3757119"><img src="https://raw.github.com/gist/3757119/thumbnail.png" width="202"></a>
+<a name="albers_translate" href="#wiki-albers_translate">#</a> albersUsa.<b>translate</b>([<i>offset</i>])
 
-The equirectangular, or plate carrée projection, is the simplest possible geographic projection: the identity function. It is neither equal-area nor conformal, but is sometimes used for raster data. See [raster reprojection](http://bl.ocks.org/4329423) for an example; the source image uses the equirectangular projection.
+Get or set the projection's translation offset. If *offset* is specified, sets the projection’s translation offset to the specified two-element array [*x*, *y*] and returns the projection. If *offset* is not specified, returns the current translation offset which defaults to [480, 250]. The translation offset determines the pixel coordinates of the [origin](#wiki-albers_origin). The default value is designed to place Hutchinson, Kansas at the center of a 960×500 area.
 
-<a name="gnomonic" href="#wiki-gnomonic">#</a> d3.geo.<b>gnomonic</b>()
+## Azimuthal
 
-<a href="http://bl.ocks.org/3757349"><img src="https://raw.github.com/gist/3757349/thumbnail.png" width="202"></a>
+D3’s azimuthal projection implementation encompasses [orthographic](http://en.wikipedia.org/wiki/Orthographic_projection_(cartography\)), [stereographic](http://en.wikipedia.org/wiki/Stereographic_projection), [gnomonic](http://en.wikipedia.org/wiki/Gnomonic_projection), equidistant and equal-area projections.
 
-The gnomonic projection is an azimuthal projection that projects great circles as straight lines. See the [interactive gnomonic](http://bl.ocks.org/3795048) for an example.
+<a href="http://bl.ocks.org/2870030"><img src="/mbostock/d3/wiki/orthographic.png" height="428"></a>
 
-<a name="mercator" href="#wiki-mercator">#</a> d3.geo.<b>mercator</b>()
+<a name="azimuthal" href="#wiki-azimuthal">#</a> d3.geo.<b>azimuthal</b>()
 
-<a href="http://bl.ocks.org/3757132"><img src="https://raw.github.com/gist/3757132/thumbnail.png" width="202"></a>
+Construct a new Azimuthal projection with the default mode (orthographic), origin (⟨0, 0⟩), scale (200) and translate ([480, 250]). The default projection shows the hemisphere centered around null island in a 960×500 area. Azimuthal projections should typically be used in conjunction with [d3.geo.circle](Geo-Paths#wiki-circle)’s [clip](Geo-Paths#wiki-circle_clip) method to avoid showing the back-facing hemisphere.
 
-The spherical Mercator projection is commonly used by tiled mapping libraries (such as [OpenLayers](http://openlayers.org/) and [Leaflet](http://leaflet.cloudmade.com/)). For an example displaying raster tiles with the Mercator projection, see the [d3.geo.tile plugin](http://bl.ocks.org/4150951). It is [conformal](http://en.wikipedia.org/wiki/Map_projection#Conformal); however, it introduces severe area distortion at world scale and thus is not recommended for choropleths. The default scale is 500, appropriate for displaying the entire world in a 960×500 area.
+<a name="_azimuthal" href="#wiki-_azimuthal">#</a> <b>azimuthal</b>(<i>location</i>)
 
-<a name="orthographic" href="#wiki-orthographic">#</a> d3.geo.<b>orthographic</b>()
+The forward projection: returns a two-element array [*x*, *y*] given the input [*longitude*, *latitude*].
 
-<a href="http://bl.ocks.org/3757125"><img src="https://raw.github.com/gist/3757125/thumbnail.png" width="202"></a>
+<a name="azimuthal_mode" href="#wiki-azimuthal_mode">#</a> azimuthal.<b>mode</b>([<i>mode</i>])
 
-The orthographic projection is an azimuthal projection suitable for displaying a single hemisphere; the point of perspective is at infinity. See the [animated world tour](http://bl.ocks.org/4183330) and [interactive orthographic](http://bl.ocks.org/3795040) for examples. For a general perspective projection, see the [satellite projection](http://bl.ocks.org/3790444).
+Get or set the projection’s mode. If *mode* is specified, sets the projection mode to the specified string and returns the projection. If *mode* is not specified, returns the current mode which defaults to orthographic. The allowed modes are:
 
-<a name="stereographic" href="#wiki-stereographic">#</a> d3.geo.<b>stereographic</b>()
+* orthographic
+* stereographic
+* gnomonic
+* equidistant
+* equalarea
 
-<a href="http://bl.ocks.org/3757137"><img src="https://raw.github.com/gist/3757137/thumbnail.png" width="202"></a>
+See [this interactive example](http://mbostock.github.com/d3/talk/20111018/azimuthal.html) for a demonstration of the different projection modes.
 
-The stereographic projection is another perspective (azimuthal) projection. The point of perspective is on the surface of the sphere, looking in; it is thus commonly used for celestial charts. See the [interactive stereographic](http://bl.ocks.org/3763057) for an example. 
+<a name="azimuthal_origin" href="#wiki-azimuthal_origin">#</a> azimuthal.<b>origin</b>([<i>origin</i>])
 
-## Raw Projections
+Get or set the projection’s origin. If *origin* is specified, sets the projection’s origin to the specified two-element array [*longitude*, *latitude*] and returns the projection. If *origin* is not specified, returns the current origin, which defaults to [0, 0] ([null island](http://nullisland.com)). To minimize distortion, the origin should be chosen to be near the center of the region of interest.
 
-D3 exposes several raw projections, designed for reuse when implementing a composite projection (such as [Sinu–Mollweide](http://bl.ocks.org/4319903), which combines the raw sinusoidal and Mollweide projections). Raw projections are typically wrapped using [d3.geo.projection](#wiki-projection) before use. These are point functions that take spherical coordinates λ and φ (in radians) as input and return a two-element array (in normalized coordinates, typically between -1 and 1) as output. Many raw projections also implement an inverse projection for mapping from normalized to spherical coordinates.
+<a name="azimuthal_scale" href="#wiki-azimuthal_scale">#</a> azimuthal.<b>scale</b>([<i>scale</i>])
 
-<a name="albers_raw" href="#wiki-albers_raw">#</a> d3.geo.albers.<b>raw</b>(φ<sub>0</sub>, φ<sub>1</sub>)
+Get or set the projection’s scale factor. If *scale* is specified, sets the projection’s scale factor to the specified value and returns the projection. If *scale* is not specified, returns the current scale factor which defaults to 200. The scale factor corresponds linearly to the distance between projected points. Note that scale factors may not be consistent across projection types (e.g., Mercator and Albers).
 
-Returns a raw [Albers projection](#wiki-albers) with the specified parallels in radians.
+<a name="azimuthal_translate" href="#wiki-azimuthal_translate">#</a> azimuthal.<b>translate</b>([<i>offset</i>])
 
-<a name="azimuthalEqualArea_raw" href="#wiki-azimuthalEqualArea_raw">#</a> d3.geo.azimuthalEqualArea.<b>raw</b>
-
-The raw [azimuthal equal-area projection](#wiki-azimuthalEqualArea).
-
-<a name="azimuthalEquidistant_raw" href="#wiki-azimuthalEquidistant_raw">#</a> d3.geo.azimuthalEquidistant.<b>raw</b>
-
-The raw [azimuthal equidistant projection](#wiki-azimuthalEquidistant).
-
-<a name="equirectangular_raw" href="#wiki-equirectangular_raw">#</a> d3.geo.equirectangular.<b>raw</b>
-
-The raw [equirectangular projection](#wiki-equirectangular).
-
-<a name="gnomonic_raw" href="#wiki-gnomonic_raw">#</a> d3.geo.gnomonic.<b>raw</b>
-
-The raw [gnomonic projection](#wiki-gnomonic).
-
-<a name="mercator_raw" href="#wiki-mercator_raw">#</a> d3.geo.mercator.<b>raw</b>
-
-The raw [Mercator projection](#wiki-mercator).
-
-<a name="orthographic_raw" href="#wiki-orthographic_raw">#</a> d3.geo.orthographic.<b>raw</b>
-
-The raw [orthographic projection](#wiki-orthographic).
-
-<a name="stereographic_raw" href="#wiki-stereographic_raw">#</a> d3.geo.stereographic.<b>raw</b>
-
-The raw [stereographic projection](#wiki-stereographic).
+Get or set the projection's translation offset. If *offset* is specified, sets the projection’s translation offset to the specified two-element array [*x*, *y*] and returns the projection. If *offset* is not specified, returns the current translation offset which defaults to [480, 250]. The translation offset determines the pixel coordinates of the [origin](#wiki-azimuthal_origin). The default value is designed to place Null Island at the center of a 960×500 area.

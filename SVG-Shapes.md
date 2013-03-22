@@ -76,28 +76,29 @@ Whatever data is bound to `g` (in this example) will be passed to the `line` ins
 
 A path generator, such as that returned by d3.svg.line, is both an object and a function. That is: you can call the generator like any other function, and the generator has additional methods that change its behavior. Like other classes in D3, path generators follow the method chaining pattern where setter methods return the generator itself, allowing multiple setters to be invoked in a concise statement.
 
+
 <a name="line" href="SVG-Shapes#wiki-line">#</a> d3.svg.<b>line</b>()
 
-Constructs a new line generator with the default *x*- and *y*-accessor functions (that assume the input data is a two-element array of numbers; see below for details), and linear interpolation. The returned function generates path data for an open piecewise linear curve, or polyline, as in a line chart:
+*x*, *y* 접근자 함수와 선형 interpolation을 기본으로 가진 라인 제네레이터를 생성한다. (원소가 두개인 숫자 배열을 입력 데이터로 취한다. 자세한건 아래를 보자.) 반환된 함수는 꺽은선 곡선(piecewise linear curve)이나 폴리라인(polyline)을 위한 패스 데이터를 생성한다. 다음과 같은 라인 차트처럼.
 
-![line](line.png)
+![line](../line.png)
 
-By changing the interpolation, you can also generate splines and step functions. Also, don't be afraid to tack on additional path commands at the end. For example, if you want to generate a closed path, append a closepath (Z) command:
+interpolation를 변경함으로 spline과 step 함수를 생성할 수도 있다. 또한, line() 명령 뒤에 패스 명령어를  추가할 수 있다. 예를 들어. 닫힌 패스를 생성하기를 원하면 닫힌 패스 명령어(Z)를 추가한다. 
 
 ```javascript
 g.append("svg:path")
     .attr("d", function(d) { return line(d) + "Z"; });
 ```
 
-The line generator is designed to work in conjunction with the [area](SVG-Shapes#wiki-area) generator. For example, when producing an area chart, you might use an area generator with a fill style, and a line generator with a stroke style to emphasize the top edge of the area. Since the line generator is only used to set the *d* attribute, you can control the appearance of the line using standard SVG styles and attributes, such as *fill*, *stroke* and *stroke-width*.
+line 제네레이터는 [area](SVG-Shapes#wiki-area) 제네레이터와 결합해서 동작하도록 설계되었다. 예를 들어, area 차트를 제작할 때, `fill` 스타일이 있는 area 제네레이터와 영역의 윗선을 강조하기 위한 `stroke` 스타일을 준 line 제네레이터를 함께 사용한다. line 제네레이터는 *d* 속성을 지정하기 위해서만 사용되므로 *fill*, *stroke*, *stroke-width*같은 SVG 표준 스타일과 속성을 사용하는 라인의 외형을 조절할 수 있다. 
 
 <a name="_line" href="SVG-Shapes#wiki-_line">#</a> <b>line</b>(<i>data</i>[, <i>index</i>])
 
-Returns the path data string for the specified array of *data* elements. An optional *index* may be specified, which is passed through to the line's accessor functions.
+지정한 *data* 배열원 원로로 패스 데이터 문자열을 반환한다. 옵션인 *index*는 line의 접근자 함수를 통해서 전달되어 지정된다. 
 
 <a name="line_x" href="SVG-Shapes#wiki-line_x">#</a> line.<b>x</b>([<i>x</i>])
 
-If *x* is specified, sets the *x*-accessor to the specified function or constant. If *x* is not specified, returns the current *x*-accessor. This accessor is invoked for each element in the data array passed to the line generator. The default accessor assumes that each input element is a two-element array of numbers:
+*x* 인자를 넘기면 넘긴 함수나 상수가 **x-접근자**가 된다. 인자를 넘기지 않으면 현재 *x*-접금자를 반환한다. 이 접근자는 라인 제네레이터로 전달된 데이터 배열안에 각 원소에 대해서 호출된다. 기본 접근자는 입력 원소가 숫자 원소 두개의 배열로 가정한다. 
 
 ```javascript
 function x(d) {
@@ -105,7 +106,7 @@ function x(d) {
 }
 ```
 
-Typically, an *x*-accessor is specified because the input data is in a different format, or because you want to apply a [[scale|Quantitative Scales]]. For example, if your data is specified as an object with `x` and `y` attributes, rather than a tuple, you might dereference these attributes and apply the scales simultaneously:
+하지만 일반적으로 *x*-접근자는 기본 접근자를 쓰지 않고 개발자가 지정한다. 왜냐하면 입력 데이터가 출력과 형태가 다르거나, [[scale|Quantitative Scales]]를 적용하길 원하기 때문이다. 예를 들어 데이터가 튜플(tuple)이 아닌 `x`, `y` 속성이 있는 객체라면 개발자는 그 속성을 역참조함과 동시에 그 스케일을 적용할 것이다. 
 
 ```javascript
 var x = d3.scale.linear().range([0, w]),
@@ -116,11 +117,11 @@ var line = d3.svg.line()
     .y(function(d) { return y(d.y); });
 ```
 
-The *x*-accessor is invoked in the same manner as other value functions in D3. The *this* context of the function is the current element in the selection. (Technically, the same *this* context that invokes the line function; however, in the common case that the line generator is passed to the [[attr|Selections#wiki-attr]] operator, the *this* context will be the associated DOM element.) The function is passed two arguments, the current datum (d) and the current index (i). In this context, the index is the index into the array of control points, rather than the index of the current element in the selection. The *x*-accessor is invoked exactly once per datum, in the order specified by the data array. Thus, it is possible to specify a nondeterministic accessor, such as a random number generator. It is also possible to specify the *x*-accessor as a constant rather than a function, in which case all points will have the same *x*-coordinate.
+*x*-접근자는 값을 위한 다른 D3 함수와 동일한 방식으로 호출된다. *this* 컨텍스트는 선택물에서 현재 요소이다. (일반적으로  그 line 함수를 호출하는 *this*컨텍스트와 같지만 일반적인 경우 line 제네레이터는 [[attr|Selections#wiki-attr]] 오퍼레이터로 전달된다. 그래서 *this* 컨텍스트는 연관된 DOM 요소가 된다. ) 함수는 전달인자가 두 개다. 현재 dataum(d)와 현재 index(i)다. 이 컨텍스트(*x*-접근자 함수 내부)에서는 index가 선택물의 현재 요소 인덱스가 아니라 라인의 제어 지점의 배열 인덱스다. *x*-접근자는 data 배열에 지정된 순서대로 datum당 정확히 한번씩 호출된다. 그러므로 난수 생성자 같은 비결정적 접근자를 지정하는게 가능하다. 또한 함수가 아닌 상수로 *x*-접근자를 지정하는 것도 가능하다. 그러면 모든 지점이 같은 *x* 좌표를 갖게 된다. 
 
 <a name="line_y" href="SVG-Shapes#wiki-line_y">#</a> line.<b>y</b>([<i>y</i>])
 
-If *y* is specified, sets the *y*-accessor to the specified function or constant. If *y* is not specified, returns the current *y*-accessor. This accessor is invoked for each element in the data array passed to the line generator. The default accessor assumes that each input element is a two-element array of numbers:
+*y* 전달인자를 넘기면, 그 함수나 상수로 *y*-접근자를 지정한다. 인자를 넘기지 않으면 현제 *y*-접근자를 반환한다. 이 접근자는 line 제네레이터로 전달된 데이터 배열안의 개별 요소별로 호출된다. 기본 접근자는 입력 원소가 숫자 원소 두개의 배열로 가정한다. 
 
 ```javascript
 function y(d) {
@@ -128,14 +129,13 @@ function y(d) {
 }
 ```
 
-For an example of how to specify a *y*-accessor, see the similar [x](SVG-Shapes#wiki-line_x) accessor. Note that, like most other graphics libraries, SVG uses the top-left corner as the origin and thus higher values of *y* are *lower* on the screen. For visualization we often want the origin in the bottom-left corner instead; one easy way to accomplish this is to invert the range of the *y*-scale by using range([h, 0]) instead of range([0, h]).
+*y* 전달인자를 지정하는 예제는 [x](SVG-Shapes#wiki-line_x) 접근자와 유사해 보인다. 다른점은 다른 그래픽 라이브러리 처럼 SVG는 시작 지점으로 상단 좌측 모서리를 사용한다는 점이다. 그래서 *y* 값이 높으면 화면상에 아래쪽에 위치한다. 시각화(차트)를 위해서는 하단 좌측 모서리를 시작점으로 할 필요가 있다. 이를 위한 가장 쉬운 방법은 `range([0, h])`대신에 `range([h, 0])`을 사용해서 *y*-스케일의 범위를 역치 시키는 것이다. 
 
 <a name="line_interpolate" href="SVG-Shapes#wiki-line_interpolate">#</a> line.<b>interpolate</b>([<i>interpolate</i>])
 
 If *interpolate* is specified, sets the interpolation mode to the specified string. If *interpolate* is not specified, returns the current interpolation mode. The following modes are supported:
 
 * linear - piecewise linear segments, as in a polyline.
-* linear-closed - close the linear segments to form a polygon.
 * step-before - alternate between vertical and horizontal segments, as in a step function.
 * step-after - alternate between horizontal and vertical segments, as in a step function.
 * basis - a [B-spline](http://en.wikipedia.org/wiki/B-spline), with control point duplication on the ends.
@@ -206,23 +206,23 @@ This method is a transformation of the Cartesian [line.y](SVG-Shapes#wiki-line_y
 
 <a name="area" href="SVG-Shapes#wiki-area">#</a> d3.svg.<b>area</b>()
 
-Constructs a new area generator with the default *x*-, *y0*- and *y1*-accessor functions (that assume the input data is a two-element array of numbers; see below for details), and linear interpolation. The returned function generates path data for a closed piecewise linear curve, or polygon, as in an area chart:
+기본값으로 *x*-, *y0*-, *y1*-접근자 함수(원소가 두개인 숫자 배열을 입력 데이터로 취한다. 자세한건 아래를 보자.)와 linear interpolation를 가진 area 제네레이터를 새로 생성한다.  반환된 함수는 꺾은선 곡선(piecewise linear curve)이나 폴리라인(polyline)을 위한 패스 데이터를 생성한다. 다음과 같은 영역 차트처럼.
 
-![area](area.png)
+![area](../area.png)
 
-Conceptually, the polygon is formed using two [lines](SVG-Shapes#wiki-line): the top line is formed using the *x*- and *y1*-accessor functions, and proceeds from left-to-right; the bottom line is added to this line, using the *x*- and *y0*-accessor functions, and proceeds from right-to-left. By setting the [transform](http://www.w3.org/TR/SVG/coords.html#TransformAttribute) attribute to rotate the path element by 90 degrees, you can also generate vertical areas. By changing the interpolation, you can also generate splines and step functions.
+이론적으로 폴리곤은 두개의 [lines](SVG-Shapes#wiki-line)를 사용해 형성한다. 탑라인은 *x*-과 *y1*접근자 함수를 사용해서 형성되고 왼쪽에서 오른쪽으로 진행된다. 그리고 바닥 라인이 이 라인에 추가되는데 *x*-과 *y0*-접근자를 사용하고 오른쪽에서 왼쪽으로 진행한다. 90˚로 패스 요소를 회전하기 위해 [transform](http://www.w3.org/TR/SVG/coords.html#TransformAttribute) 속성을 지정해서 수직 영역를 생성할 수도 있다. interpolation을 변경해서 spline과 step함수를 생성할 수도 있다. 
 
-The area generator is designed to work in conjunction with the [line](SVG-Shapes#wiki-line) generator. For example, when producing an area chart, you might use an area generator with a fill style, and a line generator with a stroke style to emphasize the top edge of the area. Since the area generator is only used to set the *d* attribute, you can control the appearance of the area using standard SVG styles and attributes, such as *fill*.
+area 제네레이터는 [line](SVG-Shapes#wiki-line) 제네레이터와 결합해서 동작하도록 설계되었다. 예를 들어. area 차트를 제작할 때, `fill` 스타일을 적용한 area 제네레이터와 영역의 윗선을 강조하기 위한 stroke 스타일 적용을 한 line 제네레이터를 함께 사용한다. area 제네레이터는 *d* 속성을 지정하기 위해서만 사용되므로, *fill*같은 SVG 표준 스타일과 속성을 사용하는 라인의 외형을 조절할 수 있다.
 
-To create [streamgraphs](http://mbostock.github.com/d3/ex/stream.html) (stacked area charts), use the [stack](Stack-Layout) layout. This layout sets the y0 attribute for each value in a series, which can be used from the *y0*- and *y1*-accessors. Note that each series must have the same number of values per series, and each value must have the same *x*-coordinate; if you have missing data or inconsistent *x*-coordinates per series, you must resample and interpolate your data before computing the stacked layout.
+[streamgraphs](http://mbostock.github.com/d3/ex/stream.html)( 선으로 구분된 영역 차트 )를 만들기 위해서는 [stack](Stack-Layout) 레이아웃을 사용한다. 이 레이아웃은 한 스리즈의 각 값에 대해서 *y0* 속성을 지정한다. 그리고 그것은 *y0*-와 *y1*-접근자에서 사용될 수 있다. 주의할 점은 각 시리즈는 시리즈별 값이 동일 값이여야만 한다는 사실이다. 그리고 각 값은 동일 좌표여야 한다. 만약 데이터가 유실되거나 시리즈의 *x*좌표가 일치하지 않으면 레이아웃을 정하기전에 데이터를 다시 집계하고 보정해야 한다. 
 
 <a name="_area" href="SVG-Shapes#wiki-_area">#</a> <b>area</b>(<i>data</i>[, <i>index</i>])
 
-Returns the path data string for the specified array of *data* elements. An optional *index* may be specified, which is passed through to the area's accessor functions.
+지정한 *data*배열의 원소로 패스 데이터 문자열을 반환한다. 옵션인 *index*는 area의 접근자 함수를 통해서 전달되어 지정된다. 
 
 <a name="area_x" href="SVG-Shapes#wiki-area_x">#</a> area.<b>x</b>([<i>x</i>])
 
-If *x* is specified, sets the *x*-accessor to the specified function or constant. If *x* is not specified, returns the current *x*-accessor. This accessor is invoked for each element in the data array passed to the area generator. The default accessor assumes that each input element is a two-element array of numbers:
+*x* 인자를 넘기면 넘긴 함수나 상수가 **x-접근자**가 된다. 인자를 넘기지 않으면 현재 *x*-접금자를 반환한다. 이 접근자는 area 제네레이터로 전달된 데이터 배열안에 각 원소에 대해서 호출된다. 기본 접근자는 입력 원소가 숫자 원소 두개의 배열로 가정한다. 
 
 ```javascript
 function x(d) {
@@ -230,7 +230,7 @@ function x(d) {
 }
 ```
 
-Typically, an *x*-accessor is specified because the input data is in a different format, or because you want to apply a [[scale|Quantitative Scales]]. For example, if your data is specified as an object with `x` and `y` attributes, rather than a tuple, you might dereference these attributes and apply the scales simultaneously:
+하지만 일반적으로 *x*-접근자는 기본 접근자를 쓰지 않고 개발자가 지정한다. 왜냐하면 입력 데이터가 출력과 형태가 다르거나, [[scale|Quantitative Scales]]를 적용하길 원하기 때문이다. 예를 들어 데이터가 튜플(tuple)이 아닌 `x`, `y` 속성이 있는 객체라면 개발자는 그 속성을 역참조함과 동시에 그 스케일을 적용할 것이다. 
 
 ```javascript
 var x = d3.scale.linear().range([0, w]),
@@ -242,7 +242,7 @@ var area = d3.svg.area()
     .y1(function(d) { return y(d.y); });
 ```
 
-The *x*-accessor is invoked in the same manner as other value functions in D3. The *this* context of the function is the current element in the selection. (Technically, the same *this* context that invokes the area function; however, in the common case that the area generator is passed to the [[attr|Selections#wiki-attr]] operator, the *this* context will be the associated DOM element.) The function is passed two arguments, the current datum (d) and the current index (i). In this context, the index is the index into the array of control points, rather than the index of the current element in the selection. The *x*-accessor is invoked exactly once per datum, in the order specified by the data array. Thus, it is possible to specify a non-deterministic accessor, such as a random number generator. It is also possible to specify the *x*-accessor as a constant rather than a function, in which case all points will have the same *x*-coordinate.
+*x*-접근자는 값을 위한 다른 D3 함수와 동일한 방식으로 호출된다. *this* 컨텍스트는 선택물에서 현재 요소이다. (일반적으로  그 line 함수를 호출하는 *this*컨텍스트와 같지만 일반적인 경우 area 제네레이터는 [[attr|Selections#wiki-attr]] 오퍼레이터로 전달된다. 그래서 *this* 컨텍스트는 연관된 DOM 요소가 된다. ) 함수는 전달인자가 두 개다. 현재 dataum(d)와 현재 index(i)다. 이 컨텍스트(x-접근자 함수 내부)에서는 index가 선택물의 현재 요소 인덱스가 아니라 라인의 제어 지점의 배열 인덱스다. *x*-접금자는 data 배열에 지정된 순서대로 datum당 정확히 한번씩 호출된다. 그러므로 난수 생성자 같은 비결정적 접근자를 지정하는게 가능하다. 또한 함수가 아닌 상수로 *x*-접근자를 지정하는 것도 가능하다. 그러면 모든 지점이 같은 *x* 좌표를 갖게 된다. 
 
 <a name="area_x0" href="SVG-Shapes#wiki-area_x0">#</a> area.<b>x0</b>([<i>x0</i>])
 
@@ -258,11 +258,11 @@ The *x*-accessor is invoked in the same manner as other value functions in D3. T
 
 <a name="area_y0" href="SVG-Shapes#wiki-area_y0">#</a> area.<b>y0</b>([<i>y0</i>])
 
-If *y0* is specified, sets the *y0*-accessor to the specified function or constant. If *y0* is not specified, returns the current *y0*-accessor. This accessor is invoked for each element in the data array passed to the area generator. The default accessor is the constant zero, thus using a fixed baseline at *y* = 0. For an example of how to specify a *y0*-accessor, see the similar [x](SVG-Shapes#wiki-area_x) accessor.
+*y0* 인자를 넘기면 넘긴 함수나 상수가 *y0*-접근자가 된다. 인자를 넘기지 않으면 현재 *y0*-접근자를 반환한다. 이 접근자는 area 제네레이터로 전달된 데이터 배열안에 각 원소에 대해서 호출된다. 기본 접근자는 상수 0이고 그러면 *y* = 0 으로 고정된 기준선을 사용한다. *y0*-접근자를 지정하는 방법은 유사한 [x](SVG-Shapes#wiki-area_x) 접근자 내용을 참고하라. 
 
 <a name="area_y1" href="SVG-Shapes#wiki-area_y1">#</a> area.<b>y1</b>([<i>y1</i>])
 
-If *y1* is specified, sets the *y1*-accessor to the specified function or constant. If *y1* is not specified, returns the current *y1*-accessor. This accessor is invoked for each element in the data array passed to the area generator. The default accessor assumes that each input element is a two-element array of numbers:
+*y1* 인자를 넘기면 넘긴 함수나 상수가 *y1*-접근자가 된다. 인자를 넘기지 않으면 현재 *y1*-접근자를 반환한다. 이 접근자는 area 제네레이터로 전달된 데이터 배열안에 각 원소에 대해서 호출된다. 기본 접근자는 입력 원소를 숫자 원소 두개의 배열로 가정한다. 
 
 ```javascript
 function y1(d) {
@@ -270,7 +270,7 @@ function y1(d) {
 }
 ```
 
-For an example of how to specify a *y1*-accessor, see the similar [x](SVG-Shapes#wiki-area_x) accessor. Note that, like most other graphics libraries, SVG uses the top-left corner as the origin and thus higher values of *y* are *lower* on the screen. For visualization we often want the origin in the bottom-left corner instead; one easy way to accomplish this is to invert the range of the *y*-scale by using range([h, 0]) instead of range([0, h]).
+y1-접근자를 지정하는 방법은 유사한 [x](SVG-Shapes#wiki-area_x) 접근자 내용을 참고하라. 다른 그래픽 라이브러리 처럼 SVG는 시작 지점으로 상단 좌측 모서리를 사용한다. 그래서 *y*값이 높으면 화면상에 *아래쪽*에 위치한다. 시각화(차트)를 위해서는 하단 좌측 모서리를 시작점으로 할 필요가 있다. 이를 위한 가장 쉬운 방법은 `range([0, h])`대신에 `range([h, 0])`을 사용해서 *y*-스케일의 범위를 역치 시키는 것이다. 
 
 <a name="area_interpolate" href="SVG-Shapes#wiki-area_interpolate">#</a> area.<b>interpolate</b>([<i>interpolate</i>])
 
@@ -373,7 +373,7 @@ The *outerRadius*-accessor is invoked in the same manner as other value function
 
 <a name="arc_startAngle" href="SVG-Shapes#wiki-arc_startAngle">#</a> arc.<b>startAngle</b>([<i>angle</i>])
 
-If *angle* is specified, sets the *startAngle*-accessor to the specified function or constant. If *angle* is not specified, returns the current *startAngle*-accessor. Angles are specified in [radians](http://en.wikipedia.org/wiki/Radian), even though SVG typically uses degrees. The angle 0 corresponds to 12 o'clock (negative y) and continues clockwise repeating at 2π. This accessor is invoked on the argument passed to the arc generator. The default accessor assumes that the input data is an object with suitably-named attributes:
+If *angle* is specified, sets the *startAngle*-accessor to the specified function or constant. If *angle* is not specified, returns the current *startAngle*-accessor. Angles are specified in [radians](http://en.wikipedia.org/wiki/Radian), even though SVG typically uses degrees. This accessor is invoked on the argument passed to the arc generator. The default accessor assumes that the input data is an object with suitably-named attributes:
 
 ```javascript
 function startAngle(d) {
@@ -453,10 +453,6 @@ The *type*-accessor is invoked in the same manner as other value functions in D3
 <a name="symbol_size" href="SVG-Shapes#wiki-symbol_size">#</a> symbol.<b>size</b>([<i>size</i>])
 
 If *size* is specified, sets the *size*-accessor to the specified function or constant in square pixels. If *size* is not specified, returns the current *size*-accessor.  The default is 64. This accessor is invoked on the argument passed to the symbol generator. Typically, a *size*-accessor is specified as a function when you want the size of the symbol to encode a [quantitative dimension](Quantitative-Scales) of data, or a constant it you simply want to make all the dots bigger or smaller. If you want to specify a radius rather than the size, you must do so indirectly, for example using a [pow](Quantitative-Scales#wiki-pow) scale with exponent 2.
-
-<a name="symbolTypes" href="SVG-Shapes#wiki-symbolTypes">#</a> d3.svg.<b>symbolTypes</b>
-
-The array of supported [symbol types](#wiki-symbol_type).
 
 <a name="chord" href="SVG-Shapes#wiki-chord">#</a> d3.svg.<b>chord</b>()
 

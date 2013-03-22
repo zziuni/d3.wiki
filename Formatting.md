@@ -1,95 +1,60 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Core]] ▸ **Formatting**
 
-Formatting numbers is one of those things you don't normally think about until an ugly "0.30000000000000004" appears on your axis labels. Also, maybe you want to group thousands to improve readability, and use fixed precision, such as "$1,240.10". Or, maybe you want to display only the significant digits of a particular number. D3 makes this easy using a standard **number format**. For example, to create a function that zero-fills to four digits, say:
+좌표축 라벨에 지저분하게 "0.30000000000000004"라고 표시될 일을 보통 고려하지 않는 이유중 하나는 바로 숫자 포맷팅이 있기 때문이다. "$1,240.10" 처럼 가독성을 위해서 천단위로 끊고 자리수를 고정하거나 아니면 특정 숫자의 유효 자리수만 출력하길 원할 수도 있다. D3는 이런 표준 **숫자 포맷팅** 사용을 쉽게 해준다. 예를 들어, 네자리로 0을 채우는 함수를 만들려면 다음처럼 한다. 
 
 ```javascript
 var zero = d3.format("04d");
 ```
 
-Now you can conveniently format numbers:
+이제 쉽게 포맷팅할 수 있다. 
 
 ```javascript
 zero(2); // "0002"
 zero(123); // "0123"
 ```
 
-In addition to numbers, D3 also supports formatting and parsing [[dates|Time-Formatting]], and [[comma-separated values|CSV]].
+숫자 말고도 D3는 [[날짜|Time-Formatting]]와 [[콤마로 구분한 값(CSV)|CSV]]의 파싱, 포맷팅도 지원한다.
 
 ## Numbers
 
-<a name="d3_format" href="#wiki-d3_format">#</a> d3.<b>format</b>(<i>specifier</i>)
+<a name="d3_format" href="Formatting#wiki-d3_format">#</a> d3.<b>format</b>(<i>specifier</i>)
 
-Returns a new format function with the given string *specifier*. A format function takes a number as the only argument, and returns a string representing the formatted number. The format specifier is modeled after Python 3.1's built-in [[format specification mini-language|http://docs.python.org/release/3.1.3/library/string.html#formatspec]]. The general form of a specifier is [​[fill]align][sign][#][0][width][,][.precision][type].
+*specifier* 를 포맷을 정의하기위한 문자열로 사용하는 신규 포맷 함수를 반환한다. 포맷 함수는 인자로 숫자를 받고 포맷팅된 숫자형 문자열을 반환한다. 포맷을 위한 문자열은 Python 3.1에 내장된 [[format specification mini-language|http://docs.python.org/release/3.1.3/library/string.html#formatspec]]를 본떠서 만들었다. 정의 문자열은 [sign][0][width][,][.precision][type] 형태를 띈다.
 
-The *fill* can be any character other than "{" or "}". The presence of a fill character is signaled by the character following it, which must be one of the *align* options.
+*sign* 은 다음중 하나다. 
 
-The *align* can be:
+* plus ("+") - 음수와 양수에서 +, - 기호를 모두 표기한다. 
+* minus ("-") - 음수에 대해서만 - 기호를 표기한다. (기본값)
+* space (" ") - 양수는 빈 공백이 표기되고 음수는 - 기호를 표기한다.
 
-* ("<") Forces the field to be left-aligned within the available space. 
-* (">") Forces the field to be right-aligned within the available space. (This is the default).
-* ("^") Forces the field to be centered within the available space.
+*comma* (",")는 천단위 구분을 위한 콤마 사용용 옵션이다. 
 
-The *sign* can be:
+*width* 는 최소 자리수를 정의한다. 정의하지 않으면 입력값으로 정의된다. *width* 가 0으로 시작하면 모자란 자리수를 0으로 채울 수 있다. 
 
-* plus ("+") - a sign should be used for both positive and negative numbers.
-* minus ("-") - a sign should be used only for negative numbers. (This is the default.)
-* space (" ") - a leading space should be used on positive numbers, and a minus sign on negative numbers.
+가능한 *type* 값이다.
 
-The "#" option is only valid for binary, octal, or hexadecimal output. If present, it specifies that the output will be prefixed by "0b", "0o", or "0x", respectively.
+* exponent ("e") - [[Number.toExponential|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toExponential]]를 사용한다. (지수)
+* general ("g") - [[Number.toPrecision|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toPrecision]]를 사용한다. 
+* fixed ("f") - [[Number.toFixed|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toFixed]]를 사용한다. (반올림)
+* integer ("d") - [[Number.toString|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toString]]를 사용한다. 정수가 아닌 값은 무시한다. 
+* rounded ("r") - fixed와 비슷하지만 *precision* 로 정의한 자리수에서 반올림한다. 
+* percentage ("%") - fixed와 비슷하지만 "%"접미사를 붙이고 100을 곱한다. 
+* rounded percentage ("p") - rounded와 비슷하지만, "%"접미사를 붙이고 100을 곱한다.
+* SI-prefix ("s") - rounded와 비슷하지만, "9.5M"나 "1.00µ"처럼 단위 접미사를 붙인다. 
 
-The "0" option enables zero-padding.
-
-The *width* defines the minimum field width. If not specified, then the width will be determined by the content.
-
-The *comma* (",") option enables the use of a comma for a thousands separator.
-
-The *precision* indicates how many digits should be displayed after the decimal point for a value formatted with types "f" and "%", or before and after the decimal point for a value formatted with types "g", "r" and "p".
-
-The available *type* values are:
-
-* exponent ("e") - use [[Number.toExponential|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toExponential]].
-* general ("g") - use [[Number.toPrecision|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toPrecision]].
-* fixed ("f") - use [[Number.toFixed|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toFixed]].
-* integer ("d") - use [[Number.toString|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Number/toString]], but ignore any non-integer values.
-* rounded ("r") - like fixed, but round to *precision* significant digits.
-* percentage ("%") - like fixed, but multiply by 100 and suffix with "%".
-* rounded percentage ("p") - like rounded, but multiply by 100 and suffix with "%".
-* binary ("b") - outputs the number in base 2.
-* octal ("o") - outputs the number in base 8.
-* hexadecimal ("x") - outputs the number in base 16, using lower-case letters for the digits above 9.
-* hexadecimal ("X") - outputs the number in base 16, using upper-case letters for the digits above 9.
-* character ("c") - converts the integer to the corresponding unicode character before printing.
-* SI-prefix ("s") - like rounded, but with a unit suffixed such as "9.5M" for mega, or "1.00µ" for micro.
-
-The type "n" is also supported as shorthand for ",g". 
-
-<a name="d3_formatPrefix" href="#wiki-d3_formatPrefix">#</a> d3.<b>formatPrefix</b>(<i>value</i>, <i>precision</i>)
-
-Returns the [SI prefix](http://en.wikipedia.org/wiki/Metric_prefix) for the specified *value* at the specified *precision*. The returned prefix object has two properties:
-
-* symbol - the prefix symbol, such as "M" for millions.
-* scale - the scale function, for converting numbers to the appropriate prefixed scale.
-
-For example:
-
-```js
-var prefix = d3.formatPrefix(1.21e9);
-console.log(prefix.symbol); // "G"
-console.log(prefix.scale(1.21e9)); // 1.21
-```
-
-This method is used by d3.format for the %s format.
+"n" type은 ",g"의 축약표현이다. *precision* 은 "f"와 "%" type으로 포맷팅된 값에서는 소수점 몇자리까지 보여주어야 하는지를 나타내고, "g", "r", "p" type으로 포맷팅된 값에서는 소수점 앞뒤로 몇자리를 보여주어야 하는지를 나타낸다. 
 
 <a name="d3_round" href="Formatting#wiki-d3_round">#</a> d3.<b>round</b>(<i>x</i>[, <i>n</i>])
 
-Returns the value *x* rounded to *n* digits after the decimal point. If *n* is omitted, it defaults to zero. The result is a number. Values are rounded to the closest multiple of 10 to the power minus *n*; if two multiples are equally close, the value is rounded up in accordance with the built-in [[round|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Math/round]] function. Note that the resulting number when converted to a string may be imprecise due to IEEE floating point precision; to format a number to a string with a fixed number of decimal points, use [d3.format](Formatting#wiki-d3_format) instead.
+값 *x* 를 소수점 *n* 자리수에서 반올림한 값을 반환한다. *n* 을 무시하면 기본값은 0이다. 반환값은 숫자이며 가장 가까운 10의 *-n* 제곱의 배수로 근사치를 잡는다.
+가까운 배수가 등거리로 두 개라면, 반환값은 자바스크립트 내장 함수인 [[round|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Math/round]] 와 동일하게 반올림된다. 결과값을 문자열로 변환하면 IEEE 부동소수점 정확도로 인해서 부정확한 값이 될 수도 있다. 소수점 자리수를 정해서 문자열로 숫자를 포매팅할 때는 [d3.format](Formatting#wiki-d3_format)를 사용한다. 
 
 ## Strings
 
 <a name="d3_requote" href="Formatting#wiki-d3_requote">#</a> d3.<b>requote</b>(<i>string</i>)
 
-Returns a quoted (escaped) version of the specified *string* such that the string may be embedded in a regular expression as a string literal.
+정규식에서 문자열 리터럴로 사용될 법한 *string* 의 인용부호(') 제거 버전을 반환한다. 
 
 ## Dates
 
-See the [[d3.time|Time-Formatting]] module.
+[[d3.time|Time-Formatting]] 모듈을 참고하라. 

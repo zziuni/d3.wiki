@@ -1,91 +1,45 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Core]] ▸ **Requests**
 
-You can’t visualize data if you can’t access it! Fortunately, there are many ways to get data into the browser. For small datasets, you might hardcode the data in your script, or embed data in the DOM using [[data attributes|http://ejohn.org/blog/html-5-data-attributes/]]. For larger datasets, you could load an external script that defines your data as a global variable. ([[JSONP|http://en.wikipedia.org/wiki/JSONP]] is a common example of this.) But, the most versatile way of loading data into the browser is using an [[XMLHttpRequest|http://en.wikipedia.org/wiki/XMLHttpRequest]], or **XHR**. This allows data to be loaded _asynchronously_ (so the rest of the page can display while data is loading), and is safer than JSONP. D3’s xhr module simplifies loading and parsing data.
+데이터 시각화를 논하기 전에 우린 먼저 데이터를 가져와야 한다. 데이터를 브라우저로 가져오는 방법은 여러 가지가 있다. 데이터 세트가 작다면 스크립트에 필요한 값을 하드코딩으로 그냥 넣을 수 있다. 아니면 데이터를 변수로 정의한 별도의 자바스크립트 파일을 불러올 수도 있다. ([[JSONP|http://en.wikipedia.org/wiki/JSONP]]가 이에 해당함) HTML5도  [[data 속성|http://ejohn.org/blog/html-5-data-attributes/]]를 사용해서 문서에 직접 데이터를 내장시키는 방법을 제공한다. 하지만 브라우저로 데이터를 불러오는 가장 널리쓰이는 방법은 [[XMLHttpRequest|http://en.wikipedia.org/wiki/XMLHttpRequest]] 즉, **XHR** 이다. XHR은 데이터를 비동기로 불러올 수 있으며 (그래서 데이터를 가져오는 동안 페이지가 비어 보일 수 있다.), JSONP보다 안전하다. D3는 파일에서 데이터를 쉽게 불러오는 핼퍼 메서드를 다양하게 제공한다. 
 
-When loading data asynchronously, code that depends on the loaded data should generally exist within the callback function. For example, see the [[calendar visualization|http://mbostock.github.com/d3/ex/calendar.html]] on the D3 website. Code that doesn't depend on data can run immediately when the page loads. Also, you may find it convenient to save loaded data to the global namespace, so that you can access it after the initial render, such as during a transition. You can do this using closures, or simply assign the loaded data to a global:
+비동기로 데이터를 불러올 때, 데이터 로딩과 관련된 코드는 보통 콜백 함수 안에 있어야 한다. D3 사이트의 [[calendar visualization|http://mbostock.github.com/d3/ex/calendar.html]]가 그 경우다. 데이터와 관련 없는 코드는 페이지가 로드 될 때 바로 실행할 수 있다. 트랜지션를 지속하는 작업같이 초기 렌더링 후에 데이터에 접근할 수 있도록 불러온 데이터를 글로벌 네임스페이스로 저장하는 게 편할 수도 있다. 이를 위해서 클로저를 사용할 수도 있고 단지 전역변수에 불러온 데이터를 할당할 수도 있다. 
 
 ```javascript
 var data; // a global
 
-d3.json("path/to/file.json", function(error, json) {
-  if (error) return console.warn(error);
+d3.json("path/to/file.json", function(json) {
   data = json;
   visualizeit();
 });
 ```
 
-By default, most browsers do not allow cross-domain requests. To [enable cross-domain requests](http://enable-cors.org/), have the server set the header Access-Control-Allow-Origin: *. For more details, see the W3C recommendation on [[Cross-Origin Resource Sharing|http://www.w3.org/TR/cors/]]. For IE9, d3.xhr uses the nonstandard XDomainRequest for cross-domain requests.
+기본적으로 브라우저는 크로스 도메인 요청이 불가능하다. (로컬 파일 시스템에서도 마찬가지다. 그래서 [[README|https://github.com/mbostock/d3/blob/master/README.md]]에서는 예제를 띄울 로컬 웹서버 사용을 권장한다.) 그래서 이런 보안 제한을 우회하기 위해서 JSONP를 사용할 수 있는데, 이 방법은 외부 사이트가 임의를 자바스크립트를 실행 할 수 있기 때문에 보안적인 면에서 안전하지 않다. 대신에,  Access-Control-Allow-Origin: *  HTTP 해더를 사용하자. 이는 브라우저의 안전한 확장 리소스 요청을 보장한다. 자세한 내용은 W3C권고안 [[Cross-Origin Resource Sharing|http://www.w3.org/TR/cors/]]를 참고한다.  
 
-## XHR
+## Issuing Requests
 
-<a name="d3_xhr" href="#wiki-d3_xhr">#</a> d3.<b>xhr</b>(<i>url</i>[, <i>mimeType</i>][, <i>callback</i>])
+<a name="d3_xhr" href="Requests#wiki-d3_xhr">#</a> d3.<b>xhr</b>(<i>url</i>[, <i>mime</i>], <i>callback</i>)
 
-Creates an asynchronous request for specified *url*. An optional *mime type* may be specified as the second argument, such as "text/plain". If a *callback* is specified, the request is immediately issued with the GET method and the callback is invoked asynchronously when the resource is loaded or the request fails; the callback is invoked with two arguments: the error, if any, and the XMLHttpRequest object. The response object is undefined if an error occurs. If no callback is specified, the returned request can be issued using [xhr.get](#wiki-get), [xhr.post](#wiki-post) or similar, and handled using [xhr.on](#wiki-on).
+*url* 로 HTTP GET 요청을 날린다. "application/json"같은 *mime* 타입을 두 번째 전달인자로 사용할 수 있다. 요청은 비동기로 동작해서 요청을 연 후에 이 메서드는 바로 반환된다. 데이터가 사용가능해졌을 때, 지정한 *callback* 이 [[XMLHttpRequest|http://www.w3.org/TR/XMLHttpRequest/]] 객체를 인자로 받으며 호출된다. 에러가 발생하면 콜백 함수는 null 인자를 받아서 실행된다. 
 
-<a name="header" href="#wiki-header">#</a> xhr.<b>header</b>(<i>name</i>[, <i>value</i>])
+이 메서드는 일반적으로 직접 사용할 일은 없고, 데이터 타입별로 메서드중 하나를 사용한다. 예를 들어 일반 텍스트는 [text](Requests#wiki-d3_text), JSON은 [json](Requests#wiki-d3_json), XML은 [xml](Requests#wiki-d3_xml), HTML은 [html](Requests#wiki-d3_html), CSV 파일은 [[csv|CSV]]를 사용한다. 
 
-If *value* is specified, sets the request header with the specified *name* to the specified value. If *value* is null, removes the request header with the specified *name*. If *value* is not specified, returns the current value of the request header with the specified *name*. Header names are case-insensitive. Request headers can only be modified before the request is [sent](#wiki-sent).
+<a name="d3_text" href="Requests#wiki-d3_text">#</a> d3.<b>text</b>(<i>url</i>[, <i>mime</i>], <i>callback</i>)
 
-<a name="mimeType" href="#wiki-mimeType">#</a> xhr.<b>mimeType</b>([<i>type</i>])
+*url* 로 텍스트 파일을 위한 HTTP GET 요청을 날린다. "text/plain" 같은 *mine* 타입을 두 번째 전달인자로 사용할 수 있다. 요청은 비동기로 동작해서 요청을 연 후에 이 메서드는 바로 반환된다. 텍스트가 사용가능해졌을 때, 요청객체의 `responseText` 속성에 텍스트 문자열을 인자로 받으며 지정한 *callback* 이 호출된다. 에러가 발생하면 콜백 함수는 null 인자를 받아서 실행된다. 
 
-If *type* is specified, sets the request mime type to the specified value. If *type* is null, clears the current mime type, if any. If *type* is not specified, returns the current mime type, which defaults to null. The mime type is used to both set the ["Accept" request header](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html) and for [overrideMimeType](http://www.w3.org/TR/XMLHttpRequest/#the-overridemimetype%28%29-method), where supported. Request headers can only be modified before the request is [sent](#wiki-sent).
+<a name="d3_json" href="Requests#wiki-d3_json">#</a> d3.<b>json</b>(<i>url</i>, <i>callback</i>)
 
-<a name="response" href="#wiki-response">#</a> xhr.<b>response</b>(<i>value</i>)
+*url* 로 JSON파일을 위한 HTTP GET 요청을 날린다. 이때 *mine* 타입은 "application/json” 이다. 요청은 비동기로 동작해서 요청을 연 후에 이 메서드는 바로 반한된다.  
+텍스트가 사용가능해지면 요청객체의 `responseText` 속성 값을 파싱한 JSON 결과(보통은 파일 내용을 토대로한 객체나 배열)를 인자로 넘겨서 *callback* 을 호출한다. 에러가 발생하면 콜백 함수는 null 인자를 받아서 실행된다. 
 
-If *value* is specified, sets the response value function to the specified function. If *value* is not specified, returns the current response value function, which defaults to the identity function. The response value function is used to map the response XMLHttpRequest object to its associated data value. For example, for text requests, you might use `function(request) { return request.responseText; }`, whereas for JSON requests, you might use `function(request) { return JSON.parse(request.responseText); }`.
+<a name="d3_xml" href="Requests#wiki-d3_xml">#</a> d3.<b>xml</b>(<i>url</i>[, <i>mime</i>], <i>callback</i>)
 
-<a name="get" href="#wiki-get">#</a> xhr.<b>get</b>([<i>callback</i>])
+*url* 로 XML 파일을 위한 HTTP GET 요청을 날린다. "application/xml"같은 *mime* 타입을 두 번째 전달인자로 사용할 수 있다. 요청은 비동기로 동작해서 요청을 연 후에 이 메서드는 바로 반환된다. XML 내용이 사용가능해면 요청객체의 `responseXML` 속성에서 불러온 XML 내용의 root(document) 문서요소를 인자로 넘겨서 *callback* 을 호출한다. 에러가 발생하면 콜백 함수는 null 인자를 받아서 실행된다. 
 
-Issues this request using the GET method. If a *callback* is specified, it will be invoked asynchronously when the request is done or errors; the callback is invoked with two arguments: the error, if any, and the response value. The response value is undefined if an error occurs. If no *callback* is specified, then "load" and "error" listeners should be registered via [xhr.on](#wiki-on). This method is a convenience wrapper of [xhr.send](#wiki-send).
+<a name="d3_html" href="Requests#wiki-d3_html">#</a> d3.<b>html</b>(<i>url</i>, <i>callback</i>)
 
-<a name="post" href="#wiki-post">#</a> xhr.<b>post</b>([<i>data</i>][, <i>callback</i>])
+*url* 로 HTML 파일을 위한 HTTP GET 요청을 날린다. *mime* 타입은 "text/html"를 사용한다. 요청은 비동기로 동작해서 요청을 연 후에 이 메서드는 바로 반환된다. HTML 내용이 사용가능해지면 불러온 HTML 내용의 root (document) 문서요소를 인자로 넘겨서 *callback* 을 호출한다.에러가 발생하면 콜백 함수는 null 인자를 받아서 실행된다. 
 
-Issues this request using the POST method, optionally posting the specified *data* in the request body. If a *callback* is specified, it will be invoked asynchronously when the request is done or errors; the callback is invoked with two arguments: the error, if any, and the response value. The response value is undefined if an error occurs. If no *callback* is specified, then "load" and "error" listeners should be registered via [xhr.on](#wiki-on). This method is a convenience wrapper of [xhr.send](#wiki-send).
+<a name="d3_csv" href="CSV">#</a> d3.<b>csv</b>(<i>url</i>, <i>callback</i>)
 
-<a name="send" href="#wiki-send">#</a> xhr.<b>send</b>(<i>method</i>[, <i>data</i>][, <i>callback</i>])
-
-Issues this request using the specified *method*, optionally posting the specified *data* in the request body. If a *callback* is specified, it will be invoked asynchronously when the request is done or errors; the callback is invoked with two arguments: the error, if any, and the response value. The response value is undefined if an error occurs. If no *callback* is specified, then "load" and "error" listeners should be registered via [xhr.on](#wiki-on).
-
-<a name="abort" href="#wiki-abort">#</a> xhr.<b>abort</b>()
-
-Aborts this request, if it is currently in-flight. See [XMLHttpRequest’s abort](http://www.w3.org/TR/XMLHttpRequest/#the-abort%28%29-method).
-
-<a name="on" href="#wiki-on">#</a> xhr.<b>on</b>(<i>type</i>[, <i>listener</i>])
-
-Adds or removes an event *listener* to this request for the specified *type*. The type must be one of the following:
-
-* progress - to monitor the [progress of the request](http://www.w3.org/TR/progress-events/).
-* load - when the request completes successfully.
-* error - when the request completes unsuccessfully; this includes 4xx and 5xx response codes.
-
-If an event listener was already registered for the same type, the existing listener is removed before the new listener is added. To register multiple listeners for the same event type, the type may be followed by an optional namespace, such as "load.foo" and "load.bar". To remove a listener, pass null as the listener.
-
-If *listener* is not specified, returns the currently-assigned listener for the specified type, if any.
-
-## Convenience Methods
-
-Often, d3.xhr is not used directly. Instead, one of the type-specific methods is used instead, such as [d3.text](#wiki-d3_text) for plain text, [d3.json](#wiki-d3_json) for JSON, [d3.xml](#wiki-d3_xml) for XML, [d3.html](#wiki-d3_html) for HTML, or [d3.csv](#wiki-d3_csv) for comma-separated values.
-
-<a name="d3_text" href="Requests#wiki-d3_text">#</a> d3.<b>text</b>(<i>url</i>[, <i>mimeType</i>][, <i>callback</i>])
-
-Creates a request for the text file at the specified *url*. An optional *mime type* may be specified as the second argument, such as "text/plain". If a *callback* is specified, the request is immediately issued with the GET method, and the callback will be invoked asynchronously when the file is loaded or the request fails; the callback is invoked with two arguments: the error, if any, and the response text. The response text is undefined if an error occurs. If no callback is specified, the returned request can be issued using xhr.get or similar, and handled using xhr.on.
-
-<a name="d3_json" href="Requests#wiki-d3_json">#</a> d3.<b>json</b>(<i>url</i>[, <i>callback</i>])
-
-Creates a request for the [JSON](http://json.org) file at the specified *url* with the mime type "application/json". If a *callback* is specified, the request is immediately issued with the GET method, and the callback will be invoked asynchronously when the file is loaded or the request fails; the callback is invoked with two arguments: the error, if any, and the parsed JSON. The parsed JSON is undefined if an error occurs. If no callback is specified, the returned request can be issued using xhr.get or similar, and handled using xhr.on.
-
-<a name="d3_xml" href="Requests#wiki-d3_xml">#</a> d3.<b>xml</b>(<i>url</i>[, <i>mimeType</i>][, <i>callback</i>])
-
-Creates a request for the XML file at the specified *url*. An optional *mime type* may be specified as the second argument, such as "application/xml". If a *callback* is specified, the request is immediately issued with the GET method, and the callback will be invoked asynchronously when the file is loaded or the request fails; the callback is invoked with two arguments: the error, if any, and the parsed XML as a [document](http://www.w3.org/TR/XMLHttpRequest/#the-responsexml-attribute). The parsed XML is undefined if an error occurs. If no callback is specified, the returned request can be issued using xhr.get or similar, and handled using xhr.on.
-
-<a name="d3_html" href="Requests#wiki-d3_html">#</a> d3.<b>html</b>(<i>url</i>[, <i>callback</i>])
-
-Creates a request for the HTML file at the specified *url* with the mime type "text/html". If a *callback* is specified, the request is immediately issued with the GET method, and the callback will be invoked asynchronously when the file is loaded or the request fails; the callback is invoked with two arguments: the error, if any, and the parsed HTML as a [document fragment](https://developer.mozilla.org/en-US/docs/DOM/range.createContextualFragment). The parsed HTML is undefined if an error occurs. If no callback is specified, the returned request can be issued using xhr.get or similar, and handled using xhr.on.
-
-<a name="d3_csv" href="CSV">#</a> d3.<b>csv</b>(<i>url</i>[, <i>callback</i>])
-
-Creates a request for the [[CSV]] file at the specified *url* with the mime type "text/csv". If a *callback* is specified, the request is immediately issued with the GET method, and the callback will be invoked asynchronously when the file is loaded or the request fails; the callback is invoked with two arguments: the error, if any, and the array of [parsed rows](CSV#wiki-parse) per [RFC 4180](http://tools.ietf.org/html/rfc4180). The rows array is undefined if an error occurs. If no callback is specified, the returned request can be issued using xhr.get or similar, and handled using xhr.on.
-
-<a name="d3_tsv" href="CSV#wiki-tsv">#</a> d3.<b>tsv</b>(<i>url</i>[, <i>callback</i>])
-
-Creates a request for the [TSV](CSV#wiki-d3_tsv) file at the specified *url* with the mime type "text/tab-separated-values". If a *callback* is specified, the request is immediately issued with the GET method, and the callback will be invoked asynchronously when the file is loaded or the request fails; the callback is invoked with two arguments: the error, if any, and the array of [parsed rows](CSV#wiki-tsv_parse) per [RFC 4180](http://tools.ietf.org/html/rfc4180). The rows array is undefined if an error occurs. If no callback is specified, the returned request can be issued using xhr.get or similar, and handled using xhr.on.
+[[CSV]]를 참고. 

@@ -1,18 +1,18 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[SVG]] ▸ **SVG Axes**
 
-D3’s [axis component](http://bl.ocks.org/1166403) displays reference lines for scales automatically. This lets you focus on displaying the data, while the axis component takes care of the tedious task of drawing axes and labeled ticks.
+D3의 [axis 컴포넌트](http://bl.ocks.org/1166403)는 자동으로 스케일링 되는 참조 라인을 출력한다. axis 컴포넌트가 축을 그리고 축에 구분자에 라벨링을 하는 지루한 작업을 관리해주므로 개발자는 데이터 표현에만 집중할 수 있다.
 
 ## Axis
 
-The axis component is designed to work with D3’s [quantitative](Quantitative-Scales), [time](Time-Scales) and [ordinal](Ordinal-Scales) scales.
+축(axis) 컴포넌트는 D3의 모든 [quantitative scales](Quantitative-Scales)와 함께 사용할 수 있도록 설계되었다.
 
 <a name="axis" href="SVG-Axes#wiki-axis">#</a> d3.svg.<b>axis</b>()
 
-Create a new default axis.
+기본 축을 새로 생성한다. 
 
 <a name="_axis" href="SVG-Axes#wiki-_axis">#</a> <b>axis</b>(<i>selection</i>)
 
-Apply the axis to a [selection](Selections) or [transition](Transitions). The selection must contain an SVG or G element. For example:
+[selection](Selections)이나 [transition](Transitions)으로 축을 적용한다. selection은 SVG나 G element를 갖고 있어야 한다. 예제를 보자. 
 
 ```js
 d3.select("body").append("svg")
@@ -26,11 +26,11 @@ d3.select("body").append("svg")
 
 <a name="scale" href="#wiki-scale">#</a> axis.<b>scale</b>([<i>scale</i>])
 
-Get or set the associated scale. If *scale* is specified, sets the scale and returns the axis. If *scale* is not specified, returns the current scale which defaults to a linear scale.
+축과 관련된 스케일을 get or set. *scale*을 인자로 넘기면 스케일을 지정하고 축을 반환한다. *scale* 인자가 없으면 현재 스케일을 반환한다. 기본값은 linear scale. 
 
 <a name="orient" href="#wiki-orient">#</a> axis.<b>orient</b>([<i>orientation</i>])
 
-Get or set the position of the ticks and their labels in relation to the axis path. If instead you want to determine the position of the axis with respect to the plot, use the [[transform|http://www.w3.org/TR/SVG/coords.html#TransformAttribute]] attribute. If *orientation* is specified, sets the axis *orientation* and returns the axis. If *orientation* is not specified, returns the current orientation, which defaults to "bottom". Valid values are "top", "bottom", "left" and "right". For a vertical axis, specify "left" or "right"; for a horizontal axis, specify "top" or "bottom".
+축 위치를 set, get 한다. *orientation* 인자를 넘기면 축 위치를 지정하고 그 축을 반환한다. *orientation* 인자를 지정하지 않으면 현재 축 위치를 반환한다. 기본값은 "buttom"이다. 유효한 값은 "top", "bottom", "left", "right"이다. 수직 축은 "left", "right"를 지정하고 수평축은 "buttom", "top"을 지정한다. 
 
 <a name="ticks" href="#wiki-ticks">#</a> axis.<b>ticks</b>([<i>arguments…</i>])
 
@@ -52,16 +52,16 @@ The explicit tick values take precedent over the tick arguments set by [axis.tic
 
 <a name="tickSubdivide" href="#wiki-tickSubdivide">#</a> axis.<b>tickSubdivide</b>([<i>count</i>])
 
-Get or set the tick subdivision count. If *count* is specified, sets the number of uniform subdivision ticks to make **between major tick marks** and returns the axis. If *count* is not specified, returns the current subdivision tick count which defaults to zero. The specified *count* specifies the number of _minor_ ticks, which is one less than the number of _subdivisions_. For example, `axis.tickSubdivide(true)` produces one minor tick per major tick, thus cutting the space between each major tick in two. As another example, decimal subdivision is specified as `axis.tickSubdivide(9)`.
+하위 구분자의 개수를 get or set. *count*를 인자로 넘기면, **주 구분자 마크 사이**를 몇 등분할 건지 지정한 후에 축(axis)를 반환한다. *count* 인자를 넘기지 않으면 하위 구분이 현재 몇등분 되었는지 반환한다. 기본값은 0. 지정한 *count*는 하위 구분자 수를 실제 구분된 수 보다 하나 작게 설정한다.(3등분하면 구분자는 2개라는 뜻.) 예를 들면 `axis.tickSubdivide( true )`는 주 구분자당 이등분 한다는 뜻이고, `axis.tickSubdivide( 9 )`는 십등분 한다는 뜻이다. 
 
 <a name="tickSize" href="#wiki-tickSize">#</a> axis.<b>tickSize</b>([<i>major</i>[​[, <i>minor</i>], <i>end</i>]])
 
-Get or set the size of major, minor and end ticks. The end ticks are determined by the associated scale's domain extent, and are part of the generated path domain rather than a tick line. Note that the end ticks may be close or even overlapping with the first or last tick. An end tick size of 0 suppresses end ticks. For example:
+주 구분자, 하위 구분자, 종료 구분자 크기 get or set. 종료 구분자는 스케일의 입력 범위(domain)를 고려해서 결정된다. 그래서 구분선이라기보단 생성된 입력 범위 패스의 일부다. 종료 구분자는 처음과 끝 구분자의 곁에 있거나 덥어쓸 수도 있다. 종료 구분자 크기가 0이면 종료 구분자는 보이지 않는다. 예제를 보자. 
 
 ```js
-axis.tickSize(6); // sets the major, minor and end to 6
-axis.tickSize(6, 0); // sets major and minor to 6, end to 0
-axis.tickSize(6, 3, 0); // sets major to 6, minor to 3, and end to 0
+axis.tickSize(6); // 주, 하위, 종료 구문자 모두 크기가 6.
+axis.tickSize(6, 0); // 주, 하위 구분자는 6. 종료 구분자는 0.
+axis.tickSize(6, 3, 0); // 주 구분자는 6, 하위는 3. 종료는 0.
 ```
 
 <a name="tickPadding" href="#wiki-tickPadding">#</a> axis.<b>tickPadding</b>([<i>padding</i>])
@@ -72,6 +72,6 @@ Set or get the padding between ticks and tick labels. If *padding* is specified,
 
 Set or get the tick value formatter for labels. If *format* is specified, sets the format to the specified function and returns the axis. If *format* is not specified, returns the current format function, which defaults to null. A null format indicates that the scale's default formatter should be used, which is generated by calling [scale.tickFormat](Quantitative-Scales#wiki-linear_tickFormat). In this case, the arguments specified by [ticks](#wiki-ticks) are likewise passed to scale.tickFormat.
 
-See [d3.format](Formatting#wiki-d3_format) for help creating formatters. For example, `axis.tickFormat(d3.format(",.0f"))` will display integers with comma-grouping for thousands. Defining the formatter first: `var commasFormatter = d3.format(",.0f")` lets you to call it as a function of your data, for example, to add currency units in front of the comma-grouped integers: `.tickFormat(function(d) { return "$" + commasFormatter(d); })`.
+See [d3.format](Formatting#wiki-d3_format) for help creating formatters. For example, `axis.tickFormat(d3.format(",.0f"))` will display integers with comma-grouping for thousands.
 
 Note: for log scales, the number of ticks cannot be customized; however, the number of tick labels *can* be customized via [ticks](#wiki-ticks). Likewise, the tick formatter for log scales is typically specified via ticks rather than tickFormat, so as to preserve the default label-hiding behavior.

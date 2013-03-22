@@ -1,682 +1,297 @@
 > [Wiki](Home) ▸ **API Reference**
 
-Everything in D3 is scoped under the `d3` namespace. D3 uses [[semantic versioning|http://semver.org]]. You can find the current version of D3 as `d3.version`.
+D3의 모든 기능은 네임스페이스 `d3`에 물려있다. D3는 비표준 브라우저와의 호환을 위한 [[Date.now|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date/now]]와 [[Object.create|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/create]]를 제외하고는 글로벌 네임스페이스에 아무것도 두지 않는다. 
+
+D3는 [[의미론적 버전 지정법|http://semver.org]]을 사용한다. D3의 버전은 `d3.version`으로 확인할 수 있다. 
+
+
 
 ## [d3 (core)](Core)
 
 ### [[Selections]]
-
-* [[d3.select|Selections#wiki-d3_select]] - select an element from the current document.
-* [[d3.selectAll|Selections#wiki-d3_selectAll]] - select multiple elements from the current document.
-* [[selection.attr|Selections#wiki-attr]] - get or set attribute values.
-* [[selection.classed|Selections#wiki-classed]] - add or remove CSS classes.
-* [[selection.style|Selections#wiki-style]] - get or set style properties.
-* [[selection.property|Selections#wiki-property]] - get or set raw properties.
-* [[selection.text|Selections#wiki-text]] - get or set text content.
-* [[selection.html|Selections#wiki-html]] - get or set inner HTML content.
-* [[selection.append|Selections#wiki-append]] - create and append new elements.
-* [[selection.insert|Selections#wiki-insert]] - create and insert new elements before existing elements.
-* [[selection.remove|Selections#wiki-remove]] - remove elements from the document.
-* [[selection.data|Selections#wiki-data]] - get or set data for a group of elements, while computing a relational join.
-* [[selection.enter|Selections#wiki-enter]] - returns placeholders for missing elements.
-* [[selection.exit|Selections#wiki-exit]] - returns elements that are no longer needed.
-* [[selection.datum|Selections#wiki-datum]] - get or set data for individual elements, without computing a join.
-* [[selection.filter|Selections#wiki-filter]] - filter a selection based on data.
-* [[selection.sort|Selections#wiki-sort]] - sort elements in the document based on data.
-* [[selection.order|Selections#wiki-order]] - reorders elements in the document to match the selection.
-* [[selection.on|Selections#wiki-on]] - add or remove event listeners for interaction.
-* [[selection.transition|Selections#wiki-transition]] - start a transition on the selected elements.
-* [[selection.each|Selections#wiki-each]] - call a function for each selected element.
-* [[selection.call|Selections#wiki-call]] - call a function passing in the current selection.
-* [[selection.empty|Selections#wiki-empty]] - returns true if the selection is empty.
-* [[selection.node|Selections#wiki-node]] - access the first node in a selection.
-* [[selection.select|Selections#wiki-select]] - subselect a descendant element for each selected element.
-* [[selection.selectAll|Selections#wiki-selectAll]] - subselect multiple descendants for each selected element.
-* [[d3.selection|Selections#wiki-d3_selection]] - augment the selection prototype, or test instance types.
-* [[d3.event|Selections#wiki-d3_event]] - access the current user event for interaction.
-* [[d3.mouse|Selections#wiki-d3_mouse]] - gets the mouse position relative to a specified container.
-* [[d3.touches|Selections#wiki-d3_touches]] - gets the touch positions relative to a specified container.
+* [[d3.select|Selections#d3_select]] - 현재 문서에서 문서요소 하나를 선택한다. 
+* [[d3.selectAll|Selections#d3_selectAll]] - 현재 문서에서 문서요소 여러개를 선택한다. 
+* [[selection.attr|Selections#attr]] - 속성값을 지정하거나 가져온다.
+* [[selection.classed|Selections#classed]] - CSS 클래스를 추가하거나 제거한다.
+* [[selection.style|Selections#style]] - CSS 스타일 프로퍼티를 지정하거나 가져온다.
+* [[selection.property|Selections#property]] - 프로퍼티의 원래 값을 지정하거나 가져온다. 
+* [[selection.text|Selections#text]] - 텍스트 컨텐츠를 지정하거나 가져온다. 
+* [[selection.html|Selections#html]] - HTML 컨텐츠를 지정하거나 가져온다.
+* [[selection.append|Selections#append]] - 새로운 문서요소를 생성하고 추가한다. 
+* [[selection.insert|Selections#insert]] - 존재하는 문서요소 앞에 새로운 문서요소를 생성하고 추가한다. 
+* [[selection.remove|Selections#remove]] - 문서에서 문서요소를 제거한다. 
+* [[selection.data|Selections#data]] - 참조 연결 계산을 통해 데이터를 문서요소 그룹을 위해 지정하거나 가져온다. 
+* [[selection.enter|Selections#enter]] - 부족한 문서요소를 위한 플레이스홀더를 반환한다.
+* [[selection.exit|Selections#exit]] - 더 이상 필요없는 문서요소를 반환한다.
+* [[selection.filter|Selections#filter]] - 데이터 기반으로 선택물을 필터링한다.
+* [[selection.datum|Selections#datum]] - 결합 연산없이 개별 문서요소에 대한 데이터를 지정하거나 가져온다. 
+* [[selection.sort|Selections#sort]] - 데이터 기반으로 문서의 문서요소를 정렬한다. 
+* [[selection.order|Selections#order]] - 선택물과 일치하기 위해서 문서에 문서요소를 랜더링한다. 
+* [[selection.on|Selections#on]] - 인터렉션을 위한 이벤트 리스너를 추가하거나 제거한다.
+* [[selection.transition|Selections#transition]] - 선택한 문서요소에서 변환(transition)을 시작한다. 
+* [[selection.each|Selections#each]] - 선택한 문서요소 별로 함수를 호출한다. 
+* [[selection.call|Selections#call]] - 해당 선택물에서 함수를 호출한다. 
+* [[selection.empty|Selections#empty]] - 선택물이 비어있으면 true를 반환한다. 
+* [[selection.node|Selections#node]] - 선택물의 첫번째 노드에 접근한다. 
+* [[selection.select|Selections#select]] - 선택한 문서요소 별로 자손 문서요소 하나씩을 하위선택물로 선택한다. 
+* [[selection.selectAll|Selections#select]] - 선택한 문서요소 별로 여러개의 자손문서요소를 하위선택물로 선택한다. 
+* [[d3.selection|Selections#d3_selection]] - 선택물의 prototype를 추가하거나 인스턴스 타입를 체크한다. 
+* [[d3.event|Selections#d3_event]] - 인터렉션을 위한 해당 사용자 이벤트에 접근한다.
+* [[d3.mouse|Selections#d3_mouse]] - 지정한 컨테이너 기준의 마우스 좌표를 반환한다. 
+* [[d3.touches|Selections#d3_touches]] - 지정한 컨테이너 기준으로 터치 좌표를 반환한다.
 
 ### [[Transitions]]
 
-* [[d3.transition|Transitions#wiki-d3_transition]] - start an animated transition.
-* [[transition.delay|Transitions#wiki-delay]] - specify per-element delay in milliseconds.
-* [[transition.duration|Transitions#wiki-duration]] - specify per-element duration in milliseconds.
-* [[transition.ease|Transitions#wiki-ease]] - specify transition easing function.
-* [[transition.attr|Transitions#wiki-attr]] - smoothly transition to the new attribute value.
-* [[transition.attrTween|Transitions#wiki-attrTween]] - smoothly transition between two attribute values.
-* [[transition.style|Transitions#wiki-style]] - smoothly transition to the new style property value.
-* [[transition.styleTween|Transitions#wiki-styleTween]] - smoothly transition between two style property values.
-* [[transition.text|Transitions#wiki-text]] - set the text content when the transition starts.
-* [[transition.tween|Transitions#wiki-tween]] - specify a custom tween operator to run as part of the transition.
-* [[transition.select|Transitions#wiki-select]] - start a transition on a descendant element for each selected element.
-* [[transition.selectAll|Transitions#wiki-selectAll]] - start a transition on multiple descendants for each selected element.
-* [[transition.filter|Transitions#wiki-filter]] - filter a transition based on data.
-* [[transition.transition|Transitions#wiki-transition]] - when this transition ends, start another one on the same elements.
-* [[transition.remove|Transitions#wiki-remove]] - remove selected elements at the end of a transition.
-* [[transition.each|Transitions#wiki-each]] - add a listener for transition end events.
-* [[transition.call|Transitions#wiki-call]] - call a function passing in the current transition.
-* [[d3.ease|Transitions#wiki-d3_ease]] - customize transition timing.
-* [[ease|Transitions#wiki-_ease]] - a parametric easing function.
-* [[d3.timer|Transitions#wiki-d3_timer]] - start a custom animation timer.
-* [[d3.timer.flush|Transitions#wiki-d3_timer_flush]] - immediately execute any zero-delay timers.
-* [[d3.interpolate|Transitions#wiki-d3_interpolate]] - interpolate two values.
-* [[interpolate|Transitions#wiki-_interpolate]] - a parametric interpolation function.
-* [[d3.interpolateNumber|Transitions#wiki-d3_interpolateNumber]] - interpolate two numbers.
-* [[d3.interpolateRound|Transitions#wiki-d3_interpolateRound]] - interpolate two integers.
-* [[d3.interpolateString|Transitions#wiki-d3_interpolateString]] - interpolate two strings.
-* [[d3.interpolateRgb|Transitions#wiki-d3_interpolateRgb]] - interpolate two RGB colors.
-* [[d3.interpolateHsl|Transitions#wiki-d3_interpolateHsl]] - interpolate two HSL colors.
-* [[d3.interpolateLab|Transitions#wiki-d3_interpolateLab]] - interpolate two L\*a\*b\* colors.
-* [[d3.interpolateHcl|Transitions#wiki-d3_interpolateHcl]] - interpolate two HCL colors.
-* [[d3.interpolateArray|Transitions#wiki-d3_interpolateArray]] - interpolate two arrays of values.
-* [[d3.interpolateObject|Transitions#wiki-d3_interpolateObject]] - interpolate two arbitrary objects.
-* [[d3.interpolateTransform|Transitions#wiki-d3_interpolateTransform]] - interpolate two 2D matrix transforms.
-* [[d3.interpolators|Transitions#wiki-d3_interpolators]] - register a custom interpolator.
+* [[d3.transition|Transitions#d3_transition]] - 애니메이션된 트랜지션을 시작한다. 
+* [[transition.delay|Transitions#delay]] - 문서요소당 지연시간(밀리초)를 지정한다. 
+* [[transition.duration|Transitions#duration]] - 문서요소당 지속시간(밀리초)를 지정한다. 
+* [[transition.ease|Transitions#ease]] - 트랜지션에 이징함수를 지정한다. 
+* [[transition.attr|Transitions#attr]] - 새로운 속성 값으로 부드럽게 트랜지션한다. 
+* [[transition.attrTween|Transitions#attrTween]] - 두 속성값 사이를 부드럽게 트랜지션 한다. 
+* [[transition.style|Transitions#style]] - 새로운 CSS 스타일 프로퍼티 값으로 부드럽게 트랜지션한다. 
+* [[transition.styleTween|Transitions#styleTween]] - 두개의 CSS 프로퍼티 값 사이를 부드럽게 트랜지션한다. 
+* [[transition.text|Transitions#text]] - 트랜지션이 시작할 때, 텍스트 컨텐츠를 지정한다. 
+* [[transition.tween|Transitions#tween]] - 트랜지션의 한 부분으로 실행하기 위한 사용자 지정 tween 연산자를 지정한다. 
+* [[transition.select|Transitions#select]] - 선택물의 각 문서요소의 자손 요소에서 트랜지션을 시작한다. 
+* [[transition.selectAll|Transitions#selectAll]] - 선택물의 각 문서요소의 자손요소들에서 트랜지션을 시작한다. 
+* [[transition.transition|Transitions#transition]] - 동일 문서요소에서 다른 트랜지션을 시작한다. 
+* [[transition.remove|Transitions#remove]] - 트랜지션 종료시점에 선택된 문서요소를 제거한다. 
+* [[transition.each|Transitions#each]] - 트랜지션 end 이벤트의 리스너를 추가한다. 
+* [[transition.call|Transitions#call]] - 전달된 함수를 해당 트랜지션에서 호출한다. 
+* [[d3.tween|Transitions#d3_tween]] - 트랜지션의 보간작업(interpolation)을 수정한다.
+* [[d3.ease|Transitions#d3_ease]] - 트랜지션의 타이밍을 수정한다. 
+* [[ease|Transitions#_ease]] - 파마미터 이징 함수. 
+* [[d3.timer|Transitions#d3_timer]] - 사용자 정의 애니메이션 타이머를 시작한다. 
+* [[d3.timer.flush|Transitions#d3_timer_flush]] - 타이머를 지연없이 바로 실행한다. 
+* [[d3.interpolate|Transitions#d3_interpolate]] - 두 값사이를 보간한다. 
+* [[interpolate|Transitions#_interpolate]] - 파라미터 포간 작업 함수 
+* [[d3.interpolateNumber|Transitions#d3_interpolateNumber]] - 두 숫자 사이를 보간한다. 
+* [[d3.interpolateRound|Transitions#d3_interpolateRound]] - 두 정수 사이를 보간한다. 
+* [[d3.interpolateString|Transitions#d3_interpolateString]] - 두 문자열 사이를 보간한다. 
+* [[d3.interpolateRgb|Transitions#d3_interpolateRgb]] - 두 RGB 색상 사이를 보간한다. 
+* [[d3.interpolateHsl|Transitions#d3_interpolateHsl]] - 두 HSL 색상 사이를 보간한다. 
+* [[d3.interpolateLab|Transitions#d3_interpolateLab]] - 두 L\*a\*b\* 색상 사이를 보간한다. 
+* [[d3.interpolateHcl|Transitions#d3_interpolateHcl]] - 두 HCL 색상 사이를 보간한다. 
+* [[d3.interpolateArray|Transitions#d3_interpolateArray]] - 두 배열 사이를 보간한다. 
+* [[d3.interpolateObject|Transitions#d3_interpolateObject]] - 두 객체의 속성을 보간한다. 
+* [[d3.interpolateTransform|Transitions#d3_interpolateTransform]] - 두 개의 2D 행렬 변환를 보간한다. 
+* [[d3.interpolators|Transitions#d3_interpolators]] - 사용자 정의 인터폴레이터를 등록한다.
+
 
 ### [[Working with Arrays|Arrays]]
 
-* [[d3.ascending|Arrays#wiki-d3_ascending]] - compare two values for sorting.
-* [[d3.descending|Arrays#wiki-d3_descending]] - compare two values for sorting.
-* [[d3.min|Arrays#wiki-d3_min]] - find the minimum value in an array.
-* [[d3.max|Arrays#wiki-d3_max]] - find the maximum value in an array.
-* [[d3.extent|Arrays#wiki-d3_extent]] - find the minimum and maximum value in an array.
-* [[d3.sum|Arrays#wiki-d3_sum]] - compute the sum of an array of numbers.
-* [[d3.mean|Arrays#wiki-d3_mean]] - compute the arithmetic mean of an array of numbers.
-* [[d3.median|Arrays#wiki-d3_median]] - compute the median of an array of numbers (the 0.5-quantile).
-* [[d3.quantile|Arrays#wiki-d3_quantile]] - compute a quantile for a sorted array of numbers.
-* [[d3.bisect|Arrays#wiki-d3_bisect]] - search for a value in a sorted array.
-* [[d3.bisectRight|Arrays#wiki-d3_bisectRight]] - search for a value in a sorted array.
-* [[d3.bisectLeft|Arrays#wiki-d3_bisectLeft]] - search for a value in a sorted array.
-* [[d3.bisector|Arrays#wiki-d3_bisector]] - bisect using an accessor.
-* [d3.shuffle](Arrays#wiki-d3_shuffle) - randomize the order of an array.
-* [[d3.permute|Arrays#wiki-d3_permute]] - reorder an array of elements according to an array of indexes.
-* [[d3.zip|Arrays#wiki-d3_zip]] - transpose a variable number of arrays.
-* [[d3.transpose|Arrays#wiki-d3_transpose]] - transpose an array of arrays.
-* [[d3.keys|Arrays#wiki-d3_keys]] - list the keys of an associative array.
-* [[d3.values|Arrays#wiki-d3_values]] - list the values of an associated array.
-* [[d3.entries|Arrays#wiki-d3_entries]] - list the key-value entries of an associative array.
-* [[d3.merge|Arrays#wiki-d3_merge]] - merge multiple arrays into one array.
-* [[d3.range|Arrays#wiki-d3_range]] - generate a range of numeric values.
-* [[d3.nest|Arrays#wiki-d3_nest]] - group array elements hierarchically.
-* [[nest.key|Arrays#wiki-nest_key]] - add a level to the nest hierarchy.
-* [[nest.sortKeys|Arrays#wiki-nest_sortKeys]] - sort the current nest level by key.
-* [[nest.sortValues|Arrays#wiki-nest_sortValues]] - sort the leaf nest level by value.
-* [[nest.rollup|Arrays#wiki-nest_rollup]] - specify a rollup function for leaf values.
-* [[nest.map|Arrays#wiki-nest_map]] - evaluate the nest operator, returning an associative array.
-* [[nest.entries|Arrays#wiki-nest_entries]] - evaluate the nest operator, returning an array of key-values tuples.
-* [d3.map](Arrays#wiki-d3_map) - a shim for ES6 maps, since objects are not hashes!
-* [map.has](Arrays#wiki-map_has) - returns true if the map contains the specified key.
-* [map.get](Arrays#wiki-map_get) - returns the value for the specified key.
-* [map.set](Arrays#wiki-map_set) - sets the value for the specified key.
-* [map.remove](Arrays#wiki-map_remove) - removes the entry for specified key.
-* [map.keys](Arrays#wiki-map_keys) - returns the map’s array of keys.
-* [map.values](Arrays#wiki-map_values) - returns the map’s array of values.
-* [map.entries](Arrays#wiki-map_entries) - returns the map’s array of entries (key-values objects).
-* [map.forEach](Arrays#wiki-map_forEach) - calls the specified function for each entry in the map.
+* [[d3.ascending|Arrays#d3_ascending]] - 정렬을 위해 두 값을 비교한다. 
+* [[d3.descending|Arrays#d3_descending]] - 정렬을 위해 두 값을 비교한다. 
+* [[d3.min|Arrays#d3_min]] - 배열에서 최소값을 찾는다. 
+* [[d3.max|Arrays#d3_max]] - 배열에서 최대값을 찾는다. 
+* [[d3.extent|Arrays#d3_extent]] - 배열체서 최대, 최소값을 찾는다. 
+* [[d3.sum|Arrays#d3_sum]] - 숫자 배열의 합을 계산한다. 
+* [[d3.mean|Arrays#d3_mean]] - 숫자 배열의 산술 평균을 계산한다. 
+* [[d3.median|Arrays#d3_median]] - 숫자 배열의 중간값을 계산한다. (0.5-quantile).
+* [[d3.quantile|Arrays#d3_quantile]] - 정렬된 숫자 배열에서 quantile를 계산한다. 
+* [[d3.bisect|Arrays#d3_bisect]] -  정렬된 배열에서 값을 검색한다.
+* [[d3.bisectRight|Arrays#d3_bisectRight]] - 정렬된 배열에서 값을 검색한다.
+* [[d3.bisectLeft|Arrays#d3_bisectLeft]] - 정렬된 배열에서 값을 검색한다.
+* [[d3.bisector|Arrays#d3_bisector]] - 접근자에서 사용하는 이등분 객체
+* [[d3.first|Arrays#d3_first]] - find the lowest element in an array.
+* [[d3.last|Arrays#d3_last]] - find the highest element in an array.
+* [[d3.permute|Arrays#d3_permute]] - 색인 배열을 통해서 원소 배열을 재 정렬한다. 
+* [[d3.zip|Arrays#d3_zip]] - 배열들의 가변수를 변환한다.
+* [[d3.transpose|Arrays#d3_transpose]] - 배열의 배열을 변환한다. 
+* [[d3.keys|Arrays#d3_keys]] - 연관배열의 key를 나열한다. 
+* [[d3.values|Arrays#d3_values]] - 연관배열의 값을 나열한다.
+* [[d3.entries|Arrays#d3_entries]] - 연관배열의 key-value 항목을 나열한다. 
+* [[d3.split|Arrays#d3_split]] - 배열을 여러개로 분할한다. 
+* [[d3.merge|Arrays#d3_merge]] - 여러 배열을 하나로 합친다. 
+* [[d3.range|Arrays#d3_range]] - 숫자형 값의 범위를 생성한다. 
+* [[d3.nest|Arrays#d3_nest]] - 배열 원소를 계층구조로 그룹짓는다. 
+* [[nest.key|Arrays#nest_key]] - 중첩 계층구조 단계를 추가 더한다.
+* [[nest.sortKeys|Arrays#nest_sortKeys]] - key로 해당 중첩 단계를 정렬한다. 
+* [[nest.sortValues|Arrays#nest_sortValues]] - 값으로 리프(leaf) 중첩 단계를 정렬한다.
+* [[nest.rollup|Arrays#nest_rollup]] - 리프 값을 위한 rollup 함수를 지정한다. 
+* [[nest.map|Arrays#nest_map]] - nest 연산자를 평가해서 연관배열을 반환한다. 
+* [[nest.entries|Arrays#nest_entries]] - nest 연산자를 평가해서 정리된 key-values 배열을 반환한다. 
 
 ### [[Math]]
 
-* [[d3.random.normal|Math#wiki-random_normal]] - generate a random number with a normal distribution.
-* [[d3.random.logNormal|Math#wiki-random_logNormal]] - generate a random number with a log-normal distribution.
-* [[d3.random.irwinHall|Math#wiki-random_irwinHall]] - generate a random number with an Irwin–Hall distribution.
-* [[d3.transform|Math#wiki-transform]] - compute the standard form of a 2D matrix transform.
+* [[d3.random.normal|Math#random_normal]] - 정규분포의 난수 생성
+* [[d3.transform|Math#transform]] - 2D 행렬 변환의 표준 형태를 연산한다. 
 
 ### [[Loading External Resources|Requests]]
-
-* [[d3.xhr|Requests#wiki-d3_xhr]] - request a resource using XMLHttpRequest.
-* [xhr.header](Requests#wiki-header) - set a request header.
-* [xhr.mimeType](Requests#wiki-mimeType) - set the Accept request header and override the response MIME type.
-* [xhr.response](Requests#wiki-response) - set a response mapping function.
-* [xhr.get](Requests#wiki-get) - issue a GET request.
-* [xhr.post](Requests#wiki-post) - issue a POST request.
-* [xhr.send](Requests#wiki-send) - issue a request with the specified method and data.
-* [xhr.abort](Requests#wiki-abort) - abort an outstanding request.
-* [xhr.on](Requests#wiki-on) - add an event listener for "progress", "load" or "error" events.
-* [[d3.text|Requests#wiki-d3_text]] - request a text file.
-* [[d3.json|Requests#wiki-d3_json]] - request a JSON blob.
-* [[d3.html|Requests#wiki-d3_html]] - request an HTML document fragment.
-* [[d3.xml|Requests#wiki-d3_xml]] - request an XML document fragment.
-* [[d3.csv|CSV]] - request a comma-separated values (CSV) file.
-* [[d3.tsv|CSV#wiki-tsv]] - request a tab-separated values (TSV) file.
+* [[d3.xhr|Requests#d3_xhr]] - XMLHttpRequest를 이용해서 리소스를 요청한다. 
+* [[d3.text|Requests#d3_text]] - 텍스트 파일을 요청한다. 
+* [[d3.json|Requests#d3_json]] - JSON blob을 요청한다. 
+* [[d3.html|Requests#d3_html]] - HTML 문서 조각을 요청한다.
+* [[d3.xml|Requests#d3_xml]] - XML 문서 조각을 요청한다. 
+* [[d3.csv|CSV]] - 콤마로 값을 구분하는(CSV) 파일을 요청한다. 
+* [[d3.tsv|CSV#tsv]] - 탭으로 값을 구분하는(TSV) 파일을 요청한다. 
 
 ### [[String Formatting|Formatting]]
 
-* [[d3.format|Formatting#wiki-d3_format]] - format a number as a string.
-* [d3.formatPrefix](Formatting#wiki-d3_formatPrefix) - returns the [SI prefix] for the specified value and precision.
-* [[d3.requote|Formatting#wiki-d3_requote]] - quote a string for use in a regular expression.
-* [[d3.round|Formatting#wiki-d3_round]] - rounds a value to some digits after the decimal point.
+* [[d3.format|Formatting#d3_format]] - 숫자를 문자열로 포맷팅한다. 
+* [[d3.requote|Formatting#d3_requote]] - 정규식에서 사용할 문자열을 전달한다. 
+* [[d3.round|Formatting#d3_round]] - 소수점 이하 특정 자리수에서 값을 반올림한다. 
 
 ### [[CSV Formatting (d3.csv)|CSV]]
 
-* [[d3.csv|CSV#wiki-csv]] - request a comma-separated values (CSV) file.
-* [[d3.csv.parse|CSV#wiki-parse]] - parse a CSV string into objects using the header row.
-* [[d3.csv.parseRows|CSV#wiki-parseRows]] - parse a CSV string into tuples, ignoring the header row.
-* [[d3.csv.format|CSV#wiki-format]] - format an array of tuples into a CSV string.
-* [[d3.tsv|CSV#wiki-tsv]] - request a tab-separated values (TSV) file.
-* [[d3.tsv.parse|CSV#wiki-tsv_parse]] - parse a TSV string into objects using the header row.
-* [[d3.tsv.parseRows|CSV#wiki-tsv_parseRows]] - parse a TSV string into tuples, ignoring the header row.
-* [[d3.tsv.format|CSV#wiki-tsv_format]] - format an array of tuples into a TSV string.
+* [[d3.csv|CSV#csv]] - 콤마로 구분된 값(CSV) 파일을 요청한다. 
+* [[d3.csv.parse|CSV#parse]] - 해더를 사용한 객체로 CSV 문자열을 파싱한다. 
+* [[d3.csv.parseRows|CSV#parseRows]] - 해더가 없는 CSV 문자열을 배열로 파싱한다. 
+* [[d3.csv.format|CSV#format]] - 원소 배열을 CSV 문자열로 포매팅한다. 
+* [[d3.tsv|CSV#tsv]] - 탭으로 구분한 값(TSV) 파일을 요청한다. 
+* [[d3.tsv.parse|CSV#tsv_parse]] - 해더를 사용한 객체로 TSV 문자열을 파싱한다. 
+* [[d3.tsv.parseRows|CSV#tsv_parseRows]] - 해더가 없는 TSV 문자열을 배열로 파싱한다. 
+* [[d3.tsv.format|CSV#tsv_format]] - 원소 배열을 TSV 문자열로 포매팅한다.
 
 ### [[Colors]]
 
-* [[d3.rgb|Colors#wiki-d3_rgb]] - specify a color in RGB space.
-* [[rgb.brighter|Colors#wiki-rgb_brighter]] - increase RGB channels by some exponential factor (gamma).
-* [[rgb.darker|Colors#wiki-rgb_darker]] - decrease RGB channels by some exponential factor (gamma).
-* [[rgb.hsl|Colors#wiki-rgb_hsl]] - convert from RGB to HSL.
-* [[rgb.toString|Colors#wiki-rgb_toString]] - convert an RGB color to a string.
-* [[d3.hsl|Colors#wiki-d3_hsl]] - specify a color in HSL space.
-* [[hsl.brighter|Colors#wiki-hsl_brighter]] - increase lightness by some exponential factor (gamma).
-* [[hsl.darker|Colors#wiki-hsl_darker]] - decrease lightness by some exponential factor (gamma).
-* [[hsl.rgb|Colors#wiki-hsl_rgb]] - convert from HSL to RGB.
-* [[hsl.toString|Colors#wiki-hsl_toString]] - convert an HSL color to a string.
-* [[d3.lab|Colors#wiki-d3_lab]] - specify a color in L\*a\*b\* space.
-* [[lab.brighter|Colors#wiki-lab_brighter]] - increase lightness by some exponential factor (gamma).
-* [[lab.darker|Colors#wiki-lab_darker]] - decrease lightness by some exponential factor (gamma).
-* [[lab.rgb|Colors#wiki-lab_rgb]] - convert from L\*a\*b\* to RGB.
-* [[lab.toString|Colors#wiki-lab_toString]] - convert a L\*a\*b\* color to a string.
-* [[d3.hcl|Colors#wiki-d3_hcl]] - specify a color in HCL space.
-* [[hcl.brighter|Colors#wiki-hcl_brighter]] - increase lightness by some exponential factor (gamma).
-* [[hcl.darker|Colors#wiki-hcl_darker]] - decrease lightness by some exponential factor (gamma).
-* [[hcl.rgb|Colors#wiki-hcl_rgb]] - convert from HCL to RGB.
-* [[hcl.toString|Colors#wiki-hcl_toString]] - convert an HCL color to a string.
+* [[d3.rgb|Colors#wiki-d3_rgb]] - RGB 색공간의 색상을 지정한다. 
+* [[rgb.brighter|Colors#wiki-rgb_brighter]] - 지수 인자(gamma)로 RGB 채널값을 늘린다. 
+* [[rgb.darker|Colors#wiki-rgb_darker]] - 지수 인자(gamma)로 RGB 채널값을 줄인다. 
+* [[rgb.hsl|Colors#wiki-rgb_hsl]] - RGB를 HSL로 변환한다.
+* [[rgb.toString|Colors#wiki-rgb_toString]] - RGB 색상을 문자열로 변환한다. 
+* [[d3.hsl|Colors#wiki-d3_hsl]] - HSL 색공간의 색상을 지정한다. 
+* [[hsl.brighter|Colors#wiki-hsl_brighter]] - 지수 인자(gamma)로 명도를 늘린다. 
+* [[hsl.darker|Colors#wiki-hsl_darker]] - 지수 인자(gamma)로 명도를 줄인다. 
+* [[hsl.rgb|Colors#wiki-hsl_rgb]] - HSL를 RGB로 변환한다. 
+* [[hsl.toString|Colors#wiki-hsl_toString]] - HSL 색상을 문자열로 변환한다. 
+* [[d3.lab|Colors#wiki-d3_lab]] - specify  L\*a\*b\* 색공간의 색상을 지정한다. 
+* [[lab.brighter|Colors#wiki-lab_brighter]] - 지수 인자(gamma)로 명도를 늘린다. 
+* [[lab.darker|Colors#wiki-lab_darker]] - 지수 인자(gamma)로 명도를 줄인다. 
+* [[lab.rgb|Colors#wiki-lab_rgb]] - L\*a\*b\*를 RGB로 변환한다. 
+* [[lab.toString|Colors#wiki-lab_toString]] - L\*a\*b\* 색상을 문자열로 변환한다. 
+* [[d3.hcl|Colors#wiki-d3_hcl]] - HCL 색공간의 색상을 지정한다. 
+* [[hcl.brighter|Colors#wiki-hcl_brighter]] - 지수 인자(gamma)로 명도를 늘린다. 
+* [[hcl.darker|Colors#wiki-hcl_darker]] - 지수 인자(gamma)로 명도를 줄인다. 
+* [[hcl.rgb|Colors#wiki-hcl_rgb]] - HCL을 RGB로 변환한다. 
+* [[hcl.toString|Colors#wiki-hcl_toString]] - HCL 색상을 문자열로 변환한다. 
 
 ### [[Namespaces]]
 
-* [[d3.ns.prefix|Namespaces#wiki-prefix]] - access or extend known XML namespaces.
-* [[d3.ns.qualify|Namespaces#wiki-qualify]] - qualify a prefixed name, such as "xlink:href".
+* [[d3.ns.prefix|Namespaces#wiki-prefix]] - 알려진 XML 네임스페이스를 접근하거나 확장한다.
+* [[d3.ns.qualify|Namespaces#wiki-qualify]] - "xlink:href"같은 접두사 명을 승인한다. 
 
 ### [[Internals]]
 
-* [[d3.functor|Internals#wiki-functor]] - create a function that returns a constant.
-* [[d3.rebind|Internals#wiki-rebind]] - rebind an inherited getter/setter method to a subclass.
-* [[d3.dispatch|Internals#wiki-d3_dispatch]] - create custom event dispatchers.
-* [[dispatch.on|Internals#wiki-dispatch_on]] - register an event listener.
-* [[dispatch|Internals#wiki-_dispatch]] - dispatch an event to registered listeners.
+* [[d3.functor|Internals#wiki-functor]] - 상수를 반환하는 함수를 생성한다.
+* [[d3.rebind|Internals#wiki-rebind]] - 상속된 getter/setter 메서드를 하위클래스로 다시 엮는다.
+* [[d3.dispatch|Internals#wiki-d3_dispatch]] - 사용자 정의 이벤트 디스패처를 생성한다. 
+* [[dispatch.on|Internals#wiki-dispatch_on]] - 이벤트 리스너를 등록한다. 
+* [[dispatch|Internals#wiki-_dispatch]] - 등록된 리스너로 이벤트를 전달한다.
+
 
 ## [d3.scale (Scales)](Scales)
 
-### [[Quantitative|Quantitative-Scales#wiki-quantitative]]
+### [[Quantitative|Quantitative-Scales#quantitative]]
+* d3.scale.linear - construct a linear quantitative scale.
+* linear.domain - get or set the scale's input domain.
+* linear.range - get or set the scale's output range.
 
-* [[d3.scale.linear|Quantitative-Scales#wiki-linear]] - construct a linear quantitative scale.
-* [[linear|Quantitative-Scales#wiki-_linear]] - get the range value corresponding to a given domain value.
-* [[linear.invert|Quantitative-Scales#wiki-linear_invert]] - get the domain value corresponding to a given range value.
-* [[linear.domain|Quantitative-Scales#wiki-linear_domain]] - get or set the scale's input domain.
-* [[linear.range|Quantitative-Scales#wiki-linear_range]] - get or set the scale's output range.
-* [[linear.rangeRound|Quantitative-Scales#wiki-linear_rangeRound]] - set the scale's output range, and enable rounding.
-* [[linear.interpolate|Quantitative-Scales#wiki-linear_interpolate]] - get or set the scale's output interpolator.
-* [[linear.clamp|Quantitative-Scales#wiki-linear_clamp]] - enable or disable clamping of the output range.
-* [[linear.nice|Quantitative-Scales#wiki-linear_nice]] - extend the scale domain to nice round numbers.
-* [[linear.ticks|Quantitative-Scales#wiki-linear_ticks]] - get representative values from the input domain.
-* [[linear.tickFormat|Quantitative-Scales#wiki-linear_tickFormat]] - get a formatter for displaying tick values.
-* [[linear.copy|Quantitative-Scales#wiki-linear_copy]] - create a new scale from an existing scale.
-* [[d3.scale.sqrt|Quantitative-Scales#wiki-sqrt]] - construct a quantitative scale with a square root transform.
-* [[d3.scale.pow|Quantitative-Scales#wiki-pow]] - construct a quantitative scale with an exponential transform.
-* [[pow|Quantitative-Scales#wiki-_pow]] - get the range value corresponding to a given domain value.
-* [[pow.invert|Quantitative-Scales#wiki-pow_invert]] - get the domain value corresponding to a given range value.
-* [[pow.domain|Quantitative-Scales#wiki-pow_domain]] - get or set the scale's input domain.
-* [[pow.range|Quantitative-Scales#wiki-pow_range]] - get or set the scale's output range.
-* [[pow.rangeRound|Quantitative-Scales#wiki-pow_rangeRound]] - set the scale's output range, and enable rounding.
-* [[pow.interpolate|Quantitative-Scales#wiki-pow_interpolate]] - get or set the scale's output interpolator.
-* [[pow.clamp|Quantitative-Scales#wiki-pow_clamp]] - enable or disable clamping of the output range.
-* [[pow.nice|Quantitative-Scales#wiki-pow_nice]] - extend the scale domain to nice round numbers.
-* [[pow.ticks|Quantitative-Scales#wiki-pow_ticks]] - get representative values from the input domain.
-* [[pow.tickFormat|Quantitative-Scales#wiki-pow_tickFormat]] - get a formatter for displaying tick values.
-* [[pow.exponent|Quantitative-Scales#wiki-pow_exponent]] - get or set the exponent power.
-* [[pow.copy|Quantitative-Scales#wiki-pow_copy]] - create a new scale from an existing scale.
-* [[d3.scale.log|Quantitative-Scales#wiki-log]] - construct a quantitative scale with an logarithmic transform.
-* [[log|Quantitative-Scales#wiki-_log]] - get the range value corresponding to a given domain value.
-* [[log.invert|Quantitative-Scales#wiki-log_invert]] - get the domain value corresponding to a given range value.
-* [[log.domain|Quantitative-Scales#wiki-log_domain]] - get or set the scale's input domain.
-* [[log.range|Quantitative-Scales#wiki-log_range]] - get or set the scale's output range.
-* [[log.rangeRound|Quantitative-Scales#wiki-log_rangeRound]] - set the scale's output range, and enable rounding.
-* [[log.interpolate|Quantitative-Scales#wiki-log_interpolate]] - get or set the scale's output interpolator.
-* [[log.clamp|Quantitative-Scales#wiki-log_clamp]] - enable or disable clamping of the output range.
-* [[log.nice|Quantitative-Scales#wiki-log_nice]] - extend the scale domain to nice powers of ten.
-* [[log.ticks|Quantitative-Scales#wiki-log_ticks]] - get representative values from the input domain.
-* [[log.tickFormat|Quantitative-Scales#wiki-log_tickFormat]] - get a formatter for displaying tick values.
-* [[log.copy|Quantitative-Scales#wiki-log_copy]] - create a new scale from an existing scale.
-* [[d3.scale.quantize|Quantitative-Scales#wiki-quantize]] - construct a linear quantitative scale with a discrete output range.
-* [[quantize|Quantitative-Scales#wiki-_quantize]] - get the range value corresponding to a given domain value.
-* [[quantize.domain|Quantitative-Scales#wiki-quantize_domain]] - get or set the scale's input domain.
-* [[quantize.range|Quantitative-Scales#wiki-quantize_range]] - get or set the scale's output range (as discrete values).
-* [[quantize.copy|Quantitative-Scales#wiki-quantize_copy]] - create a new scale from an existing scale.
-* [[d3.scale.threshold|Quantitative-Scales#wiki-threshold]] - construct a threshold scale with a discrete output range.
-* [[threshold|Quantitative-Scales#wiki-_threshold]] - get the range value corresponding to a given domain value.
-* [[threshold.domain|Quantitative-Scales#wiki-threshold_domain]] - get or set the scale's input domain.
-* [[threshold.range|Quantitative-Scales#wiki-threshold_range]] - get or set the scale's output range (as discrete values).
-* [[threshold.copy|Quantitative-Scales#wiki-threshold_copy]] - create a new scale from an existing scale.
-* [[d3.scale.quantile|Quantitative-Scales#wiki-quantile]] - construct a quantitative scale mapping to quantiles.
-* [[quantile|Quantitative-Scales#wiki-_quantile]] - get the range value corresponding to a given domain value.
-* [[quantile.domain|Quantitative-Scales#wiki-quantile_domain]] - get or set the scale's input domain (as discrete values).
-* [[quantile.range|Quantitative-Scales#wiki-quantile_range]] - get or set the scale's output range (as discrete values).
-* [[quantile.quantiles|Quantitative-Scales#wiki-quantile_quantiles]] - get the scale's quantile bin thresholds.
-* [[quantile.copy|Quantitative-Scales#wiki-quantile_copy]] - create a new scale from an existing scale.
-* [[d3.scale.identity|Quantitative-Scales#wiki-identity]] - construct a linear identity scale.
-* [[identity|Quantitative-Scales#wiki-_identity]] - the identity function.
-* [[identity.invert|Quantitative-Scales#wiki-_identity]] - equivalent to identity; the identity function.
-* [[identity.domain|Quantitative-Scales#wiki-identity_domain]] - get or set the scale's domain and range.
-* [[identity.range|Quantitative-Scales#wiki-identity_domain]] - equivalent to identity.domain.
-* [[identity.ticks|Quantitative-Scales#wiki-identity_ticks]] - get representative values from the domain.
-* [[identity.tickFormat|Quantitative-Scales#wiki-identity_tickFormat]] - get a formatter for displaying tick values.
-* [[identity.copy|Quantitative-Scales#wiki-identity_copy]] - create a new scale from an existing scale.
-
-### [[Ordinal|Ordinal-Scales#wiki-ordinal]]
-
-* [[d3.scale.ordinal|Ordinal-Scales#wiki-ordinal]] - construct an ordinal scale.
-* [[ordinal|Ordinal-Scales#wiki-_ordinal]] - get the range value corresponding to a given domain value.
-* [[ordinal.domain|Ordinal-Scales#wiki-ordinal_domain]] - get or set the scale's input domain.
-* [[ordinal.range|Ordinal-Scales#wiki-ordinal_range]] - get or set the scale's output range.
-* [[ordinal.rangePoints|Ordinal-Scales#wiki-ordinal_rangePoints]] - divide a continuous output range for discrete points.
-* [[ordinal.rangeBands|Ordinal-Scales#wiki-ordinal_rangeBands]] - divide a continuous output range for discrete bands.
-* [[ordinal.rangeRoundBands|Ordinal-Scales#wiki-ordinal_rangeRoundBands]] - divide a continuous output range for discrete bands.
-* [[ordinal.rangeBand|Ordinal-Scales#wiki-ordinal_rangeBand]] - get the discrete range band width.
-* [[ordinal.rangeExtent|Ordinal-Scales#wiki-ordinal_rangeExtent]] - get the minimum and maximum values of the output range.
-* [[ordinal.copy|Ordinal-Scales#wiki-ordinal_copy]] - create a new scale from an existing scale.
-* [[d3.scale.category10|Ordinal-Scales#wiki-category10]] - construct an ordinal scale with ten categorical colors.
-* [[d3.scale.category20|Ordinal-Scales#wiki-category20]] - construct an ordinal scale with twenty categorical colors.
-* [[d3.scale.category20b|Ordinal-Scales#wiki-category20b]] - construct an ordinal scale with twenty categorical colors.
-* [[d3.scale.category20c|Ordinal-Scales#wiki-category20c]] - construct an ordinal scale with twenty categorical colors.
+### [[Ordinal|Ordinal-Scales#ordinal]]
+* [[d3.scale.category10|Ordinal-Scales#category10]] - 10개의 색상 카테고리로 순차 스케일 생성.
+* [[d3.scale.category20|Ordinal-Scales#category20]] - 20개의 색상 카테고리로 순차 스케일 생성.
+* [[d3.scale.category20b|Ordinal-Scales#category20b]] - 20개의 색상 카테고리로 순차 스케일 생성.
+* [[d3.scale.category20c|Ordinal-Scales#category20c]] - 20개의 색상 카테고리로 순차 스케일 생성.
 
 ## [d3.svg (SVG)](SVG)
 
 ### [[Shapes|SVG-Shapes]]
-
-* [[d3.svg.line|SVG-Shapes#wiki-line]] - create a new line generator.
-* [[line|SVG-Shapes#wiki-_line]] - generate a piecewise linear curve, as in a line chart.
-* [[line.x|SVG-Shapes#wiki-line_x]] - get or set the *x*-coordinate accessor.
-* [[line.y|SVG-Shapes#wiki-line_y]] - get or set the *y*-coordinate accessor.
-* [[line.interpolate|SVG-Shapes#wiki-line_interpolate]] - get or set the interpolation mode.
-* [[line.tension|SVG-Shapes#wiki-line_tension]] - get or set the cardinal spline tension.
-* [line.defined](SVG-Shapes#wiki-line_defined) - control whether the line is defined at a given point.
-* [[d3.svg.line.radial|SVG-Shapes#wiki-line_radial]] - create a new radial line generator.
-* [[line|SVG-Shapes#wiki-_line_radial]] - generate a piecewise linear curve, as in a polar line chart.
-* [[line.radius|SVG-Shapes#wiki-line_radial_radius]] - get or set the *radius* accessor.
-* [[line.angle|SVG-Shapes#wiki-line_radial_angle]] - get or set the *angle* accessor.
-* [line.defined](SVG-Shapes#wiki-line_radial_defined) - control whether the line is defined at a given point.
-* [[d3.svg.area|SVG-Shapes#wiki-area]] - create a new area generator.
-* [[area|SVG-Shapes#wiki-_area]] - generate a piecewise linear area, as in an area chart.
-* [[area.x|SVG-Shapes#wiki-area_x]] - get or set the *x*-coordinate accessors.
-* [[area.x0|SVG-Shapes#wiki-area_x0]] - get or set the *x0*-coordinate (baseline) accessor.
-* [[area.x1|SVG-Shapes#wiki-area_x1]] - get or set the *x1*-coordinate (topline) accessor.
-* [[area.y|SVG-Shapes#wiki-area_y]] - get or set the *y*-coordinate accessors.
-* [[area.y0|SVG-Shapes#wiki-area_y0]] - get or set the *y0*-coordinate (baseline) accessor.
-* [[area.y1|SVG-Shapes#wiki-area_y1]] - get or set the *y1*-coordinate (topline) accessor.
-* [[area.interpolate|SVG-Shapes#wiki-area_interpolate]] - get or set the interpolation mode.
-* [[area.tension|SVG-Shapes#wiki-area_tension]] - get or set the cardinal spline tension.
-* [area.defined](SVG-Shapes#wiki-area_defined) - control whether the area is defined at a given point.
-* [[d3.svg.area.radial|SVG-Shapes#wiki-area_radial]] - create a new area generator.
-* [[area|SVG-Shapes#wiki-_area_radial]] - generate a piecewise linear area, as in a polar area chart.
-* [[area.radius|SVG-Shapes#wiki-area_radial_radius]] - get or set the *radius* accessors.
-* [[area.innerRadius|SVG-Shapes#wiki-area_radial_innerRadius]] - get or set the inner *radius* (baseline) accessor.
-* [[area.outerRadius|SVG-Shapes#wiki-area_radial_outerRadius]] - get or set the outer *radius* (topline) accessor.
-* [[area.angle|SVG-Shapes#wiki-area_radial_angle]] - get or set the *angle* accessors.
-* [[area.startAngle|SVG-Shapes#wiki-area_radial_startAngle]] - get or set the *angle* (baseline) accessor.
-* [[area.endAngle|SVG-Shapes#wiki-area_radial_endAngle]] - get or set the *angle* (topline) accessor.
-* [area.defined](SVG-Shapes#wiki-area_radial_defined) - control whether the area is defined at a given point.
-* [[d3.svg.arc|SVG-Shapes#wiki-arc]] - create a new arc generator.
-* [[arc|SVG-Shapes#wiki-_arc]] - generate a solid arc, as in a pie or donut chart.
-* [[arc.innerRadius|SVG-Shapes#wiki-arc_innerRadius]] - get or set the inner radius accessor.
-* [[arc.outerRadius|SVG-Shapes#wiki-arc_outerRadius]] - get or set the outer radius accessor.
-* [[arc.startAngle|SVG-Shapes#wiki-arc_startAngle]] - get or set the start angle accessor.
-* [[arc.endAngle|SVG-Shapes#wiki-arc_endAngle]] - get or set the end angle accessor.
-* [[arc.centroid|SVG-Shapes#wiki-arc_centroid]] - compute the arc centroid.
-* [[d3.svg.symbol|SVG-Shapes#wiki-symbol]] - create a new symbol generator.
-* [[symbol|SVG-Shapes#wiki-_symbol]] - generate categorical symbols, as in a scatterplot.
-* [[symbol.type|SVG-Shapes#wiki-symbol_type]] - get or set the symbol type accessor.
-* [[symbol.size|SVG-Shapes#wiki-symbol_size]] - get or set the symbol size (in square pixels) accessor.
-* [d3.svg.symbolTypes](SVG-Shapes#wiki-symbolTypes) - the array of supported symbol types.
-* [[d3.svg.chord|SVG-Shapes#wiki-chord]] - create a new chord generator.
-* [[chord|SVG-Shapes#wiki-_chord]] - generate a quadratic Bézier connecting two arcs, as in a chord diagram.
-* [[chord.radius|SVG-Shapes#wiki-chord_radius]] - get or set the arc radius accessor.
-* [[chord.startAngle|SVG-Shapes#wiki-chord_startAngle]] - get or set the arc start angle accessor.
-* [[chord.endAngle|SVG-Shapes#wiki-chord_endAngle]] - get or set the arc end angle accessor.
-* [[chord.source|SVG-Shapes#wiki-chord_source]] - get or set the source arc accessor.
-* [[chord.target|SVG-Shapes#wiki-chord_target]] - get or set the target arc accessor.
-* [[d3.svg.diagonal|SVG-Shapes#wiki-diagonal]] - create a new diagonal generator.
-* [[diagonal|SVG-Shapes#wiki-_diagonal]] - generate a two-dimensional Bézier connector, as in a node-link diagram.
-* [[diagonal.source|SVG-Shapes#wiki-diagonal_source]] - get or set the source point accessor.
-* [[diagonal.target|SVG-Shapes#wiki-diagonal_target]] - get or set the target point accessor.
-* [[diagonal.projection|SVG-Shapes#wiki-diagonal_projection]] - get or set an optional point transform.
-* [[d3.svg.diagonal.radial|SVG-Shapes#wiki-diagonal_radial]] - create a new diagonal generator.
-* [[diagonal|SVG-Shapes#wiki-_diagonal_radial]] - generate a two-dimensional Bézier connector, as in a node-link diagram.
+* [[d3.svg.line|SVG-Shapes#line]] - 라인 제네레이터를 새로 생성.
+* [[line|SVG-Shapes#_line]] - 라인 차트 같은 구분된 선형 곡선(꺾은선. piecewise linear curve)을 생성한다.
+* [[line.x|SVG-Shapes#line_x]] - x-좌표 접근자 get or set
+* [[line.y|SVG-Shapes#line_y]] - y-좌표 접근자 get or set
+* [[d3.svg.area|SVG-Shapes#area]] - 영역(area) 제네레이터를 새로 생성한다.
+* [[area|SVG-Shapes#_area]] - 영역 차트 같은 꺽은선 영역(piecewise linear area)을 생성한다.
+* [[area.x|SVG-Shapes#area_x]] -  x 좌표 접근자 get or set
+* [[area.x0|SVG-Shapes#area_x0]] - x0 좌표 (기준선) 접근자  get or set
+* [[area.x1|SVG-Shapes#area_x1]] - x1 좌표 (탑라인) 접근자 get or set
+* [[area.y|SVG-Shapes#area_y]] - y 좌표 접근자  get or set
+* [[area.y0|SVG-Shapes#area_y0]] - y0 좌표 (기준선) 접근자  get or set
+* [[area.y1|SVG-Shapes#area_y1]] - y1 좌표 (탑라인) 접근자 get or set
+* d3.svg.arc - create a new arc generator.
+* [[arc.innerRadius|SVG-Shapes#arc_innerRadius]] - 도너츠 모양을 만들 때 안쪽의 반지름. get or set the inner radius accessor.
+* [[arc.outerRadius|SVG-Shapes#arc_outerRadius]] - 호의 크기를 결정함. get or set the outer radius accessor.
+* [[arc.startAngle|SVG-Shapes#arc_startAngle]] - 호의 시작 각도. get or set the start angle accessor.
+* [[arc.endAngle|SVG-Shapes#arc_endAngle]] - 호의 끝점 각도. get or set the end angle accessor.
+* [[arc.centroid|SVG-Shapes#arc_centroid]] - 호의 중심을 계산한다.
 
 ### [[Axes|SVG-Axes]]
-
-* [[d3.svg.axis|SVG-Axes#wiki-axis]] - create a new axis generator.
-* [[axis|SVG-Axes#wiki-_axis]] - creates or updates an axis for the given selection or transition.
-* [[axis.scale|SVG-Axes#wiki-scale]] - get or set the axis scale.
-* [[axis.orient|SVG-Axes#wiki-orient]] - get or set the axis orientation.
-* [[axis.ticks|SVG-Axes#wiki-ticks]] - control how ticks are generated for the axis.
-* [[axis.tickValues|SVG-Axes#wiki-tickValues]] - specify tick values explicitly.
-* [[axis.tickSubdivide|SVG-Axes#wiki-tickSubdivide]] - optionally subdivide ticks uniformly.
-* [[axis.tickSize|SVG-Axes#wiki-tickSize]] - specify the size of major, minor and end ticks.
-* [[axis.tickPadding|SVG-Axes#wiki-tickPadding]] - specify padding between ticks and tick labels.
-* [[axis.tickFormat|SVG-Axes#wiki-tickFormat]] - override the tick formatting for labels.
+* [[d3.svg.axis|SVG-Axes#axis]] - 축(axis) 제네레이터를 새로 만든다.
+* [[axis|SVG-Axes#_axis]] - 주어진 selection이나 transition을 위해서 축을 갱신하거나 생성한다.
+* [[axis.scale|SVG-Axes#scale]] - 축 스케일을 get or set.
+* [[axis.orient|SVG-Axes#orient]] - 축 위치 get or set.
+* [[axis.tickSubdivide|SVG-Axes#tickSubdivide]] - 균등한 세부 구분자(옵션)
+* [[axis.tickSize|SVG-Axes#tickSize]] - 주 구분자, 하위 구분자, 종료 구분자 크기 지정.
 
 ### [[Controls|SVG-Controls]]
 
-* [[d3.svg.brush|SVG-Controls#wiki-brush]] - click and drag to select one- or two-dimensional regions.
-* [[brush|SVG-Controls#wiki-_brush]] - creates or updates a brush for the given selection or transition.
-* [[brush.x|SVG-Controls#wiki-brush_x]] - get or set the brush’s x-scale.
-* [[brush.y|SVG-Controls#wiki-brush_y]] - get or set the brush’s y-scale.
-* [[brush.extent|SVG-Controls#wiki-brush_extent]] - get or set the brush’s extent.
-* [[brush.clear|SVG-Controls#wiki-brush_clear]] - reset the brush extent.
-* [[brush.empty|SVG-Controls#wiki-brush_empty]] - returns true if the brush extent is empty.
-* [[brush.on|SVG-Controls#wiki-brush_on]] - respond to events when the brush is moved.
 
 ## [d3.time (Time)](Time)
 
 ### [[Time Formatting]]
 
-* [[d3.time.format|Time-Formatting#wiki-format]] - create a new local time formatter for a given specifier.
-* [[format|Time-Formatting#wiki-_format]] - format a date into a string.
-* [[format.parse|Time-Formatting#wiki-parse]] - parse a string into a date.
-* [[d3.time.format.utc|Time-Formatting#wiki-format_utc]] - create a new UTC time formatter for a given specifier.
-* [[d3.time.format.iso|Time-Formatting#wiki-format_iso]] - the ISO 8601 UTC time formatter.
-
 ### [[Time Scales]]
-
-* [[d3.time.scale|Time-Scales#wiki-scale]] - construct a linear time scale.
-* [[scale|Time-Scales#wiki-_scale]] - get the range value corresponding to a given domain value.
-* [[scale.invert|Time-Scales#wiki-invert]] - get the domain value corresponding to a given range value.
-* [[scale.domain|Time-Scales#wiki-domain]] - get or set the scale's input domain.
-* [[scale.range|Time-Scales#wiki-range]] - get or set the scale's output range.
-* [[scale.rangeRound|Time-Scales#wiki-rangeRound]] - set the scale's output range, and enable rounding.
-* [[scale.interpolate|Time-Scales#wiki-interpolate]] - get or set the scale's output interpolator.
-* [[scale.clamp|Time-Scales#wiki-clamp]] - enable or disable clamping of the output range.
-* [[scale.ticks|Time-Scales#wiki-ticks]] - get representative values from the input domain.
-* [[scale.tickFormat|Time-Scales#wiki-tickFormat]] - get a formatter for displaying tick values.
-* [[scale.copy|Time-Scales#wiki-copy]] - create a new scale from an existing scale.
 
 ### [[Time Intervals]]
 
-* [[d3.time.interval|Time-Intervals#wiki-interval]] - a time interval in local time.
-* [[interval|Time-Intervals#wiki-_interval]] - alias for interval.floor.
-* [[interval.range|Time-Intervals#wiki-interval_range]] - returns dates within the specified range.
-* [[interval.floor|Time-Intervals#wiki-interval_floor]] - rounds down to the nearest interval.
-* [[interval.round|Time-Intervals#wiki-interval_round]] - rounds up or down to the nearest interval.
-* [[interval.ceil|Time-Intervals#wiki-interval_ceil]] - rounds up to the nearest interval.
-* [[interval.offset|Time-Intervals#wiki-interval_offset]] - returns a date offset by some interval.
-* [[interval.utc|Time-Intervals#wiki-interval_utc]] - returns the UTC-equivalent time interval.
-* [[d3.time.day|Time-Intervals#wiki-day]] - every day (12:00 AM).
-* [[d3.time.days|Time-Intervals#wiki-day]] - alias for day.range.
-* [d3.time.dayOfYear](Time-Intervals#wiki-dayOfYear) - computes the day number.
-* [[d3.time.hour|Time-Intervals#wiki-hour]] - every hour (e.g., 1:00 AM).
-* [[d3.time.hours|Time-Intervals#wiki-hours]] - alias for hour.range.
-* [[d3.time.minute|Time-Intervals#wiki-minute]] - every minute (e.g., 1:02 AM).
-* [[d3.time.minutes|Time-Intervals#wiki-minutes]] - alias for minute.range.
-* [[d3.time.month|Time-Intervals#wiki-month]] - every month (e.g., February 1, 12:00 AM).
-* [[d3.time.months|Time-Intervals#wiki-months]] - alias for month.range.
-* [[d3.time.second|Time-Intervals#wiki-second]] - every second (e.g., 1:02:03 AM).
-* [[d3.time.seconds|Time-Intervals#wiki-seconds]] - alias for second.range.
-* [[d3.time.sunday|Time-Intervals#wiki-sunday]] - every Sunday (e.g., February 5, 12:00 AM).
-* [[d3.time.sundays|Time-Intervals#wiki-sundays]] - alias for sunday.range.
-* [d3.time.sundayOfYear](Time-Intervals#wiki-sundayOfYear) - computes the sunday-based week number.
-* [[d3.time.monday|Time-Intervals#wiki-monday]] - every Monday (e.g., February 5, 12:00 AM).
-* [[d3.time.mondays|Time-Intervals#wiki-mondays]] - alias for monday.range.
-* [d3.time.mondayOfYear](Time-Intervals#wiki-mondayOfYear) - computes the monday-based week number.
-* [[d3.time.tuesday|Time-Intervals#wiki-tuesday]] - every Tuesday (e.g., February 5, 12:00 AM).
-* [[d3.time.tuesdays|Time-Intervals#wiki-tuesdays]] - alias for tuesday.range.
-* [d3.time.tuesdayOfYear](Time-Intervals#wiki-tuesdayOfYear) - computes the tuesday-based week number.
-* [[d3.time.wednesday|Time-Intervals#wiki-wednesday]] - every Wednesday (e.g., February 5, 12:00 AM).
-* [[d3.time.wednesdays|Time-Intervals#wiki-wednesdays]] - alias for wednesday.range.
-* [d3.time.wednesdayOfYear](Time-Intervals#wiki-tuesdayOfYear) - computes the wednesday-based week number.
-* [[d3.time.thursday|Time-Intervals#wiki-thursday]] - every Thursday (e.g., February 5, 12:00 AM).
-* [[d3.time.thursdays|Time-Intervals#wiki-thursdays]] - alias for thursday.range.
-* [d3.time.thursdayOfYear](Time-Intervals#wiki-thursdayOfYear) - computes the thursday-based week number.
-* [[d3.time.friday|Time-Intervals#wiki-friday]] - every Friday (e.g., February 5, 12:00 AM).
-* [[d3.time.fridays|Time-Intervals#wiki-fridays]] - alias for friday.range.
-* [d3.time.fridayOfYear](Time-Intervals#wiki-fridayOfYear) - computes the friday-based week number.
-* [[d3.time.saturday|Time-Intervals#wiki-saturday]] - every Saturday (e.g., February 5, 12:00 AM).
-* [[d3.time.saturdays|Time-Intervals#wiki-saturdays]] - alias for saturday.range.
-* [d3.time.saturdayOfYear](Time-Intervals#wiki-saturdayOfYear) - computes the saturday-based week number.
-* [[d3.time.week|Time-Intervals#wiki-week]] - alias for sunday.
-* [[d3.time.weeks|Time-Intervals#wiki-weeks]] - alias for sunday.range.
-* [d3.time.weekOfYear](Time-Intervals#wiki-weekOfYear) - alias for sundayOfYear.
-* [[d3.time.year|Time-Intervals#wiki-year]] - every year (e.g., January 1, 12:00 AM).
-* [[d3.time.years|Time-Intervals#wiki-years]] - alias for year.range.
 
 ## [d3.layout (Layouts)](Layouts)
 
 ### [[Bundle|Bundle-Layout]]
 
-* [[d3.layout.bundle|Bundle-Layout#wiki-bundle]] - construct a new default bundle layout.
-* [[bundle|Bundle-Layout#wiki-_bundle]] - apply Holten's *hierarchical bundling* algorithm to edges.
-
 ### [[Chord|Chord-Layout]]
-
-* [[d3.layout.chord|Chord-Layout#wiki-chord]] - produce a chord diagram from a matrix of relationships.
-* [[chord.matrix|Chord-Layout#wiki-matrix]] - get or set the matrix data backing the layout.
-* [[chord.padding|Chord-Layout#wiki-padding]] - get or set the angular padding between chord segments.
-* [[chord.sortGroups|Chord-Layout#wiki-sortGroups]] - get or set the comparator function for groups.
-* [[chord.sortSubgroups|Chord-Layout#wiki-sortSubgroups]] - get or set the comparator function for subgroups.
-* [[chord.sortChords|Chord-Layout#wiki-sortChords]] - get or set the comparator function for chords (z-order).
-* [[chord.chords|Chord-Layout#wiki-chords]] - retrieve the computed chord angles.
-* [[chord.groups|Chord-Layout#wiki-groups]] - retrieve the computed group angles.
 
 ### [[Cluster|Cluster-Layout]]
 
-* [[d3.layout.cluster|Cluster-Layout#wiki-cluster]] - cluster entities into a dendrogram.
-* [[cluster.sort|Cluster-Layout#wiki-sort]] - get or set the comparator function for sibling nodes.
-* [[cluster.children|Cluster-Layout#wiki-children]] - get or set the accessor function for child nodes.
-* [[cluster.nodes|Cluster-Layout#wiki-nodes]] - compute the cluster layout and return the array of nodes.
-* [[cluster.links|Cluster-Layout#wiki-links]] - compute the parent-child links between tree nodes.
-* [[cluster.separation|Cluster-Layout#wiki-separation]] - get or set the spacing function between neighboring nodes.
-* [[cluster.size|Cluster-Layout#wiki-size]] - get or set the layout size in *x* and *y*.
-
 ### [[Force|Force-Layout]]
-
-* [[d3.layout.force|Force-Layout#wiki-force]] - position linked nodes using physical simulation.
-* [[force.on|Force-Layout#wiki-on]] - listen to updates in the computed layout positions.
-* [[force.nodes|Force-Layout#wiki-nodes]] - get or set the array of nodes to layout.
-* [[force.links|Force-Layout#wiki-links]] - get or set the array of links between nodes.
-* [[force.size|Force-Layout#wiki-size]] - get or set the layout size in *x* and *y*.
-* [[force.linkDistance|Force-Layout#wiki-linkDistance]] - get or set the link distance.
-* [[force.linkStrength|Force-Layout#wiki-linkStrength]] - get or set the link strength.
-* [[force.friction|Force-Layout#wiki-friction]] - get or set the friction coefficient.
-* [[force.charge|Force-Layout#wiki-charge]] - get or set the charge strength.
-* [[force.gravity|Force-Layout#wiki-gravity]] - get or set the gravity strength.
-* [[force.theta|Force-Layout#wiki-theta]] - get or set the accuracy of the charge interaction.
-* [[force.start|Force-Layout#wiki-start]] - start or restart the simulation when the nodes change.
-* [[force.resume|Force-Layout#wiki-resume]] - reheat the cooling parameter and restart simulation.
-* [[force.stop|Force-Layout#wiki-stop]] - immediately terminate the simulation.
-* [[force.alpha|Force-Layout#wiki-alpha]] - get or set the layout's cooling parameter.
-* [[force.tick|Force-Layout#wiki-tick]] - run the layout simulation one step.
-* [[force.drag|Force-Layout#wiki-drag]] - bind a behavior to nodes to allow interactive dragging.
 
 ### [[Hierarchy|Hierarchy-Layout]]
 
-* [[d3.layout.hierarchy|Hierarchy-Layout#wiki-hierarchy]] - derive a custom hierarchical layout implementation.
-* [[hierarchy.sort|Hierarchy-Layout#wiki-sort]] - get or set the comparator function for sibling nodes.
-* [[hierarchy.children|Hierarchy-Layout#wiki-children]] - get or set the accessor function for child nodes.
-* [[hierarchy.nodes|Hierarchy-Layout#wiki-nodes]] - compute the layout and return the array of nodes.
-* [[hierarchy.links|Hierarchy-Layout#wiki-links]] - compute the parent-child links between tree nodes.
-* [[hierarchy.value|Hierarchy-Layout#wiki-value]] - get or set the value accessor function.
-* [[hierarchy.revalue|Hierarchy-Layout#wiki-revalue]] - recompute the hierarchy values.
-
 ### [[Histogram|Histogram-Layout]]
-
-* [[d3.layout.histogram|Histogram-Layout#wiki-histogram]] - construct a new default histogram layout.
-* [[histogram|Histogram-Layout#wiki-_histogram]] - compute the distribution of data using quantized bins.
-* [[histogram.value|Histogram-Layout#wiki-value]] - get or set the value accessor function.
-* [[histogram.range|Histogram-Layout#wiki-range]] - get or set the considered value range.
-* [[histogram.bins|Histogram-Layout#wiki-bins]] - specify how values are organized into bins.
-* [[histogram.frequency|Histogram-Layout#wiki-frequency]] - compute the distribution as counts or probabilities.
 
 ### [[Pack|Pack-Layout]]
 
-* [[d3.layout.pack|Pack-Layout#wiki-pack]] - produce a hierarchical layout using recursive circle-packing.
-* [[pack.sort|Pack-Layout#wiki-sort]] - control the order in which sibling nodes are traversed.
-* [[pack.children|Pack-Layout#wiki-children]] - get or set the children accessor function.
-* [[pack.nodes|Pack-Layout#wiki-nodes]] - compute the pack layout and return the array of nodes.
-* [[pack.links|Pack-Layout#wiki-links]] - compute the parent-child links between tree nodes.
-* [[pack.value|Pack-Layout#wiki-value]] - get or set the value accessor used to size circles.
-* [[pack.size|Pack-Layout#wiki-size]] - specify the layout size in *x* and *y*.
-* [[pack.padding|Pack-Layout#wiki-padding]] - specify the layout padding in (approximate) pixels.
-
 ### [[Partition|Partition-Layout]]
 
-* [[d3.layout.partition|Partition-Layout#wiki-partition]] - recursively partition a node tree into a sunburst or icicle.
-* [[partition.sort|Partition-Layout#wiki-sort]] - control the order in which sibling nodes are traversed.
-* [[partition.children|Partition-Layout#wiki-children]] - get or set the children accessor function.
-* [[partition.nodes|Partition-Layout#wiki-nodes]] - compute the partition layout and return the array of nodes.
-* [[partition.links|Partition-Layout#wiki-links]] - compute the parent-child links between tree nodes.
-* [[partition.value|Partition-Layout#wiki-value]] - get or set the value accessor used to size circles.
-* [[partition.size|Partition-Layout#wiki-size]] - specify the layout size in *x* and *y*.
-
 ### [[Pie|Pie-Layout]]
-
-* [[d3.layout.pie|Pie-Layout#wiki-pie]] - construct a new default pie layout.
-* [[pie|Pie-Layout#wiki-_pie]] - compute the start and end angles for arcs in a pie or donut chart.
-* [[pie.value|Pie-Layout#wiki-value]] - get or set the value accessor function.
-* [[pie.sort|Pie-Layout#wiki-sort]] - control the clockwise order of pie slices.
-* [[pie.startAngle|Pie-Layout#wiki-startAngle]] - get or set the overall start angle of the pie.
-* [[pie.endAngle|Pie-Layout#wiki-endAngle]] - get or set the overall end angle of the pie.
+* [[d3.layout.pie|Pie-Layout#pie]] - construct a new default pie layout.
 
 ### [[Stack|Stack-Layout]]
 
-* [[d3.layout.stack|Stack-Layout#wiki-stack]] - construct a new default stack layout.
-* [[stack|Stack-Layout#wiki-_stack]] - compute the baseline for each series in a stacked bar or area chart.
-* [[stack.values|Stack-Layout#wiki-values]] - get or set the values accessor function per series.
-* [[stack.order|Stack-Layout#wiki-order]] - control the order in which series are stacked.
-* [[stack.offset|Stack-Layout#wiki-offset]] - specify the overall baseline algorithm.
-* [[stack.x|Stack-Layout#wiki-x]] - get or set the *x*-dimension accessor function.
-* [[stack.y|Stack-Layout#wiki-y]] - get or set the *y*-dimension accessor function.
-* [[stack.out|Stack-Layout#wiki-out]] - get or set the output function for storing the baseline.
-
 ### [[Tree|Tree-Layout]]
-
-* [[d3.layout.tree|Tree-Layout#wiki-tree]] - position a tree of nodes tidily.
-* [[tree.sort|Tree-Layout#wiki-sort]] - control the order in which sibling nodes are traversed.
-* [[tree.children|Tree-Layout#wiki-children]] - get or set the children accessor function.
-* [[tree.nodes|Tree-Layout#wiki-nodes]] - compute the tree layout and return the array of nodes.
-* [[tree.links|Tree-Layout#wiki-links]] - compute the parent-child links between tree nodes.
-* [[tree.separation|Tree-Layout#wiki-separation]] - get or set the spacing function between neighboring nodes.
-* [[tree.size|Tree-Layout#wiki-size]] - specify the layout size in *x* and *y*.
 
 ### [[Treemap|Treemap-Layout]]
 
-* [[d3.layout.treemap|Treemap-Layout#wiki-treemap]] - use recursive spatial subdivision to display a tree of nodes.
-* [[treemap.sort|Treemap-Layout#wiki-sort]] - control the order in which sibling nodes are traversed.
-* [[treemap.children|Treemap-Layout#wiki-children]] - get or set the children accessor function.
-* [[treemap.nodes|Treemap-Layout#wiki-nodes]] - compute the treemap layout and return the array of nodes.
-* [[treemap.links|Treemap-Layout#wiki-links]] - compute the parent-child links between tree nodes.
-* [[treemap.value|Treemap-Layout#wiki-value]] - get or set the value accessor used to size treemap cells.
-* [[treemap.size|Treemap-Layout#wiki-size]] - specify the layout size in *x* and *y*.
-* [[treemap.padding|Treemap-Layout#wiki-padding]] - specify the padding between a parent and its children.
-* [[treemap.round|Treemap-Layout#wiki-round]] - enable or disable rounding to exact pixels.
-* [[treemap.sticky|Treemap-Layout#wiki-sticky]] - make the layout sticky for stable updates.
-* [treemap.mode](Treemap-Layout#wiki-mode) - change the treemap layout algorithm.
 
 ## [d3.geo (Geography)](Geo)
 
-### [Paths](Geo-Paths)
-
-* [d3.geo.path](Geo-Paths#wiki-path) - create a new geographic path generator.
-* [path](Geo-Paths#wiki-_path) - project the specified feature and render it to the context.
-* [path.projection](Geo-Paths#wiki-projection) - get or set the geographic projection.
-* [path.context](Geo-Paths#wiki-context) - get or set the render context.
-* [path.pointRadius](Geo-Paths#wiki-pointRadius) - get or set the radius to display point features.
-* [path.area](Geo-Paths#wiki-area) - compute the projected area of a given feature.
-* [path.centroid](Geo-Paths#wiki-centroid) - compute the projected centroid of a given feature.
-* [path.bounds](Geo-Paths#wiki-bounds) - compute the projected bounds of a given feature.
-* [d3.geo.greatArc](Geo-Paths#wiki-greatArc) - create a great arc path generator.
-* [greatArc](Geo-Paths#wiki-_greatArc) - generate a piecewise great arc between two points as a LineString.
-* [greatArc.distance](Geo-Paths#wiki-greatArc_distance) - computes the length of a great arc in radians.
-* [greatArc.source](Geo-Paths#wiki-greatArc_source) - specify a source accessor.
-* [greatArc.target](Geo-Paths#wiki-greatArc_target) - specify a target accessor.
-* [greatArc.precision](Geo-Paths#wiki-greatArc_precision) - specify the precision of the piecewise arc.
-* [d3.geo.circle](Geo-Paths#wiki-circle) - create a circle generator.
-* [circle](Geo-Paths#wiki-_circle) - generate a piecewise circle as a Polygon. 
-* [circle.origin](Geo-Paths#wiki-circle_origin) - specify the origin in latitude and longitude.
-* [circle.angle](Geo-Paths#wiki-circle_angle) - specify the angular radius in degrees.
-* [circle.precision](Geo-Paths#wiki-circle_precision) - specify the precision of the piecewise circle.
-* [d3.geo.area](Geo-Paths#wiki-d3_geo_area) - compute the spherical area of a given feature.
-* [d3.geo.centroid](Geo-Paths#wiki-d3_geo_centroid) - compute the spherical centroid of a given feature.
-* [d3.geo.bounds](Geo-Paths#wiki-d3_geo_bounds) - compute the latitude-longitude bounding box for a given feature.
-* [d3.geo.interpolate](Geo-Paths#wiki-d3_geo_interpolate) - interpolate between two points along a great arc.
+### [[Paths|Geo-Paths]]
+* [[d3.geo.path|Geo-Paths#path]] - 지도 경로 제네레이터를 새로 생성한다.
+* [[path.projection|Geo-Paths#projection]] - 지도 투영법을 get or set.
 
 ### [[Projections|Geo-Projections]]
+* [[d3.geo.albers|Geo-Projections#albers]] - Albers 등적 원추 투영(Albers equal-area conic projection)을 새로 생성한다.
+* [[albers.origin|Geo-Projections#albers_origin]] - 투영법의 origin get or set
+* [[albers.parallels|Geo-Projections#albers_parallels]] - 투영법의 두개의 기준 paralles를 get or set
+* [[albers.scale|Geo-Projections#albers_scale]] - 투영도 스케일 값을 get or set
+* [[d3.geo.albersUsa|Geo-Projections#albersUsa]] - construct a new composite Albers projection for the United States.
 
-* [d3.geo.projection](Geo-Projections#wiki-projection) - create a standard projection from a raw projection.
-* [projection](Geo-Projections#wiki-_projection) - project the specified location.
-* [projection.invert](Geo-Projections#wiki-invert) - invert the projection for the specified point.
-* [projection.rotate](Geo-Projections#wiki-rotate) - get or set the projection’s three-axis rotation.
-* [projection.center](Geo-Projections#wiki-center) - get or set the projection’s center location.
-* [projection.translate](Geo-Projections#wiki-translate) - get or set the projection’s translation position.
-* [projection.scale](Geo-Projections#wiki-scale) - get or set the projection’s scale factor.
-* [projection.clipAngle](Geo-Projections#wiki-clipAngle) - get or set the radius of the projection’s clip circle.
-* [projection.precision](Geo-Projections#wiki-precision) - get or set the precision threshold for adaptive resampling.
-* [projection.stream](Geo-Projections#wiki-stream) - wrap the specified stream listener, projecting input geometry.
-* [d3.geo.projectionMutator](Geo-Projections#wiki-projectionMutator) - create a standard projection from a mutable raw projection.
-* [d3.geo.albers](Geo-Projections#wiki-albers) - the Albers equal-area conic projection.
-* [albers.parallels](Geo-Projections#wiki-albers_parallels) - get or set the projection's two standard parallels.
-* [d3.geo.albersUsa](Geo-Projections#wiki-albersUsa) - a composite Albers projection for the United States.
-* [d3.geo.azimuthalEqualArea](Geo-Projections#wiki-azimuthalEqualArea) - the azimuthal equal-area projection.
-* [d3.geo.azimuthalEquidistant](Geo-Projections#wiki-azimuthalEquidistant) - the azimuthal equidistant projection.
-* [d3.geo.equirectangular](Geo-Projections#wiki-equirectangular) - the equirectangular (plate carreé) projection.
-* [d3.geo.gnomonic](Geo-Projections#wiki-gnomonic) - the gnomonic projection.
-* [d3.geo.mercator](Geo-Projections#wiki-mercator) - the spherical Mercator projection.
-* [d3.geo.orthographic](Geo-Projections#wiki-orthographic) - the azimuthal orthographic projection.
-* [d3.geo.stereographic](Geo-Projections#wiki-stereographic) - the azimuthal stereographic projection.
-* [d3.geo.albers.raw](Geo-Projections#wiki-albers_raw) - the raw Albers equal-area conic projection.
-* [d3.geo.azimuthalEqualArea.raw](Geo-Projections#wiki-azimuthalEqualArea_raw) - the raw azimuthal equal-area projection.
-* [d3.geo.azimuthalEquidistant.raw](Geo-Projections#wiki-azimuthalEquidistant_raw) - the azimuthal equidistant projection.
-* [d3.geo.equirectangular.raw](Geo-Projections#wiki-equirectangular_raw) - the raw equirectangular (plate carrée) projection.
-* [d3.geo.gnomonic.raw](Geo-Projections#wiki-gnomonic_raw) - the raw gnomonic projection.
-* [d3.geo.mercator.raw](Geo-Projections#wiki-mercator_raw) - the raw Mercator projection.
-* [d3.geo.orthographic.raw](Geo-Projections#wiki-orthographic_raw) - the raw azimuthal orthographic projection.
-* [d3.geo.stereographic.raw](Geo-Projections#wiki-stereographic_raw) - the raw azimuthal stereographic projection.
-
-### [Streams](Geo-Streams)
-
-* [d3.geo.stream](Geo-Streams#d3_geo_stream) - convert a GeoJSON object to a geometry stream.
-* [stream.point](Geo-Streams#point) - indicate an *x*, *y* (and optionally *z*) coordinate.
-* [stream.lineStart](Geo-Streams#lineStart) - indicate the start of a line or ring.
-* [stream.lineEnd](Geo-Streams#lineEnd) - indicate the end of a line or ring.
-* [stream.polygonStart](Geo-Streams#polygonStart) - indicate the start of a polygon.
-* [stream.polygonEnd](Geo-Streams#polygonEnd) - indicate the end of a polygon.
-* [stream.sphere](Geo-Streams#sphere) - indicate a sphere.
 
 ## [d3.geom (Geometry)](Geometry)
 
 ### [[Voronoi|Voronoi-Geom]]
 
-* [[d3.geom.voronoi|Voronoi-Geom#wiki-voronoi]] - compute the Voronoi diagram for the specified points.
-* [[d3.geom.delaunay|Voronoi-Geom#wiki-delaunay]] - compute the Delaunay triangulation for the specified points.
-
 ### [[Quadtree|Quadtree-Geom]]
-
-* [[d3.geom.quadtree|Quadtree-Geom#wiki-quadtree]] - constructs a quadtree for an array of points.
-* [[quadtree.add|Quadtree-Geom#wiki-add]] - add a point to the quadtree.
-* [[quadtree.visit|Quadtree-Geom#wiki-visit]] - recursively visit nodes in the quadtree.
 
 ### [[Polygon|Polygon-Geom]]
 
-* [[d3.geom.polygon|Polygon-Geom#wiki-polygon]]
-* [[polygon.area|Polygon-Geom#wiki-area]]
-* [[polygon.centroid|Polygon-Geom#wiki-centroid]]
-* [[polygon.clip|Polygon-Geom#wiki-clip]]
-
 ### [[Hull|Hull-Geom]]
 
-* [[d3.geom.hull|Hull-Geom#wiki-hull]]
+### [[Contour|Contour-Geom]]
+
 
 ## [[d3.behavior (Behaviors)|Behaviors]]
 
 ### [[Drag|Drag-Behavior]]
 
-* [[d3.behavior.drag|Drag-Behavior#wiki-drag]]
-* [[drag.origin|Drag-Behavior#wiki-origin]]
-* [[drag.on|Drag-Behavior#wiki-on]]
-
 ### [[Zoom|Zoom-Behavior]]
-
-* [[d3.behavior.zoom|Zoom-Behavior#wiki-zoom]]
-* [[zoom.on|Zoom-Behavior#wiki-on]]
-* [[zoom.scale|Zoom-Behavior#wiki-scale]]
-* [[zoom.translate|Zoom-Behavior#wiki-translate]]
-* [[zoom.scaleExtent|Zoom-Behavior#wiki-scaleExtent]]
-* [[zoom.x|Zoom-Behavior#wiki-x]]
-* [[zoom.y|Zoom-Behavior#wiki-y]]

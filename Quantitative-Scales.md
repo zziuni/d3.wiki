@@ -6,11 +6,12 @@ A scale object, such as that returned by [d3.scale.linear](Quantitative-Scales#w
 
 ## Linear Scales
 
-Linear scales are the most common scale, and a good default choice to map a continuous input domain to a continuous output range. The mapping is *linear* in that the output range value *y* can be expressed as a linear function of the input domain value *x*: *y* = *mx* + *b*. The input domain is typically a dimension of the data that you want to visualize, such as the height of students (measured in meters) in a sample population. The output range is typically a dimension of the desired output visualization, such as the height of bars (measured in pixels) in a histogram.
+리니어 스케일은 가장 일반적인 스케일이다. 연속적인 입력 범위(domain)을 연속적인 출력 범위(range)로 매핑하기에 좋은 선택이다. 이 매핑은 선형 매핑이다. 출력 범위값 *y*는 입력 범위 값 *x*에 관한 선형 함수 *y = mx + b*로 표시할 수 있다. 입력 범위(domain)는 일반적으로 시각화하기를 원하는 데이터의 차원(demension)이다. 예를 들면 표본 인구에서 학생들 키같은 거다. 출력 범위(range)는 일반적으로 원하는 시각화 출력값의 차원이다. 예를 들면 바(histogram) 차트 안의 막대 높이 같은거다. 
 
 <a name="linear" href="Quantitative-Scales#wiki-linear">#</a> d3.scale.<b>linear</b>()
 
-Constructs a new linear scale with the default domain [0,1] and the default range [0,1]. Thus, the default linear scale is equivalent to the identity function for numbers; for example linear(0.5) returns 0.5.
+입력 범위가 [0,1]이고 출력 범위가 [0,1]인 리니어 스케일을 새로 생성한다. 이처럼 막 생성한 리니어 스케일은 1:1이다. 즉 linear(0.5)는 0.5를 반환한다. 
+
 
 <a name="_linear" href="Quantitative-Scales#wiki-_linear">#</a> <b>linear</b>(<i>x</i>)
 
@@ -24,7 +25,7 @@ Note: the invert operator is only supported if the output range is numeric! D3 a
 
 <a name="linear_domain" href="Quantitative-Scales#wiki-linear_domain">#</a> linear.<b>domain</b>([<i>numbers</i>])
 
-If *numbers* is specified, sets the scale's input domain to the specified array of numbers. The array must contain two or more numbers. If the elements in the given array are not numbers, they will be coerced to numbers; this coercion happens similarly when the scale is called. Thus, a linear scale can be used to encode types such as [[date objects|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date]] that can be converted to numbers; however, it is often more convenient to use [d3.time.scale](Time-Scales) for dates. (You can implement your own convertible number objects using [[valueOf|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/valueOf]].) If *numbers* is not specified, returns the scale's current input domain.
+*numbers*를 인자로 넘기면 지정한 숫자 배열로 스케일의 입력 범위를 지정한다. 배열에는 두개 이상의 숫자가 있어야 한다. 인자로 넘긴 배열의 원소가 숫자가 아니면, 숫자로 변경한다. 이 변경은 스케일이 호출될 때 비슷하게 일어난다. 그러므로 선형 스케일를 타입 인코딩을 위해 사용할 수 있다. 마치 javascript [[date objects|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date]]가 숫자로 변경할 수 있는 것 처럼 말이다. 하지만 날짜 변화는 [d3.time.scale](Time-Scales)를 사용하는게 더 편하다. (여러분은 [[valueOf|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/valueOf]]를 이용한 숫자형 객체를 구현할 수 있다. ) *numbers* 인자로 넘기지 않으면 현재 입력 범위를 반환한다. 
 
 Although linear scales typically have just two numeric values in their domain, you can specify more than two values for a *polylinear* scale. In this case, there must be an equivalent number of values in the output range. A polylinear scale represents multiple piecewise linear scales that divide a continuous domain and range. This is particularly useful for defining diverging quantitative scales. For example, to interpolate between white and red for negative values, and white and green for positive values, say:
 
@@ -38,7 +39,7 @@ The resulting value of color(-.5) is "#ff8080", and the value of color(.5) is "#
 
 <a name="linear_range" href="Quantitative-Scales#wiki-linear_range">#</a> linear.<b>range</b>([<i>values</i>])
 
-If *values* is specified, sets the scale's output range to the specified array of values. The array must contain two or more values, to match the cardinality of the input domain, otherwise the longer of the two is truncated to match the other. The elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](Quantitative-Scales#wiki-linear_interpolate) will work. However, numeric ranges are required for the invert operator. If *values* is not specified, returns the scale's current output range.
+If *values* is specified, sets the scale's output range to the specified array of values. The array must contain two or more values, to match the cardinality of the input domain. The elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](Quantitative-Scales#wiki-linear_interpolate) will work. However, numeric ranges are required for the invert operator. If *values* is not specified, returns the scale's current output range.
 
 <a name="linear_rangeRound" href="Quantitative-Scales#wiki-linear_rangeRound">#</a> linear.<b>rangeRound</b>(<i>values</i>)
 
@@ -134,7 +135,7 @@ As with linear scales (see [linear.domain](Quantitative-Scales#wiki-linear_domai
 
 <a name="pow_range" href="Quantitative-Scales#wiki-pow_range">#</a> pow.<b>range</b>([<i>values</i>])
 
-If *values* is specified, sets the scale's output range to the specified array of values. The array must contain two or more values, to match the cardinality of the input domain, otherwise the longer of the two is truncated to match the other. The elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](Quantitative-Scales#wiki-pow_interpolate) will work. However, numeric ranges are required for the invert operator. If *values* is not specified, returns the scale's current output range.
+If *values* is specified, sets the scale's output range to the specified array of values. The array must contain two or more values, to match the cardinality of the input domain. The elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](Quantitative-Scales#wiki-pow_interpolate) will work. However, numeric ranges are required for the invert operator. If *values* is not specified, returns the scale's current output range.
 
 <a name="pow_rangeRound" href="Quantitative-Scales#wiki-pow_rangeRound">#</a> pow.<b>rangeRound</b>(<i>values</i>)
 
@@ -194,7 +195,7 @@ As with linear scales (see [linear.domain](Quantitative-Scales#wiki-linear_domai
 
 <a name="log_range" href="Quantitative-Scales#wiki-log_range">#</a> log.<b>range</b>([<i>values</i>])
 
-If *values* is specified, sets the scale's output range to the specified array of values. The array must contain two or more values, to match the cardinality of the input domain, otherwise the longer of the two is truncated to match the other. The elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](Quantitative-Scales#wiki-log_interpolate) will work. However, numeric ranges are required for the invert operator. If *values* is not specified, returns the scale's current output range.
+If *values* is specified, sets the scale's output range to the specified array of values. The array must contain two or more values, to match the cardinality of the input domain. The elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](Quantitative-Scales#wiki-log_interpolate) will work. However, numeric ranges are required for the invert operator. If *values* is not specified, returns the scale's current output range.
 
 <a name="log_rangeRound" href="Quantitative-Scales#wiki-log_rangeRound">#</a> log.<b>rangeRound</b>(<i>values</i>)
 
@@ -261,7 +262,7 @@ Quantile scales map an input domain to a discrete range. Although the input doma
 
 <a name="quantile" href="Quantitative-Scales#wiki-quantile">#</a> d3.scale.<b>quantile</b>()
 
-Constructs a new quantile scale with an empty domain and an empty range. The quantile scale is invalid until both a domain and range are specified.
+Constructs a new quantile scale with an empty domain and an empty range. The quantile scale is invalid until both a domain and range is specified.
 
 <a name="_quantile" href="Quantitative-Scales#wiki-_quantile">#</a> <b>quantile</b>(<i>x</i>)
 
@@ -280,29 +281,5 @@ If *values* is specified, sets the discrete values in the output range. The arra
 Returns the quantile thresholds. If the output range contains *n* discrete values, the returned threshold array will contain *n* - 1 values. Values less than the first element in the thresholds array, quantiles()[0], are considered in the first quantile; greater values less than the second threshold are in the second quantile, and so on. Internally, the thresholds array is used with [[d3.bisect|Arrays#wiki-d3_bisect]] to find the output quantile associated with the given input value.
 
 <a name="quantile_copy" href="#wiki-quantile_copy">#</a> quantile.<b>copy</b>()
-
-Returns an exact copy of this scale. Changes to this scale will not affect the returned scale, and vice versa.
-
-## Threshold Scales
-
-Threshold scales are similar to quantize scales, except they allow you to map arbitrary subsets of the domain to discrete values in the range. The input domain is still continuous, and divided into slices based on a set of threshold values. The input domain is typically a dimension of the data that you want to visualize, such as the height of students (measured in meters) in a sample population. The output range is typically a dimension of the desired output visualization, such as a set of colors (represented as strings).
-
-<a name="threshold" href="#wiki-threshold">#</a> d3.scale.<b>threshold</b>()
-
-Constructs a new threshold scale with the default domain [.5] and the default range [0,1]. Thus, the default quantize scale is equivalent to the [[round|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Math/round]] function for numbers; for example threshold(0.49) returns 0, and threshold(0.51) returns 1.
-
-<a name="_threshold" href="#wiki-_threshold">#</a> <b>threshold</b>(<i>x</i>)
-
-Given a value *x* in the input domain, returns the corresponding value in the output range.
-
-<a name="threshold_domain" href="#wiki-threshold_domain">#</a> threshold.<b>domain</b>([<i>domain</i>])
-
-If *values* is specified, sets the scale's input domain to the specified array of values. The values must be in sorted ascending order, or the behavior of the scale is undefined. The values are typically numbers, but any naturally ordered values (such as strings) will work. Thus, a threshold scale can be used to encode any type that is ordered. If the number of values in the scale's range is N + 1, the number of values in the scale's domain must be N. If there are fewer than N elements in the domain, the additional values in the range are ignored. If there are more than N elements in the domain, the scale may return undefined for some inputs. If *values* is not specified, returns the scale's current input domain.
-
-<a name="threshold_range" href="#wiki-threshold_range">#</a> threshold.<b>range</b>([<i>values</i>])
-
-If *values* is specified, sets the scale's output range to the specified array of values. If the number of values in the scale's domain is N, the number of values in the scale's range must be N + 1. If there are fewer than N+1 elements in the range, the scale may return undefined for some inputs. If there are more than N + 1 elements in the range, the additional values are ignored. The elements in the given array need not be numbers; any value or type will work. If *values* is not specified, returns the scale's current output range.
-
-<a name="threshold_copy" href="#wiki-threshold_copy">#</a> threshold.<b>copy</b>()
 
 Returns an exact copy of this scale. Changes to this scale will not affect the returned scale, and vice versa.

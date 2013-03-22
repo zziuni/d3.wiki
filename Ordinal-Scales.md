@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Scales]] ▸ **Ordinal Scales**
 
-**Scales** are functions that map from an input domain to an output range. **Ordinal** scales have a discrete domain, such as a set of names or categories. There are also [[quantitative scales|Quantitative-Scales]], which have a continuous domain, such as the set of real numbers. Scales are an optional feature in D3; you don't have to use them, if you prefer to do the math yourself. However, using scales can greatly simplify the code needed to map a dimension of data to a visual representation.
+**Scales** are functions that map from an input domain to an output range. **Ordinal** scales have a discrete domain, such as a set of names or categories. There are also [[quantitative scales|Quantitative-Scales]], which have a continuous domain, such the set of real numbers. Scales are an optional feature in D3; you don't have to use them, if you prefer to do the math yourself. However, using scales can greatly simplify the code needed to map a dimension of data to a visual representation.
 
 A scale object, such as that returned by [d3.scale.ordinal](Ordinal-Scales#wiki-ordinal), is both an object and a function. That is: you can call the scale like any other function, and the scale has additional methods that change its behavior. Like other classes in D3, scales follow the method chaining pattern where setter methods return the scale itself, allowing multiple setters to be invoked in a concise statement.
 
@@ -22,19 +22,19 @@ Setting the domain on an ordinal scale is optional. If no domain is set, each un
 
 If *values* is specified, sets the output range of the ordinal scale to the specified array of values. The first element in the domain will be mapped to the first element in *values*, the second domain value to the second range value, and so on. If there are fewer elements in the range than in the domain, the scale will recycle values from the start of the range. If *values* is not specified, this method returns the current output range.
 
-This method is intended for when the set of discrete output values is computed explicitly, such as a set of categorical colors. In other cases, such as determining the layout of an ordinal scatterplot or bar chart, you may find the [rangePoints](Ordinal-Scales#wiki-ordinal_rangePoints) or [rangeBands](Ordinal-Scales#wiki-ordinal_rangeBands) operators more convenient.
+This method is intended for when the set of discrete output values is computed explicitly, such as a set of categorical colors. In other cases, such as determining the layout of an ordinal scatterplot or bar chart, you may find the [rangePoints](Ordinal-Scales#wiki-rangePoints) or [rangeBands](Ordinal-Scales#wiki-rangeBands) operators more convenient.
 
 <a name="ordinal_rangePoints" href="Ordinal-Scales#wiki-ordinal_rangePoints">#</a> ordinal.<b>rangePoints</b>(<i>interval</i>[, <i>padding</i>])
 
-Sets the output range from the specified continuous *interval*. The array *interval* contains two elements representing the minimum and maximum numeric value. This interval is subdivided into *n* evenly-spaced **points**, where *n* is the number of (unique) values in the input domain. The first and last point may be offset from the edge of the interval according to the specified *padding*, which defaults to zero. The *padding* is expressed as a multiple of the spacing between points. A reasonable value is 1.0, such that the first and last point will be offset from the minimum and maximum value by half the distance between points.
+Sets the output range from the specified continuous *interval*. The array *interval* contains two elements representing the minimum and maximum numeric value. This interval is subdivided into *n* evenly-spaced points, where *n* is the number of (unique) values in the input domain. The first and last point may be offset from the edge of the interval according to the specified *padding*, which defaults to zero. The *padding* is expressed as a multiple of the spacing between points. A reasonable value is 1.0, such that the first and last point will be offset from the minimum and maximum value by half the distance between points.
 
-<a name="ordinal_rangeBands" href="Ordinal-Scales#wiki-ordinal_rangeBands">#</a> ordinal.<b>rangeBands</b>(<i>interval</i>[, <i>padding</i>[, <i>outerPadding</i>]])
+<a name="ordinal_rangeBands" href="Ordinal-Scales#wiki-ordinal_rangeBands">#</a> ordinal.<b>rangeBands</b>(<i>interval</i>[, <i>padding</i>])
 
-Sets the output range from the specified continuous *interval*. The array *interval* contains two elements representing the minimum and maximum numeric value. This interval is subdivided into *n* evenly-spaced **bands**, where *n* is the number of (unique) values in the input domain. The bands may be offset from the edge of the interval and other bands according to the specified *padding*, which defaults to zero. The padding is typically in the range [0,1] and corresponds to the amount of space in the range interval to allocate to padding. A value of 0.5 means that the band width will be equal to the padding width. The *outerpadding* argument is for the entire group of bands; a value of 0 means there will be padding only between rangeBands.
+Sets the output range from the specified continuous *interval*. The array *interval* contains two elements representing the minimum and maximum numeric value. This interval is subdivided into *n* evenly-spaced bands, where *n* is the number of (unique) values in the domain. The bands may be offset from the edge of the interval and other bands according to the specified *padding*, which defaults to zero. The padding is typically in the range [0,1] and corresponds to the amount of space in the range interval to allocate to padding. A value of 0.5 means that the band width will be equal to the padding width.
 
 <a name="ordinal_rangeRoundBands" href="Ordinal-Scales#wiki-ordinal_rangeRoundBands">#</a> ordinal.<b>rangeRoundBands</b>(<i>interval</i>[, <i>padding</i>])
 
-Like [rangeBands](Ordinal-Scales#wiki-ordinal_rangeBands), except guarantees that the band width and offset is a integer value, so as to avoid antialiasing artifacts.
+Like [rangeBands](Ordinal-Scales#wiki-rangeBands), except guarantees that the band width and offset is a integer value, so as to avoid antialiasing artifacts.
 
 <a name="ordinal_rangeBand" href="Ordinal-Scales#wiki-ordinal_rangeBand">#</a> ordinal.<b>rangeBand</b>()
 
@@ -52,8 +52,8 @@ Returns an exact copy of this ordinal scale. Changes to this scale will not affe
 
 <a name="category10" href="Ordinal-Scales#wiki-category10">#</a> d3.scale.<b>category10</b>()
 
-Constructs a new ordinal scale with a range of ten categorical colors:
-<b><font color="#1f77b4">#1f77b4</font>
+10개의 색상 범위의 순차 스케일을 생성한다. 
+<font color="#1f77b4">#1f77b4</font>
 <font color="#ff7f0e">#ff7f0e</font>
 <font color="#2ca02c">#2ca02c</font>
 <font color="#d62728">#d62728</font>
@@ -62,12 +62,12 @@ Constructs a new ordinal scale with a range of ten categorical colors:
 <font color="#e377c2">#e377c2</font>
 <font color="#7f7f7f">#7f7f7f</font>
 <font color="#bcbd22">#bcbd22</font>
-<font color="#17becf">#17becf</font></b>.
+<font color="#17becf">#17becf</font>.
 
 <a name="category20" href="Ordinal-Scales#wiki-category20">#</a> d3.scale.<b>category20</b>()
 
-Constructs a new ordinal scale with a range of twenty categorical colors:
-<b><font color="#1f77b4">#1f77b4</font>
+20개의 색상 범위의 순차 스케일을 생성한다. 
+<font color="#1f77b4">#1f77b4</font>
 <font color="#aec7e8">#aec7e8</font>
 <font color="#ff7f0e">#ff7f0e</font>
 <font color="#ffbb78">#ffbb78</font>
@@ -86,12 +86,12 @@ Constructs a new ordinal scale with a range of twenty categorical colors:
 <font color="#bcbd22">#bcbd22</font>
 <font color="#dbdb8d">#dbdb8d</font>
 <font color="#17becf">#17becf</font>
-<font color="#9edae5">#9edae5</font></b>.
+<font color="#9edae5">#9edae5</font>.
 
 <a name="category20b" href="Ordinal-Scales#wiki-category20b">#</a> d3.scale.<b>category20b</b>()
 
-Constructs a new ordinal scale with a range of twenty categorical colors:
-<b><font color="#393b79">#393b79</font>
+20개의 색상 범위의 순차 스케일을 생성한다. 
+<font color="#393b79">#393b79</font>
 <font color="#5254a3">#5254a3</font>
 <font color="#6b6ecf">#6b6ecf</font>
 <font color="#9c9ede">#9c9ede</font>
@@ -110,12 +110,12 @@ Constructs a new ordinal scale with a range of twenty categorical colors:
 <font color="#7b4173">#7b4173</font>
 <font color="#a55194">#a55194</font>
 <font color="#ce6dbd">#ce6dbd</font>
-<font color="#de9ed6">#de9ed6</font></b>.
+<font color="#de9ed6">#de9ed6</font>.
 
 <a name="category20c" href="Ordinal-Scales#wiki-category20c">#</a> d3.scale.<b>category20c</b>()
 
-Constructs a new ordinal scale with a range of twenty categorical colors:
-<b><font color="#3182bd">#3182bd</font>
+20개의 색상 범위의 순차 스케일을 생성한다. 
+<font color="#3182bd">#3182bd</font>
 <font color="#6baed6">#6baed6</font>
 <font color="#9ecae1">#9ecae1</font>
 <font color="#c6dbef">#c6dbef</font>
@@ -134,7 +134,7 @@ Constructs a new ordinal scale with a range of twenty categorical colors:
 <font color="#636363">#636363</font>
 <font color="#969696">#969696</font>
 <font color="#bdbdbd">#bdbdbd</font>
-<font color="#d9d9d9">#d9d9d9</font></b>.
+<font color="#d9d9d9">#d9d9d9</font>.
 
 ## ColorBrewer
 

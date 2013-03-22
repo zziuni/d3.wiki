@@ -1,10 +1,10 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Core]] ▸ **Namespaces**
 
-SVG has a different namespace from HTML, so D3 provides a few tools to simplify dealing with namespaces.
+SVG는 HTML과 네임스페이스가 다르다. 그래서 D3는 네임스페이스를 쉽게 나눌 몇가지 도구를 제공한다. 
 
 <a name="prefix" href="Namespaces#wiki-prefix">#</a> d3.ns.<b>prefix</b>
 
-The map of registered namespace prefixes. The default value is:
+등록된 네임스페이스 접두사. 기본값은 다음과 같다. 
 
 ```javascript
 {
@@ -16,14 +16,14 @@ The map of registered namespace prefixes. The default value is:
 }
 ```
 
-Additional prefixes may be assigned as needed to create elements or attributes in other namespaces.
+다른 네임스페이스의 원소가 속성 추가 필요성에 따라서 추가 접두사가 할당될 수 있다. 
 
 <a name="qualify" href="Namespaces#wiki-qualify">#</a> d3.ns.<b>qualify</b>(<i>name</i>)
 
-Qualifies the specified *name*, which may have a namespace prefix. If the name contains a colon (":"), the substring before the colon is interpreted as the namespace prefix, which must be registered in d3.ns.**prefix**; the return value is an object with `space` and `local` attributes containing the full namespace URL and the local name. For example, the result of qualify("svg:text") is:
+전달된 *name* 을 승인한다. *name* 은 네임스페이스 접두사를 가지고 있을 수도 있다. 그러므로 이름에 콜론 (":")이 있으면, 콜론의 앞 문자열이 d3.ns에 등록되어 있는 네임스페이스 접두사인지 확인 후, 네임스페이스 URL 전체와 로컬명을 뜻하는 `space`와 `local` 속성을 가진 **prefix** 객체를 반환한다. 예를 들어 `qualify("svg:text")`는 다음과 같다. 
 
 ```javascript
 {space: "http://www.w3.org/2000/svg", local: "text"}
 ```
 
-If the name does not contain a colon, this function merely returns the input name. This function is used internally to decide whether to use a namespaced method (such as `createElementNS`) or a non-namespaced equivalent.
+이름에 콜론이 없으면, 그냥 입력한 *name* 을 반환한다. 이 함수는 내부에서 `createElementNS`같이 네임스페이스가 있는 메서드를 사용할 것인지, 같은 기능의 네임스페이스가 없는 메서드를 사용할 것인지를 결정하기 위해서 사용된다. 
