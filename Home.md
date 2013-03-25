@@ -3,8 +3,8 @@
 ## Resources
 
 * [Introduction](http://mbostock.github.com/d3/)
-* [Examples Gallery](http://github.com/mbostock/d3/wiki/Gallery)
-* [Tutorials and Talks](http://github.com/mbostock/d3/wiki/Tutorials)
+* [[Examples Gallery|Gallery]]
+* [[Tutorials and Talks|Tutorials]]
 * [[API Reference]]
 * [[Release Notes]]
 * [Plugins](/d3/d3-plugins)
@@ -17,34 +17,38 @@ D3는 소위 '모던 브라우저'를 지원한다. 이 말은 일반적으로 I
 
 ## Installing
 
-D3 마지막 릴리즈 버전의 javascript 파일을 원하면 여기서 다운 받는다.
+최신 버전은 여기서 다운 받는다. 
+* <http://d3js.org/d3.v3.zip>
 
-* http://d3js.org/d3.v2.js - 개발버전
-* http://d3js.org/d3.v2.min.js - 배포버전(minification)
+최신 버전을 바로 링크 걸고 싶다면 다름 코드를 복사한다. 
 
-예제가 모두 포함된 마지막 릴리즈가 필요하면 다음 압축파일을 받는다. 
+```html
+<script src="http://d3js.org/d3.v3.min.js"></script>
+```
 
-* https://github.com/mbostock/d3/zipball/master
+테스트가 포함된 저장소 전체를 원하는 경우.
 
-아니면 컴맨드 명령어를 사용한다. 
+<https://github.com/mbostock/d3/zipball/master>
+
+아니면 컴맨드 명령어.
 
 ```bash
 git clone git://github.com/mbostock/d3.git
 ```
 
-로컬에서 예제를 실행하면, 로컬 파일시스템 밖의 파일접근에 대해서 브라우저가 엄격한 권한을 적용할 지도 모른다. 몇가지 예제는 로컬파일이 아닌 HTTP를 통해 동작하는 AJAX를 사용하기 때문에 **이런 예제를 로컬에서 보려면, 반드시 로컬 웹서버가 필요하다.** 어떤 웹서버도 가능하다. 예를 들면 파이썬의 빌트인 서버를 돌리 수도 있다. 
+로컬에서 개발을 할 때, 로컬 파일시스템 밖의 파일에 접근하면 브라우저가 엄격한 권한으로 막을 수도 있다.  예를 들어, **로컬에서 [d3.xhr](wiki/Requests)를 사용한다면 반드시 로컬 웹서버가 있어야 한다.** 이 경우, 파이썬의 빌트인 서버를 돌리 수도 있다. 
 
     python -m SimpleHTTPServer 8888 &
 
+파이썬3에서는 
+
+    python -m http.server 8888 &
+
 이 명령을 실행한 후에 <http://localhost:8888/examples/>를 브라우저에 띄운다. 
 
-D3를 사용한 비주얼라이제이션을 새로 만들 목적이라면, D3 레파지토리 밖에서 작업해야만 한다. 그게 아니고, D3에 새로운 기능을 추가하거나 버그를 고치거나 유닛테스트를 실행하는 경우라면  [D3 레파지토리를 포크](/mbostock/d3/fork_select) 받아야 하다. 그리고 몇가지 추가 설치가 필요하다. D3는 [Node.js](http://nodejs.org/)와 [NPM](http://npmjs.org/)에 의존성이 있는 [Vows](http://vowsjs.org)를 테스트 프레임워크로 사용한다. 여러분이 Mac OS X에서 개발하고 있다면 [Homebrew](http://mxcl.github.com/homebrew/)를 사용해서 Node와 NPM를 쉽게 설치 할 수 있다. 
+D3를 사용한 비주얼라이제이션을 새로 만들 목적이라면, D3 레파지토리 밖에서 작업해야만 한다. 그게 아니고, D3에 새로운 기능을 추가하거나 버그를 고치거나 유닛테스트를 실행하는 경우라면  [D3 레파지토리를 포크](/mbostock/d3/fork_select) 받고 [Node.js](http://nodejs.org)를 설치 한다. D3 레파지토리 루트폴더에서 D3의 의존성 라이브러리를 설치 할 수 있다. 
 
-    brew install node
-
-node를 설치한 후에는 D3 레파지토리의 루트 디렉토리에서 D3의 의존 모듈들을 설치한다. 
-
-    npm install
+    npm install 
 
 테스트를 실행하려면 다음처럼 한다. 
 
