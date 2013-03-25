@@ -46,6 +46,8 @@ D3에는 문서 내용에 영향을 주는 연산자들이 있다. 그중 대부
 
 XLink 네임스페이스에서 "href" 속성을 지정하기위해서 `xlink:href`라고 하듯, *name* 인자에 네임스페이스 접두사가 있을 수 있다. 기본적으로 D3는 svg, xhtml, xlink, xml, xmlns 네임스페이스를 지원한다. 별도의 네임스페이스는 [d3.ns.prefix](Namespaces#wiki-prefix)를 사용해서 등록할 수 있다. 
 
+*name* 인자에는 *name*과 *value* 속성을 가진 객채도 올 수 있다. 
+
 <a name="classed" href="Selections#wiki-classed">#</a> selection.<b>classed</b>(<i>name</i>[, <i>value</i>])
 
 이 연산자는 "class"속성이 공백으로 구분된 토큰 세트라는걸 인식하는 "class" 속성을 지정하기 위한 편한 수단이다. 이런 전제하에 CSS 클래스를 편리하게 추가, 제거, 토글하기위해서 가능하면 [[classList|https://developer.mozilla.org/en/DOM/element.classList]] 를 사용한다. 
@@ -295,19 +297,21 @@ selection.datum(function() { return this.dataset; })
 
 <a name="on" href="Selections#wiki-on">#</a> selection.<b>on</b>(<i>type</i>[, <i>listener</i>[, <i>capture</i>]])
 
-현재 선택물의 각 문서요소에 인자로 지정한 *타입(type)* 의 이벤트 *리스너(listener)* 를 추가하거나 제거한다. *type* 은 "click", "mouseover", "submit" 같은 이벤트 타입의 이름을 의미하는 문자열이다. 인자로 넘긴 *listener* 는 각각의 DOM 문서요소에서 같은 방식으로 별도의 연산 함수처럼 호출된다. 이 함수는 데이텀 `d`와 색인 `i`을 인자로 가지며, 해당 DOM 문서요소가 `this`가 된다. 현재 이벤트에 접근할 때는 전역 객체인 [d3.event](Selections#wiki-d3_event)를 사용한다. 
+현재 선택물의 각 문서요소에 인자로 지정한 *타입(type)* 의 이벤트 *리스너(listener)* 를 추가하거나 제거한다. *type* 은 "click", "mouseover", "submit" 같은 이벤트 타입의 이름을 의미하는 문자열이다. 인자로 넘긴 *listener* 는 각각의 DOM 문서요소에서 같은 방식으로 별도의 연산 함수처럼 호출된다. 이 함수는 데이텀 `d`와 색인 `i`을 인자로 가지며, 해당 DOM 문서요소가 `this`가 된다. 리스너에서 현재 이벤트에 접근할 때는 전역 객체인 [d3.event](Selections#wiki-d3_event)를 사용한다. 이벤트 리스너의 반환 값은 무시된다. 
 
-선택한 문서요소에 등록하려는 이벤트 타입의 리스너라 이미 등록되어 있다면, 이전 리스너는 신규 리스너가 추가되기 전에 삭제 된다. 동일 타입에 여러 리스너를 등록하려면 "click.foo"나 "click.bar"같은 네임스페이스를 옵션으로 넣어야 한다. 리스너를 제거할 때는 *listener* 인자에 null를 넘긴다. 
+선택한 문서요소에 등록하려는 이벤트 타입의 리스너가 이미 등록되어 있다면, 이전 리스너는 신규 리스너가 추가되기 전에 삭제 된다. 동일 타입에 여러 리스너를 등록하려면 "click.foo"나 "click.bar"같은 네임스페이스를 옵션으로 넣어야 한다. 
+
+리스너를 제거할 때는 *listener* 인자에 null를 넘긴다. 어떤 이벤트 타입에서 모든 리스너를 제거하려면 *listener*에는 null을, *type*에는 `.type`를 넘긴다. 예) `selection.on(".foo", null)` 
 
 W3C의 [useCapture 플래그](http://www.w3.org/TR/DOM-Level-2-Events/events.html#Events-registration)와 해당하는 *capture* 플래그를 지정할 수 있다. *useCapture 플래그* 는 계층구조의 하단에 있는 EventTarget으로 이벤트가 전파되기 전에 등록된 EventListener로 먼저 전파된다. 계층구조를 통해서 버블링 되는 이벤트는 capture를 사용해서 지명한 EventListener를 호출하지 않는다. 
 
-"listener" 인자를 넘기지 않으면 지정한 *type* 을 위해 현재 할당된 이벤트가 있을 경우 이를 반환한다. 
+*listener* 인자를 넘기지 않으면 지정한 *type* 을 위해 현재 할당된 이벤트가 있을 경우 이를 반환한다. 
 
 <a name="d3_event" href="Selections#wiki-d3_event">#</a> d3.<b>event</b>
 
 만약 현재 발생한 이벤트가 있다면 그 이벤트를 반환한다. 이 전역 객체에는 [on](Selections#wiki-on) 연산자로 등록된 이벤트 리스터 콜백함수가 있다. 이벤트 리스너가 마지막 블럭안에 통보된 후에 해당 이벤트는 초기화된다. 이를 통해 리스너 함수는 다른 연산자 함수에서 같은 형태(데이터 `d`과 색인 `i`를 인자로 갖는)를 유지할 수 있다.
 
-네이티브 이벤트인 [[pageX|https://developer.mozilla.org/en/DOM/event.pageX]], [[pageY|https://developer.mozilla.org/en/DOM/event.pageY]]를 사용할 때, `d3.event`는 이벤트 좌표값을 해당 이벤트의 컨테이너 내부 시스템 좌표로 변환에 도움을 준다. 예를 들어 문서안에 SVG가 있다면 SVG 이미지 좌측 상단 기준의 이벤트 좌표가 필요하고, SVG 컨테이너에 변환(transform)이 일어났다면 해당 변환에 반영된 이벤트 좌표도 필요하다. 기본적인 마우스 좌표는 [d3.mouse](#wiki-d3_mouse)연산자를 사용하고, iOS 멀티터치의 좌표는 [d3.touches](#wiki-d3_touches)를 사용하라. 
+`d3.event` 객체는 [[DOM event|https://developer.mozilla.org/en-US/docs/DOM/event]]로서  `preventDefault()`와 `stopPropagation()`같은 메서드는 물론이고 `timeStampe`와 `keyCode`같은 표준 이벤트 필드까지 구현한다. 네이티브 이벤트인 [[pageX|https://developer.mozilla.org/en/DOM/event.pageX]], [[pageY|https://developer.mozilla.org/en/DOM/event.pageY]]를 사용할 때, `d3.event`는 이벤트 좌표값을 해당 이벤트의 컨테이너 내부 시스템 좌표로 변환에 도움을 준다. 예를 들어 문서안에 SVG가 있다면 SVG 이미지 좌측 상단 기준의 이벤트 좌표가 필요하고, SVG 컨테이너에 변환(transform)이 일어났다면 해당 변환에 반영된 이벤트 좌표도 필요하다. 기본적인 마우스 좌표는 [d3.mouse](#wiki-d3_mouse)연산자를 사용하고, iOS 멀티터치의 좌표는 [d3.touches](#wiki-d3_touches)를 사용하라. 
 
 <a name="d3_mouse" href="#wiki-d3_mouse">#</a> d3.<b>mouse</b>(<i>container</i>)
 
