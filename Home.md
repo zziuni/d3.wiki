@@ -46,7 +46,7 @@ git clone git://github.com/mbostock/d3.git
 
 이 명령을 실행한 후에 <http://localhost:8888/examples/>를 브라우저에 띄운다. 
 
-D3를 사용한 비주얼라이제이션을 새로 만들 목적이라면, D3 레파지토리 밖에서 작업해야만 한다. 그게 아니고, D3에 새로운 기능을 추가하거나 버그를 고치거나 유닛테스트를 실행하는 경우라면  [D3 레파지토리를 포크](/mbostock/d3/fork_select) 받고 [Node.js](http://nodejs.org)를 설치 한다. D3 레파지토리 루트폴더에서 D3의 의존성 라이브러리를 설치 할 수 있다. 
+D3를 사용한 비주얼라이제이션을 새로 만들 목적이라면, D3 레파지토리로 족하지만 그게 아니고, D3에 새로운 기능을 추가하거나 버그를 고치거나 유닛테스트를 실행하는 경우라면  [D3 레파지토리를 포크](/mbostock/d3/fork_select) 받고 [Node.js](http://nodejs.org)를 설치 한다. D3 레파지토리 루트폴더에서 D3의 의존성 라이브러리를 설치 할 수 있다. 
 
     npm install 
 
