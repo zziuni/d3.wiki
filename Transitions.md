@@ -157,6 +157,28 @@ selection.selectAll(selector).transition()
 
 *selection* 은 현재 트랜지션의 하위 선택물이고 그러면 반환되는 새로운 트랜지션은 해당 트랜지션의 이징(easing), 지연시간, 지속시간을 상속한다.  각 하위 문서요소의 지속시간과 지연시간은 해당 트랜지션에서 부모 문서요소의 지속시간과 지연시간을 상속한다. 
 
+<a name="transition" href="Transitions#wiki-transition">#</a> transition.<b> filter </b>(<i>selector</i>)
+
+전달인자로 지정한 *selector* 에 해당하는 문서요소만 담은 새로운 변환을 반환하는 변환을 필터링한다. 선택자 *selector* 는 ".foo"같은 선택자 문자열만이 아니라 함수도 가능하다.  다른 연산자들 처럼 이렇게 사용하는 함수에 전달되는 인자는 데이텀 `d`와 색인값 `i`이고 `this` 컨텍스트는 해당 DOM 문서요소다. 자바스크립트의 배열의 내장 메서드 [[filter|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Array/Filter]] 처럼 반환 선택물은 원본 선택물의 색인값을 *유지하지 않는다*. 문서요소가 소거된 사본을 반환한다. 색인값을 유지하고 싶으면 [select](#wiki-select) 메서드를 사용해라. 예를 들어 하나 건너씩 문서요소를 선택하려면 
+
+```javascript
+var odds = transition.select(function(d, i) { return i & 1 ? this : null; });
+```
+
+동일한 효과를 필터 인자로 함수를 사용하면 
+
+```javascript
+var odds = transition.filter(function(d, i) { return i & 1; });
+```
+
+필터 인자로 선택자 문자열을 사용하면 
+
+```javascript
+var odds = transition.filter(":nth-child(odd)");
+```
+
+이처럼, 문서요소의 하위집합으로 적용하기 위해서 select, filter 모두 사용할 수 있다. 
+
 <a name="transition" href="Transitions#wiki-transition">#</a> transition.<b>transition</b>()
 
 동일한 문서요소에서 상위 트랜지션의 지연시간과 지속시간을 상속한 신규 트랜지션을 생성한다. 프로퍼티들에서 각각 이징(easing)을 적용한 동시적용되는 트랜지션 생성에 사용하거나 지연시간 지속시간만 달리해서 트랜지션을 덥어쓸 때 사용할 수 있다. 또한 현재 트랜지션의 종료 시점에 반환되는 트랜지션의 지연시간을 지정함으로써 트랜지션의 순서를 정의하는데 사용할 수도 있다. 
