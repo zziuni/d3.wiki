@@ -348,7 +348,11 @@ function interpolate(t) {
 
 *a* 와 *b* 로 표현되는 두개의 2D 아핀(affine) [변환(transform)](Math#wiki-transform)  사이의 인터폴레이터를 반환한다. 각 변환은 표준 표현인 이동(translate), 회전(rotate), x축 비틀기(x-skew), 크기변경(scale)으로 분해해서 각 변환 컴포넌트들이 보간된다. 이는 CSS에 표준화되어있는 동작이다. [matrix decomposition for animation](http://www.w3.org/TR/css3-2d-transforms/#matrix-decomposition)를 참고하라. 
 
->[affine transform](http://en.wikipedia.org/wiki/Affine_transformation)은 HTML 캔버스와 CSS에서 사용하는 2D 기하학 변환법이다. 
+>(역자주) [affine transform](http://en.wikipedia.org/wiki/Affine_transformation)은 HTML 캔버스와 CSS에서 사용하는 2D 기하학 변환법이다. 
+
+<a href="Geo-Paths#wiki-d3_geo_interpolate">#</a> d3.geo.<b>interpolate</b>(<i>a</i>, <i>b</i>)
+
+[d3.geo.interpolate](Geo-Paths#wiki-d3_geo_interpolate)를 참고하라.
 
 <a name="d3_interpolators" href="Transitions#wiki-d3_interpolators">#</a> d3.<b>interpolators</b>
 
@@ -375,4 +379,4 @@ d3.interpolators.push(function(a, b) {
 });
 ```
 
-d3.interpolate("$20", "$10")(1/3) 는 $16.67를 반환한다. 
+`d3.interpolate("$20", "$10")(1/3)` 는 `$16.67`를 반환한다. 
