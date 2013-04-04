@@ -1,10 +1,20 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Core]] ▸ **Math**
 
-## Pseudorandom Number Generation
+## Pseudorandom Number Generation(유사난수 생성)
+
+난수를 균등한 분포로 생성하기 위해서 자바스크립트 내장함수 [Math.random](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Math/random)를 사용할 수 있다. 예를 들어, 0과 99사이에서 임의로 정수를 생성하는 코드는 `Math.floor(Math.random() * 100)`가 될 수 있다. 
 
 <a name="d3_random_normal" href="#wiki-d3_random_normal">#</a> d3.random.<b>normal</b>([<i>mean</i>, [<i>deviation</i>]])
 
-정규분포에서 난수를 생성하는 함수를 반환한다. 생성될 유사난수(pseudorandom numbers) 값은 평균값 *mean* 에서 표준편차가 *deviation* 인 값이다. *deviation* 인자가 없으면 1.0이 기본값이고, *mean* 인자가 없으면 0.0이 기본값이다. 
+[정규분포](http://en.wikipedia.org/wiki/Normal_distribution)에서 난수를 생성하는 함수를 반환한다. 생성될 유사난수(pseudorandom numbers) 값은 평균값 *mean* 에서 표준편차가 *deviation* 인 값이다. *deviation* 인자가 없으면 1.0이 기본값이고, *mean* 인자가 없으면 0.0이 기본값이다. 
+
+<a name="d3_random_logNormal" href="#wiki-d3_random_logNormal">#</a> d3.random.<b>logNormal</b>([<i>mean</i>, [<i>deviation</i>]])
+
+Returns a function for generating random numbers with a [log-normal distribution](http://en.wikipedia.org/wiki/Log-normal_distribution). The expected value of the random variable’s natural logrithm is *mean*, with the given standard *deviation*. If *deviation* is not specified, it defaults to 1.0; if *mean* is not specified, it defaults to 0.0.
+
+<a name="d3_random_irwinHall" href="#wiki-d3_random_irwinHall">#</a> d3.random.<b>irwinHall</b>(<i>count</i>)
+
+Returns a function for generating random numbers with an [Irwin–Hall distribution](http://en.wikipedia.org/wiki/Irwin–Hall_distribution). The number of independent variables is specified by *count*.
 
 ## 2D Transforms
 
