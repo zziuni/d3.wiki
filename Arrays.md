@@ -118,6 +118,10 @@ var bisect = d3.bisector(function(d) { return d.date; }).right;
 
 그리고나서 `bisect(data, new Date(2011, 1, 2))`를 적용해서 색인을 얻는다. 
 
+<a name="d3_shuffle" href="Arrays#wiki-d3_shuffle">#</a> d3.<b>shuffle</b>(<i>array</i>)
+
+[Fisher–Yates shuffle](http://bost.ocks.org/mike/shuffle/)를 사용해서 전달인자 *array* 의 순서를 랜덤하게 만든다. 
+
 <a name="d3_first" href="Arrays#wiki-d3_first">#</a> d3.<b>first</b>(<i>array</i>[, <i>comparator</i>])
 
 Returns the lowest element in the specified *array*, as ordered by the specified *comparator*. If no comparator is specified, [d3.ascending](Arrays#wiki-d3_ascending) is used. This method is similar to [d3.min](Arrays#wiki-d3_min), except you can use an arbitrary comparator, rather than mapping array elements to a numeric value.
@@ -144,7 +148,7 @@ Returns the highest element in the specified *array*, as ordered by the specifie
 
 ### Maps
 
-자바스크립트에서 일반 객체를 map으로 사용하고자 하면, 내장 프로퍼티 명이 키로 사용될 때 예상치 못한 동작이 일어날 수 있다. 예를 들어 `object["__proto__"] = 42`라고 지정할 경우 여러분이 기대하는 동작은 일어나지 않으며, 키가 맵 안에 정의되었는지를 알아보기 위해 조회를 시도할 때도 마찬가지다. 즉, 일반 객체는 Object prototype에서 hasOwnProperty 메서드를 상속하기 때문에 `"hasOwnProperty" in object`는 true를 반환한다. 이런 문제를 피하기 위해서 ES6은 [simple maps and sets](http://wiki.ecmascript.org/doku.php?id=harmony:simple_maps_and_sets)를 제안한 상태이며 주류 브라우저들이 이 콜랙션들을 지원할 때 까지는 d3.map을 사용하는게 좋다. 
+자바스크립트에서 일반 객체를 map으로 사용하고자 하면, 내장 프로퍼티 명이 키로 사용될 때 [예상치 못한 동작(unexpected behavior)](http://www.devthought.com/2012/01/18/an-object-is-not-a-hash/)이 일어날 수 있다. 예를 들어 `object["__proto__"] = 42`라고 지정할 경우 여러분이 기대하는 동작은 일어나지 않으며, 키가 맵 안에 정의되었는지를 알아보기 위해 조회를 시도할 때도 마찬가지다. 즉, 일반 객체는 Object prototype에서 hasOwnProperty 메서드를 상속하기 때문에 `"hasOwnProperty" in object`는 true를 반환한다. 이런 문제를 피하기 위해서 ES6은 [simple maps and sets](http://wiki.ecmascript.org/doku.php?id=harmony:simple_maps_and_sets)를 제안한 상태이며 주류 브라우저들이 이 콜랙션들을 지원할 때 까지는 d3.map을 사용하는게 좋다. 
 
 주의: ES6이 제안한  map과는 달리, d3.map은 아직 key를 위해서 항등 비교(===, !==)대신에 문자열로 강제 변환하는 일반 비교(==, !=)를 사용한다. 
 
@@ -229,7 +233,7 @@ tbody.selectAll('tr').data(yields)
 
 <a name="d3_transpose" href="#wiki-d3_transpose">#</a> d3.<b>transpose</b>(<i>matrix</i>)
 
-`d3.zip.apply(matrix)`와 동일하다. 2차원 [[전치행렬(matrix transpose)|http://en.wikipedia.org/wiki/Transpose]]를 위해서 zip 연산자를 사용한다. 
+`d3.zip.apply(null, matrix)`와 동일하다. 2차원 [[전치행렬(matrix transpose)|http://en.wikipedia.org/wiki/Transpose]]를 위해서 zip 연산자를 사용한다. 
 
 
 ### <a name="_nest"></a> Nest
