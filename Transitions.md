@@ -181,7 +181,7 @@ var odds = transition.filter(":nth-child(odd)");
 
 <a name="transition" href="Transitions#wiki-transition">#</a> transition.<b>transition</b>()
 
-동일한 문서요소에서 상위 트랜지션의 지연시간과 지속시간을 상속한 신규 트랜지션을 생성한다. 프로퍼티들에서 각각 이징(easing)을 적용한 동시적용되는 트랜지션 생성에 사용하거나 지연시간 지속시간만 달리해서 트랜지션을 덥어쓸 때 사용할 수 있다. 또한 현재 트랜지션의 종료 시점에 반환되는 트랜지션의 지연시간을 지정함으로써 트랜지션의 순서를 정의하는데 사용할 수도 있다. 
+이전 단계 트랜지션(transition)과 동일한 선택 문서요소에서 그 트랜지션의 종료와 함께 시작하는 신규 트랜지션을 생성한다. 새로운 트랜지션은 현재 이전 단계 트랜지션의 지연시간과 지속시간을 상속한다. 이 메서드는 "end" 이벤트를 위한 리스너 없이도 [chained transitions](http://bl.ocks.org/4341417)를 정의하는 데 사용할 수 있다. 
 
 ### Control
 
