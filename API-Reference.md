@@ -94,8 +94,7 @@ D3는 [[의미론적 버전 지정법|http://semver.org]]을 사용한다. D3의
 * [[d3.bisectRight|Arrays#d3_bisectRight]] - 정렬된 배열에서 값을 검색한다.
 * [[d3.bisectLeft|Arrays#d3_bisectLeft]] - 정렬된 배열에서 값을 검색한다.
 * [[d3.bisector|Arrays#d3_bisector]] - 접근자에서 사용하는 이등분 객체
-* [[d3.first|Arrays#d3_first]] - find the lowest element in an array.
-* [[d3.last|Arrays#d3_last]] - find the highest element in an array.
+* [[d3.shuffle|Arrays#d3_shuffle]] - 배열의 순서를 랜덤하게 만든다. 
 * [[d3.permute|Arrays#d3_permute]] - 색인 배열을 통해서 원소 배열을 재 정렬한다. 
 * [[d3.zip|Arrays#d3_zip]] - 배열들의 가변수를 변환한다.
 * [[d3.transpose|Arrays#d3_transpose]] - 배열의 배열을 변환한다. 
