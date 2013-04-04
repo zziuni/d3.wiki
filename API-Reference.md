@@ -54,6 +54,7 @@ D3는 [[의미론적 버전 지정법|http://semver.org]]을 사용한다. D3의
 * [[transition.tween|Transitions#tween]] - 트랜지션의 한 부분으로 실행하기 위한 사용자 지정 tween 연산자를 지정한다. 
 * [[transition.select|Transitions#select]] - 선택물의 각 문서요소의 자손 요소에서 트랜지션을 시작한다. 
 * [[transition.selectAll|Transitions#selectAll]] - 선택물의 각 문서요소의 자손요소들에서 트랜지션을 시작한다. 
+* [[transition.filter|Transitions#filter]] - 데이터를 기준으로 트랜지션을 필터링한다. 
 * [[transition.transition|Transitions#transition]] - 동일 문서요소에서 다른 트랜지션을 시작한다. 
 * [[transition.remove|Transitions#remove]] - 트랜지션 종료시점에 선택된 문서요소를 제거한다. 
 * [[transition.each|Transitions#each]] - 트랜지션 end 이벤트의 리스너를 추가한다. 
