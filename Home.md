@@ -2,14 +2,14 @@
 
 ## Resources
 
-* [Introduction](http://mbostock.github.com/d3/)
-* [[Examples Gallery|Gallery]]
-* [[Tutorials and Talks|Tutorials]]
-* [[API Reference]]
-* [[Release Notes]]
-* [Plugins](/d3/d3-plugins)
-* [d3.js on Stack Overflow](http://stackoverflow.com/questions/tagged/d3.js)
-* [d3-js Google Group](http://groups.google.com/group/d3-js)
+* [Introduction](http://mbostock.github.com/d3/) - [en]
+* [[Examples Gallery|Gallery]] - [en]
+* [[Tutorials and Talks|Tutorials]] - [en]
+* [[API Reference]] - [kr]
+* [[Release Notes]] - [en]
+* [Plugins](/d3/d3-plugins) - [en]
+* [d3.js on Stack Overflow](http://stackoverflow.com/questions/tagged/d3.js) - [en]
+* [d3-js Google Group](http://groups.google.com/group/d3-js) - [en]
 
 ## Browser Support
 
