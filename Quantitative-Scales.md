@@ -1,31 +1,32 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Scales]] ▸ **Quantitative Scales**
 
-**Scales** are functions that map from an input domain to an output range. **Quantitative** scales have a continuous domain, such as the set of real numbers, or dates. There are also [[ordinal scales|Ordinal-Scales]], which have a discrete domain, such as a set of names or categories. Scales are an optional feature in D3; you don't have to use them, if you prefer to do the math yourself. However, using scales can greatly simplify the code needed to map a dimension of data to a visual representation.
+> (역자주) Scale은 값이 일정하게 커지고 작아지게 하는 비율인 '축척'을 의미한다. 객체는 'scale', 의미설명은 '축척'을 사용했다. 되도록.
 
-A scale object, such as that returned by [d3.scale.linear](Quantitative-Scales#wiki-linear), is both an object and a function. That is: you can call the scale like any other function, and the scale has additional methods that change its behavior. Like other classes in D3, scales follow the method chaining pattern where setter methods return the scale itself, allowing multiple setters to be invoked in a concise statement.
+**Scale**은 입력값의 정의역과 출력값의 치역를 매핑하는 함수다. **정량적 축척(Quantitative Scales)**은 입력값인 정의역이 실제 수치값이나 날짜 집합 처럼 연속된 값이고 **순서 척도(Ordinal Scale)**은 입력 정의역이 이름이나 분류명 같은 분리된 값이다. 스케일은 D3에서 필수 사용 요소는 아니며 선호하는 자신만의 수식이 있다면 사용하지 않아도 된다. 하지만, 스케일을 사용하면 데이터의 크기를 시각적인 표현으로 매핑하는 코드를 놀랍도록 간단하게 만들 수 있다.
+
+[d3.scale.linear](Quantitative-Scales#wiki-linear)는 scale 객체를 반환하는데, 이런 scale 객체는 객체이면서 함수이다. 함수이므로 일반 함수처럼 scale를 호출 할 수 있고 객체이기도 해서 스케일을 변경하는 확장 메서드가 있다. D3의 다른 클래스들 처럼 scale은 세터(setter) 메서드가 자기 자신인 scale 객체를 반환하는 메서드 채이닝 패턴을 따른다. 이를 통해서 호출 구문이 간결해지도록 여러개의 세터 사용이 가능하다.
 
 ## Linear Scales
 
-리니어 스케일은 가장 일반적인 스케일이다. 연속적인 입력 범위(domain)을 연속적인 출력 범위(range)로 매핑하기에 좋은 선택이다. 이 매핑은 선형 매핑이다. 출력 범위값 *y*는 입력 범위 값 *x*에 관한 선형 함수 *y = mx + b*로 표시할 수 있다. 입력 범위(domain)는 일반적으로 시각화하기를 원하는 데이터의 차원(demension)이다. 예를 들면 표본 인구에서 학생들 키같은 거다. 출력 범위(range)는 일반적으로 원하는 시각화 출력값의 차원이다. 예를 들면 바(histogram) 차트 안의 막대 높이 같은거다. 
+리니어 스케일은 가장 일반적인 축척이다. 연속적인 정의역을 연속적인 치역으로 매핑하기에 좋은 선택이다. 이 매핑은 *선형* 매핑이다. 출력 범위값 *y* 는 입력 범위 값 *x* 에 관한 선형 함수 *y = mx + b* 로 표시할 수 있다. 일반적으로 정의역는 시각화하기를 원하는 데이터의 크기다. 예를 들면 표본 인구에서 학생들 키(단위가 미터)가 될 수 있다. 치역은 일반적으로 원하는 시각화 출력값의 크기이다. 예를 들면 바(histogram) 차트 안의 막대 높이(단위가 픽셀)가 치역에 해당한다.
 
 <a name="linear" href="Quantitative-Scales#wiki-linear">#</a> d3.scale.<b>linear</b>()
 
-입력 범위가 [0,1]이고 출력 범위가 [0,1]인 리니어 스케일을 새로 생성한다. 이처럼 막 생성한 리니어 스케일은 1:1이다. 즉 linear(0.5)는 0.5를 반환한다. 
-
+정의역이 [0,1]이고 치역이 [0,1]인 리니어 스케일을 새로 생성한다. 그러므로 기본 리니어 스케일은 항등함수와 같다. 예를 들어, linear(0.5)는 0.5를 반환한다.
 
 <a name="_linear" href="Quantitative-Scales#wiki-_linear">#</a> <b>linear</b>(<i>x</i>)
 
-Given a value *x* in the input domain, returns the corresponding value in the output range.
+정의역에서 *x* 값을 주면 치역에서 상응하는 값을 반환한다.
 
 <a name="linear_invert" href="Quantitative-Scales#wiki-linear_invert">#</a> linear.<b>invert</b>(<i>y</i>)
 
-Returns the value in the input domain *x* for the corresponding value in the output range *y*. This represents the inverse mapping from range to domain. For a valid value *y* in the output range, linear(linear.invert(*y*)) equals *y*; similarly, for a valid value *x* in the input domain, linear.invert(linear(*x*)) equals *x*. Equivalently, you can construct the invert operator by building a new scale while swapping the domain and range. The invert operator is particularly useful for interaction, say to determine the value in the input domain that corresponds to the pixel location under the mouse.
+치역 *y* 의 연관된 값에 대한 정의역 *x* 의 값을 반환한다. 이 메서드는 치역에서 정의역으로 역 매핑을 나타낸다. 치역의 유효한 값 *y* 에 대해서 linear(linear.invert( *y* ))는 *y* 와 같다. 그리고 정의역의 유효한 값 *x* 에 대해서 linear.invert(linear( *x* ))는 *x* 와 같다. 동일하게 도메인과 치역을 서로 바꾼 새로운 축척을 빌드해서 반대로 동작하는 연산자를 생성할 수 있다. 반대로 동작하는 연산자는 상호작용에 특히 유용한데, 마우스가 위치한 픽셀에 관련된 정의역의 값을 끌어내는데 사용한다.
 
 Note: the invert operator is only supported if the output range is numeric! D3 allows the output range to be any type; under the hood, [[d3.interpolate|Transitions#wiki-d3_interpolate]] or a custom interpolator of your choice is used to map the normalized parameter *t* to a value in the output range. Thus, the output range may be colors, strings, or even arbitrary objects. As there is no facility to "uninterpolate" arbitrary types, the invert operator is currently supported only on numeric ranges.
 
 <a name="linear_domain" href="Quantitative-Scales#wiki-linear_domain">#</a> linear.<b>domain</b>([<i>numbers</i>])
 
-*numbers*를 인자로 넘기면 지정한 숫자 배열로 스케일의 입력 범위를 지정한다. 배열에는 두개 이상의 숫자가 있어야 한다. 인자로 넘긴 배열의 원소가 숫자가 아니면, 숫자로 변경한다. 이 변경은 스케일이 호출될 때 비슷하게 일어난다. 그러므로 선형 스케일를 타입 인코딩을 위해 사용할 수 있다. 마치 javascript [[date objects|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date]]가 숫자로 변경할 수 있는 것 처럼 말이다. 하지만 날짜 변화는 [d3.time.scale](Time-Scales)를 사용하는게 더 편하다. (여러분은 [[valueOf|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/valueOf]]를 이용한 숫자형 객체를 구현할 수 있다. ) *numbers* 인자로 넘기지 않으면 현재 입력 범위를 반환한다. 
+*numbers*를 인자로 넘기면 지정한 숫자 배열로 스케일의 입력 범위를 지정한다. 배열에는 두개 이상의 숫자가 있어야 한다. 인자로 넘긴 배열의 원소가 숫자가 아니면, 숫자로 변경한다. 이 변경은 스케일이 호출될 때 비슷하게 일어난다. 그러므로 선형 스케일를 타입 인코딩을 위해 사용할 수 있다. 마치 javascript [[date objects|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date]]가 숫자로 변경할 수 있는 것 처럼 말이다. 하지만 날짜 변화는 [d3.time.scale](Time-Scales)를 사용하는게 더 편하다. (여러분은 [[valueOf|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/valueOf]]를 이용한 숫자형 객체를 구현할 수 있다. ) *numbers* 인자로 넘기지 않으면 현재 입력 범위를 반환한다.
 
 Although linear scales typically have just two numeric values in their domain, you can specify more than two values for a *polylinear* scale. In this case, there must be an equivalent number of values in the output range. A polylinear scale represents multiple piecewise linear scales that divide a continuous domain and range. This is particularly useful for defining diverging quantitative scales. For example, to interpolate between white and red for negative values, and white and green for positive values, say:
 
