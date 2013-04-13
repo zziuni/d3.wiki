@@ -8,11 +8,11 @@
 
 ## Linear Scales
 
-리니어 스케일은 가장 일반적인 축척이다. 연속적인 정의역을 연속적인 치역으로 매핑하기에 좋은 선택이다. 이 매핑은 *선형* 매핑이다. 출력 범위값 *y* 는 입력 범위 값 *x* 에 관한 선형 함수 *y = mx + b* 로 표시할 수 있다. 일반적으로 정의역는 시각화하기를 원하는 데이터의 크기다. 예를 들면 표본 인구에서 학생들 키(단위가 미터)가 될 수 있다. 치역은 일반적으로 원하는 시각화 출력값의 크기이다. 예를 들면 바(histogram) 차트 안의 막대 높이(단위가 픽셀)가 치역에 해당한다.
+선형 스케일은 가장 일반적인 축척이다. 연속적인 정의역을 연속적인 치역으로 매핑하기에 좋은 선택이다. 이 매핑은 *선형* 매핑이다. 출력 범위값 *y* 는 입력 범위 값 *x* 에 관한 선형 함수 *y = mx + b* 로 표시할 수 있다. 일반적으로 정의역는 시각화하기를 원하는 데이터의 크기다. 예를 들면 표본 인구에서 학생들 키(단위가 미터)가 될 수 있다. 치역은 일반적으로 원하는 시각화 출력값의 크기이다. 예를 들면 바(histogram) 차트 안의 막대 높이(단위가 픽셀)가 치역에 해당한다.
 
 <a name="linear" href="Quantitative-Scales#wiki-linear">#</a> d3.scale.<b>linear</b>()
 
-정의역이 [0,1]이고 치역이 [0,1]인 리니어 스케일을 새로 생성한다. 그러므로 기본 리니어 스케일은 항등함수와 같다. 예를 들어, linear(0.5)는 0.5를 반환한다.
+정의역이 [0,1]이고 치역이 [0,1]인 선형 스케일을 새로 생성한다. 그러므로 기본 선형 스케일은 항등함수와 같다. 예를 들어, linear(0.5)는 0.5를 반환한다.
 
 <a name="_linear" href="Quantitative-Scales#wiki-_linear">#</a> <b>linear</b>(<i>x</i>)
 
@@ -20,15 +20,15 @@
 
 <a name="linear_invert" href="Quantitative-Scales#wiki-linear_invert">#</a> linear.<b>invert</b>(<i>y</i>)
 
-치역 *y* 의 연관된 값에 대한 정의역 *x* 의 값을 반환한다. 이 메서드는 치역에서 정의역으로 역 매핑을 나타낸다. 치역의 유효한 값 *y* 에 대해서 linear(linear.invert( *y* ))는 *y* 와 같다. 그리고 정의역의 유효한 값 *x* 에 대해서 linear.invert(linear( *x* ))는 *x* 와 같다. 동일하게 도메인과 치역을 서로 바꾼 새로운 축척을 빌드해서 반대로 동작하는 연산자를 생성할 수 있다. 반대로 동작하는 연산자는 상호작용에 특히 유용한데, 마우스가 위치한 픽셀에 관련된 정의역의 값을 끌어내는데 사용한다.
+치역내의 값 *y* 에 대한 정의역 *x* 의 값을 반환한다. 이 메서드는 치역에서 정의역으로의 역 매핑을 나타낸다. 치역의 유효한 값 *y* 에 대해서 linear(linear.invert( *y* ))는 *y* 와 같다. 그리고 정의역의 유효한 값 *x* 에 대해서 linear.invert(linear( *x* ))는 *x* 와 같다. 이처럼 도메인과 치역을 서로 바꾼 새로운 축척을 빌드해서 반대로 동작하는 연산자를 생성할 수 있다. 반대로 동작하는 연산자는 상호작용에 특히 유용한데, 마우스가 위치한 픽셀에 관련된 정의역의 값을 끌어내는데 사용한다.
 
-Note: the invert operator is only supported if the output range is numeric! D3 allows the output range to be any type; under the hood, [[d3.interpolate|Transitions#wiki-d3_interpolate]] or a custom interpolator of your choice is used to map the normalized parameter *t* to a value in the output range. Thus, the output range may be colors, strings, or even arbitrary objects. As there is no facility to "uninterpolate" arbitrary types, the invert operator is currently supported only on numeric ranges.
+주의: invert() 연산자는 숫자로 된 치역만 지원한다! 직렬화 파라미터 *t* 를 치역의 값과 매핑하는데 사용하는 [[d3.interpolate|Transitions#wiki-d3_interpolate]] 나 사용자 지정 인터폴레이터의 지원으로 D3는 치역에 모든 타입을 둘 수 있다. 따라서 치역은 색상, 문자열 뿐 아니라 임의의 객체도 가능하다. 임의의 타입을 역보간 할 재주는 없으므로 invert 연산자는 현재 숫자형 치역만 지원한다.
 
 <a name="linear_domain" href="Quantitative-Scales#wiki-linear_domain">#</a> linear.<b>domain</b>([<i>numbers</i>])
 
-*numbers*를 인자로 넘기면 지정한 숫자 배열로 스케일의 입력 범위를 지정한다. 배열에는 두개 이상의 숫자가 있어야 한다. 인자로 넘긴 배열의 원소가 숫자가 아니면, 숫자로 변경한다. 이 변경은 스케일이 호출될 때 비슷하게 일어난다. 그러므로 선형 스케일를 타입 인코딩을 위해 사용할 수 있다. 마치 javascript [[date objects|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date]]가 숫자로 변경할 수 있는 것 처럼 말이다. 하지만 날짜 변화는 [d3.time.scale](Time-Scales)를 사용하는게 더 편하다. (여러분은 [[valueOf|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/valueOf]]를 이용한 숫자형 객체를 구현할 수 있다. ) *numbers* 인자로 넘기지 않으면 현재 입력 범위를 반환한다.
+*numbers*를 인자로 넘기면 지정한 숫자 배열로 스케일의 정의역를 지정한다. 배열에는 두 개 이상의 숫자가 있어야 한다. 인자로 넘긴 배열의 원소가 숫자가 아니면, 숫자로 변경한다. 이 변경은 스케일이 호출될 때 비슷하게 일어난다. 그러므로 선형 스케일을 숫자로 변환이 가능한 자바스크립트의 [[date 객체|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date]] 같은 타입을 인코딩하기 위해서 사용할 수도 있다. 그러나 이 목적이라면 [d3.time.scale](Time-Scales)를 사용하는 게 더 편하다. (여러분은 [[valueOf|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/valueOf]]를 이용해서 변환가능한 숫자형 객체를 구현할 수 있다. 링크 참조.) *numbers* 인자 없이 호출하면 현재 정의역을 반환한다.
 
-Although linear scales typically have just two numeric values in their domain, you can specify more than two values for a *polylinear* scale. In this case, there must be an equivalent number of values in the output range. A polylinear scale represents multiple piecewise linear scales that divide a continuous domain and range. This is particularly useful for defining diverging quantitative scales. For example, to interpolate between white and red for negative values, and white and green for positive values, say:
+선형 스케일이 일반적으로 정의역으로 두개의 숫자 값을 가지긴 하지만, 다선형 스케일(polylinear scale)를 위해서는 두개 이상의 값을 지정할 수 있다. 이런 경우, 치역의 값으 수도 정의역과 같아야 한다. 다선형 스케일은 연속적인 정의역과 치역을 분할해서 여러개의 불연속 선형 스케일을 표현한다. 이 방식은 정량적 축척(quantitative scale)을 분할해서 정의하고자 할 때 특히 유용하다. 예를 들어, 다음은 음수 값은 흰색과 빨강색 사이를 보간하고, 양수 값은 흰색과 초록색 사이를 보간하고 하는 경우다.
 
 ```javascript
 var color = d3.scale.linear()
@@ -36,7 +36,7 @@ var color = d3.scale.linear()
     .range(["red", "white", "green"]);
 ```
 
-The resulting value of color(-.5) is "#ff8080", and the value of color(.5) is "#80c080". Internally, polylinear scales perform a binary search for the output interpolator corresponding to the given domain value. By repeating values in both the domain and range, you can also force a chunk of the input domain to map to a constant in the output range.
+color(-.5) 의 결과 값은 "#ff8080"이고, color(.5)의 결과값은 "#80c080"이다. 내부적으로 다선형 스케일은 주어진 정의역 값으로 관련된 출력 인터폴레이터를 위한 바이너리 검색을 수행한다. 정의역과 치역 모두의 값을 좀더 반복해서 늘리면, 정의역의 한 구역(chunk)이 치역에서 지정된 하나의 값(constant)으로 강제할 수도 있다.
 
 <a name="linear_range" href="Quantitative-Scales#wiki-linear_range">#</a> linear.<b>range</b>([<i>values</i>])
 
