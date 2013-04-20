@@ -48,11 +48,11 @@ color(-.5) 의 결과 값은 "#ff8080"이고, color(.5)의 결과값은 "#80c080
 
 <a name="linear_interpolate" href="Quantitative-Scales#wiki-linear_interpolate">#</a> linear.<b>interpolate</b>([<i>factory</i>])
 
-If *factory* is specified, sets the scale's output interpolator using the specified *factory*. The interpolator factory defaults to [[d3.interpolate|Transitions#wiki-d3_interpolate]], and is used to map the normalized domain parameter *t* in [0,1] to the corresponding value in the output range. The interpolator factory will be used to construct interpolators for each adjacent pair of values from the output range. If *factory* is not specified, returns the scale's interpolator factory.
+전달인자 *factory*를 넘기면 스케일의 치역을 위한 인터폴레이터로 *factory*를 지정한다. 기본 인터폴레이터는 [[d3.interpolate|Transitions#wiki-d3_interpolate]]이며, [0,1] 범위의 정의역 파라미너 *t* 를 치역의 관련 값으로 매핑하는데 사용된다. 인터폴레이터 팩토리 함수는 치역에서 각각의 인접한 값들을 위한 인터폴레이터를 생성하기 위해서 사용된다.*factory* 인자를 지정하지 않으면, 해당 스케일의 인터폴레이터 팰토리를 반환한다.
 
 <a name="linear_clamp" href="Quantitative-Scales#wiki-linear_clamp">#</a> linear.<b>clamp</b>([<i>boolean</i>])
 
-If *boolean* is specified, enables or disables clamping accordingly. By default, clamping is disabled, such that if a value outside the input domain is passed to the scale, the scale may return a value outside the output range through linear extrapolation. For example, with the default domain and range of [0,1], an input value of 2 will return an output value of 2. If clamping is enabled, the normalized domain parameter *t* is clamped to the range [0,1], such that the return value of the scale is always within the scale's output range. If *boolean* is not specified, returns whether or not the scale currently clamps values to within the output range.
+지정한 *boolean* 에 따라서 치역 범위를 한정하거나 하지않는다. 기본값은 치역 범위 한정을 하지 않는다. (boolean = false) 일반적으로 정의역 범위 밖의 값이 스케일로 전달되면, 그 스케일은 선형 외삽법(linear extrapolation)을 통해서 치역 바깥쪽의 값을 반환한다. 예를 들어, 정의역과 치역이 모두 [0,1]인 기본 스케일에 2를 입력값으로 넣으면 출력값도 2가 된다. 범위를 한정하면(boolean이 true이면) 정규화된 정의역 파라미터 *t*이 치역 [0,1]로 고정된다. 즉, 스케일의 반환 값은 언제나 그 치역 안에 있다.*boolean*을 지정하지 않으면, 치역의 범위를 한정하고 있는지 아닌지를 반환한다.
 
 <a name="linear_nice" href="Quantitative-Scales#wiki-linear_nice">#</a> linear.<b>nice</b>()
 
