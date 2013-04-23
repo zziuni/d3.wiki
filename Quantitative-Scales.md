@@ -56,19 +56,19 @@ color(-.5) 의 결과 값은 "#ff8080"이고, color(.5)의 결과값은 "#80c080
 
 <a name="linear_nice" href="Quantitative-Scales#wiki-linear_nice">#</a> linear.<b>nice</b>()
 
-Extends the domain so that it starts and ends on nice round values. This method typically modifies the scale's domain, and may only extend the bounds to the nearest round value. The precision of the round value is dependent on the extent of the domain *dx* according to the following formula: exp(round(log(*dx*)) - 1). Nicing is useful if the domain is computed from data and may be irregular. For example, for a domain of [0.20147987687960267, 0.996679553296417], the nice domain is [0.2, 1]. If the domain has more than two values, nicing the domain only affects the first and last value.
+정의역을 깔끔한 반올림 값으로 시작하고 끝나도록 확장한다. 이 메서드는 스케일의 정의역을 수정해서서 가장 근접한 반올림 값으로 정의역의 경계를 확장한다. 반올림 값의 정확도는 다음 공식  exp(round(log(*dx*)) - 1) 에 따라서 *dx* 에 의존한다. 이 메서드는 정의역을 데이터에서 가져오는데 그 데이터가 잘 정제된 값이 아닐 때 유용하다. 예를 들어. 정의역이  [0.20147987687960267, 0.996679553296417]라면 nice 메서드를 통한 깔끔한 정의역은 [0.2, 1]이다. 정의역의 값이 두 개 이상이면, nice는 첫 값과 마지막 값만 영향을 준다.
 
 <a name="linear_ticks" href="Quantitative-Scales#wiki-linear_ticks">#</a> linear.<b>ticks</b>(<i>count</i>)
 
-Returns approximately *count* representative values from the scale's input domain. The returned tick values are uniformly spaced, have human-readable values (such as multiples of powers of 10), and are guaranteed to be within the extent of the input domain. Ticks are often used to display reference lines, or tick marks, in conjunction with the visualized data. The specified *count* is only a hint; the scale may return more or fewer values depending on the input domain.
+해당 스케일의 입력도메인에서 대략 *count* 수 만큼의 대표값들을 반환한다. 반환되는 구분 값들은 사람들이 읽기 좋은 값(10의 배수들 처럼)으로 등간격으로 고르게 분포해있고, 정의역 확장에도 안전한다. 정의역을 구분하는 대표 구분값은 시각화된 데이터에서 참조요 라인이나 구분 마커를 보여주는데 사용된다. 전달인자인 *count*는 단순 참조값이다. 스케일은 정의역을 근거로 좀더 많거나 적은 값을 반환한다.
 
 <a name="linear_tickFormat" href="Quantitative-Scales#wiki-linear_tickFormat">#</a> linear.<b>tickFormat</b>(<i>count</i>)
 
-Returns a [[number format|Formatting#wiki-d3_format]] function suitable for displaying a tick value. The specified *count* should have the same value as the count that is used to generate the tick values. You don't have to use the scale's built-in tick format, but it automatically computes the appropriate precision based on the fixed interval between tick values.
+출력용 구분자(tick) 값으로 사용할 적절한 [[number format|Formatting#wiki-d3_format]] 함수를 반환한다. 전달인자 *count* 는 구분값을 생성하기 위해서 사용되는 count과 같은 값을 사용해야 한다. 스케일 내장 tick format을 사용할 필요는 없지만, 구분값 사이의 고정된 간격 기반의 관련 정확도를 자동으로 계산한다.
 
 <a name="linear_copy" href="#wiki-linear_copy">#</a> linear.<b>copy</b>()
 
-Returns an exact copy of this linear scale. Changes to this scale will not affect the returned scale, and vice versa.
+해당 선형 스케일의 정밀 복제를 반환한다. 해당 스케일의 변화는 반환 스케일에 영향을 주지 않는다. 반대도 마찬가지다.
 
 ### Identity Scales
 
