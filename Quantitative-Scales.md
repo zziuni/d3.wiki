@@ -127,7 +127,7 @@ d3.scale.pow().exponent(.5)
 
 치역의 값 *y* 에 상응하는 정의역 값 *x* 를 반환한다. 이 메서드는 치역을 정의역으로 역 매핑한다. 치역에 유효한 값 *y* 에 대해서 pow(pow.invert( *y* ))는 *y* 와 같다. 정의역의 유요한 값 *x* 에 대해서 pow.invert(pow( *x* ))는 *x* 와 같다. 동일하게 정의역과 치역을 뒤바꾼 새로운 스케일을 빌드함으로 invert 연산자를 생성할 수 있다. invert 연산자는 마우스 위치의 픽셀값으로 연관된 정의역 값을 찾는 상호작용을 구현하는데 유용하다.
 
-주의: invert 연산자는 치역이 숫자인 경우만 지원한다! 직렬화 제곱라미터 t 를 치역의 값과 매핑하는데 사용하는 [d3.interpolate](Transitions#wiki-d3_interpolate) 나 사용자 지정 인터폴레이터의 지원으로 D3는 치역에 모든 타입을 둘 수 있다. 따라서 치역은 색상, 문자열 뿐 아니라 임의의 객체도 가능하다. 임의의 타입을 "역보간(uninterpolate)" 할 재주는 없으므로 invert 연산자는 현재 숫자형 치역만 지원한다.
+주의: invert 연산자는 치역이 숫자인 경우만 지원한다! 직렬화 제곱라미터 t 를 치역의 값과 매핑하는데 사용하는 [d3.interpolate](Transitions#wiki-d3_interpolate) 나 사용자 지정 인터폴레이터의 지원으로 D3는 치역에 모든 타입을 둘 수 있다. 따라서 치역은 색상, 문자열 뿐 아니라 임의의 객체도 가능하다. 하지만 임의의 타입을 "역보간(uninterpolate)" 할 재주는 없으므로 invert 연산자는 현재 숫자형 치역만 지원한다.
 
 <a name="pow_domain" href="Quantitative-Scales#wiki-pow_domain">#</a> pow.<b>domain</b>([<i>numbers</i>])
 
@@ -187,43 +187,48 @@ d3.scale.pow().exponent(.5)
 
 <a name="log_invert" href="Quantitative-Scales#wiki-log_invert">#</a> log.<b>invert</b>(<i>y</i>)
 
-Returns the value in the input domain *x* for the corresponding value in the output range *y*. This represents the inverse mapping from range to domain. For a valid value *y* in the output range, log(log.invert(*y*)) equals *y*; similarly, for a valid value *x* in the input domain, log.invert(log(*x*)) equals *x*. Equivalently, you can construct the invert operator by building a new scale while swapping the domain and range. The invert operator is particularly useful for interaction, say to determine the value in the input domain that corresponds to the pixel location under the mouse.
+치역의 값 y 에 상응하는 정의역 값 *x* 를 반환한다. 이 메서드는 치역을 정의역으로 역 매핑한다. 치역에 유효한 값 *y* 에 대해서 log(log.invert( *y* )) 는 *y* 와 같다. 정의역의 유요한 값 *x* 에 대해서 log.invert(log( *x* ))는 *x* 와 같다. 동일하게 정의역과 치역을 뒤바꾼 새로운 스케일을 빌드함으로 invert 연산자를 생성할 수 있다. invert 연산자는 마우스 위치의 픽셀값으로 연관된 정의역 값을 찾는 상호작용을 구현하는데 유용하다.
 
-Note: the invert operator is only supported if the output range is numeric! D3 allows the output range to be any type; under the hood, [[d3.interpolate|Transitions#wiki-d3_interpolate]] or a custom interpolator of your choice is used to map the normalized parameter *t* to a value in the output range. Thus, the output range may be colors, strings, or even arbitrary objects. As there is no facility to "uninterpolate" arbitrary types, the invert operator is currently supported only on numeric ranges.
+주의: invert 연산자는 치역이 숫자인 경우만 지원한다! 직렬화 제곱라미터 t 를 치역의 값과 매핑하는데 사용하는 [d3.interpolate](Transitions#wiki-d3_interpolate) 나 사용자 지정 인터폴레이터의 지원으로 D3는 치역에 모든 타입을 둘 수 있다. 따라서 치역은 색상, 문자열 뿐 아니라 임의의 객체도 가능하다. 하지만 임의의 타입을 "역보간(uninterpolate)" 할 재주는 없으므로 invert 연산자는 현재 숫자형 치역만 지원한다.
 
 <a name="log_domain" href="Quantitative-Scales#wiki-log_domain">#</a> log.<b>domain</b>([<i>values</i>])
 
-If *numbers* is specified, sets the scale's input domain to the specified array of numbers. The array must contain two or more numbers. If the elements in the given array are not numbers, they will be coerced to numbers; this coercion happens similarly when the scale is called. Thus, a log scale can be used to encode any type that can be converted to numbers. If *numbers* is not specified, returns the scale's current input domain.
+전달인자 *numbers* 를 지정하면 지정한 숫자 배열로 스케일의 정의역을 지정한다. 인자 배열은 두 개 이상의 숫자가 있어야 한다. 배열의 원소가 숫자가 아니면 강제로 숫자와 한다. 이 강제 변환은 이 스케일을 호출할 때도 비슷하게 발생한다. 이와 같이 제곱 스케일은 숫자로 변환될 수 있는 모든 타입을 인코딩하기 위해서 사용될 수 있다. *numbers* 를 지정하지 않으면 스케일의 현재 정의역을 반환한다.
 
-As with linear scales (see [linear.domain](Quantitative-Scales#wiki-linear_domain)), log scales can also accept more than two values for the domain and range, thus resulting in polylog scale.
+선형 스케일처럼, ( [linear.domain](Quantitative-Scales#wiki-linear_domain) 참조 ) 로 스케일도 정의역과 치역을 지정할 때 두 개 이상의 값을 사용할 수 있다. 이처럼 결과는 다중 로그 스케일(polypower scale)이다.
 
 <a name="log_range" href="Quantitative-Scales#wiki-log_range">#</a> log.<b>range</b>([<i>values</i>])
 
-If *values* is specified, sets the scale's output range to the specified array of values. The array must contain two or more values, to match the cardinality of the input domain. The elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](Quantitative-Scales#wiki-log_interpolate) will work. However, numeric ranges are required for the invert operator. If *values* is not specified, returns the scale's current output range.
+*values* 인자를 지정하면, 그 배열 값으로 스케일의 치역을 지정한다. 전달인자로 받는 배열은 정의역과 개수를 맞추어야 하므로, 두 개 이상의 값이 있어야 한다. 배열의 원소는 꼭 숫자여야 할 필요는 없다. 근본적으로 [interpolator](Quantitative-Scales#wiki-pow_interpolate)의 지원을 받는 모든 값이 동작한다. 하지만 invert 연산자를 위해서는 반드시 숫자형 치역이여야 한다. *values* 를 지정하지 않으면, 스케일의 현재 치역을 반환한다.
 
 <a name="log_rangeRound" href="Quantitative-Scales#wiki-log_rangeRound">#</a> log.<b>rangeRound</b>(<i>values</i>)
 
-Sets the scale's output range to the specified array of values, while also setting the scale's interpolator to [[d3.interpolateRound|Transitions#wiki-d3_interpolateRound]]. This is a convenience routine for when the values output by the scale should be exact integers, such as to avoid antialiasing artifacts. It is also possible to round the output values manually after the scale is applied.
+지정한 전달인자 values 배열로 스케일의 치역을 지정한다. 단, 스케일에 사용할 인터폴레이터로 [[d3.interpolateRound|Transitions#wiki-d3_interpolateRound]]를 지정한다.이는 안티알리아싱의 흔적을 지우는 경우처럼 스케일의 치역이 정확히 정수여야 할 때 유용하다. 또한 스케일 적용 후에 수동으로 치역을 반올림할 때도 사용할 수 있다.
 
-<a name="log_interpolate" href="Quantitative-Scales#wiki-log_interpolate">#</a> log.<b>interpolate</b>([<i>interpolator</i>])
 
-If *factory* is specified, sets the scale's output interpolator using the specified *factory*. The interpolator factory defaults to [[d3.interpolate|Transitions#wiki-d3_interpolate]], and is used to map the normalized domain parameter *t* in [0,1] to the corresponding value in the output range. The interpolator factory will be used to construct interpolators for each adjacent pair of values from the output range. If *factory* is not specified, returns the scale's interpolator factory.
+<a name="log_interpolate" href="Quantitative-Scales#wiki-log_interpolate">#</a> log.<b>interpolate</b>([<i>factory</i>])
+
+전달인자 *factory* 를 넘기면 스케일의 치역을 위한 인터폴레이터로 *factory* 를 지정한다. 기본 인터폴레이터는 [[d3.interpolate|Transitions#wiki-d3_interpolate]]이며, 이를 [0,1] 범위의 정의역 파라미너 *t 를 치역의 관련 값으로 매핑하는데 사용한다. 즉 인터폴레이터 팩토리 함수는 치역의 각 인접 값들을 위해 값을 보정하는 인터폴레이터 인스턴스를 생성하기 위해서 사용된다.*factory* 인자를 지정하지 않으면, 해당 스케일의 인터폴레이터 팩토리를 반환한다.
+
 
 <a name="log_clamp" href="Quantitative-Scales#wiki-log_clamp">#</a> log.<b>clamp</b>([<i>boolean</i>])
 
-If *boolean* is specified, enables or disables clamping accordingly. By default, clamping is disabled, such that if a value outside the input domain is passed to the scale, the scale may return a value outside the output range through linear extrapolation. For example, with the default domain and range of [0,1], an input value of 2 will return an output value of 2. If clamping is enabled, the normalized domain parameter *t* is clamped to the range [0,1], such that the return value of the scale is always within the scale's output range. If *boolean* is not specified, returns whether or not the scale currently clamps values to within the output range.
+지정한 *boolean* 에 따라서 치역 범위를 한정하거나 하지않는다. 기본값은 치역 범위 한정을 하지 않는다. (boolean = false) 일반적으로 정의역 범위 밖의 값이 스케일로 전달되면, 그 스케일은 선형 외삽법(linear extrapolation)을 통해서 치역 바깥쪽의 값을 반환한다. 예를 들어, 정의역과 치역이 모두 [0,1]인 기본 스케일에 2를 입력값으로 넣으면 출력값도 2가 된다. 범위를 한정하면(boolean이 true이면) 정규화된 정의역 파라미터 *t* 이 치역 [0,1]로 고정된다. 즉, 스케일의 반환 값은 언제나 그 치역 안에 있다. *boolean* 을 지정하지 않으면, 치역의 범위를 한정하고 있는지 아닌지를 반환한다.
 
 <a name="log_nice" href="Quantitative-Scales#wiki-log_nice">#</a> log.<b>nice</b>()
 
-Extends the domain so that it starts and ends on nice round values. This method typically modifies the scale's domain, and may only extend the bounds to the nearest round value. The nearest round value is based on the nearest power of ten. Nicing is useful if the domain is computed from data and may be irregular. For example, for a domain of [0.20147987687960267, 0.996679553296417], the nice domain is [0.1, 1]. If the domain has more than two values, nicing the domain only affects the first and last value.
+정의역을 깔끔한 반올림 값으로 시작하고 끝나도록 확장한다. 이 메서드는 스케일의 정의역을 수정해서 가장 근접한 반올림 값으로 정의역의 경계를 확장한다. 여기서 가장 근접한 반올림 값은 가장 가까운 10의 제곱에 기초한다. 이 메서드는 정의역을 데이터에서 가져오는데 그 데이터가 잘 정제된 값이 아닐 때 유용하다. 예를 들어. 정의역이 [0.20147987687960267, 0.996679553296417]라면 nice 메서드를 통한 깔끔한 정의역은 [0.1, 1]이다. 정의역의 값이 두 개 이상이면, nice는 첫 값과 마지막 값만 영향을 준다.
+
+> 같은 예를 드는데, liner.nice()와 pow.nice()는 결과가 [0.2, 1]이고 log.nice()는 [0.1, 1]이다. liner.nice()와 pow.nice()가 exp(round(log( dx )) - 1)  라는 공식에 의존하는데 반해서 log.nice()는 10의 제곱에 의존하므로 같은 예제라도 결과가 다르다.
 
 <a name="log_ticks" href="Quantitative-Scales#wiki-log_ticks">#</a> log.<b>ticks</b>()
 
-Returns representative values from the scale's input domain. The returned tick values are uniformly spaced within each power of ten, and are guaranteed to be within the extent of the input domain. Ticks are often used to display reference lines, or tick marks, in conjunction with the visualized data. Note that the number of ticks cannot be customized (due to the nature of log scales); however, you can filter the returned array of values if you want to reduce the number of ticks.
+해당 스케일의 도에인에서 대표값들을 반환한다. 반환되는 구분 값들은 각 10의 제곱으로 고르게 등간격으로 분포해있고, 정의역 확장에도 안전한다. 정의역을 구분하는 대표 구분값은 시각화된 데이터에서 참조용 라인이나 구분 마커를 보여주는데 사용된다. 상용 로그 스케일이므로 구분 값을 제어할 수는 없지만 구분값을 개 수를 줄이고 싶다면 반환 배열을 필터링 하면 된다.
 
 <a name="log_tickFormat" href="Quantitative-Scales#wiki-log_tickFormat">#</a> log.<b>tickFormat</b>([<i>count</i>, [<i>format</i>]])
 
-Returns a [[number format|Formatting#wiki-d3_format]] function suitable for displaying a tick value. The returned tick format is implemented as `d.toPrecision(1)`. If a *count* is specified, then some of the tick labels may not be displayed; this is useful if there is not enough room to fit all of the tick labels. However, note that the tick marks will still be displayed (so that the log scale distortion remains visible). When specifying a count, you may also override the *format* function. For example, to display 20 ticks of a currency:
+출력용 구분자(tick) 값으로 사용할 적절한 [[number format|Formatting#wiki-d3_format]] 함수를 반환한다. 반환된 구분자 포멧은 `d.toPrecision(1)` 같이 구현된다. 전달인자 *count* 를 지정하면, *count* 값에 따라서 출력용 구분자 라벨 중에  몇 개가 출력값이 없을 수 있다. 이는 라벨을 모두 보여줄 공간이 충분하지 않다면 유용하다. 하지만 로그 스케일이 왜곡되었다는 사실을 눈으로 볼 수 있도록, 라벨과 달리 구분자 마커는 여전히 출력된다. (자리를 많이 차지하는 라벨은 생략하고 마커만 남아있다.) count를 지정하면서 *format* 함수를 오버라이드 할 수도 있다. 예를 들어 20개의 달러 구분자는 다음과 같다.
+
 
 ```js
 var formatNumber = d3.format(",.0f"), // for formatting integers
@@ -234,11 +239,14 @@ scale.ticks(20, formatCurrency);
 
 <a name="log_copy" href="#wiki-log_copy">#</a> log.<b>copy</b>()
 
-Returns an exact copy of this scale. Changes to this scale will not affect the returned scale, and vice versa.
+해당 제곱 스케일의 정밀 복제를 반환한다. 해당 스케일의 변화는 반환 스케일에 영향을 주지 않는다. 반대도 마찬가지다.
+
 
 ## Quantize Scales
 
 Quantize scales are a variant of linear scales with a discrete rather than continuous range. The input domain is still continuous, and divided into uniform segments based on the number of values in (the cardinality of) the output range. The mapping is *linear* in that the output range value *y* can be expressed as a linear function of the input domain value *x*: *y* = *mx* + *b*. The input domain is typically a dimension of the data that you want to visualize, such as the height of students (measured in meters) in a sample population. The output range is typically a dimension of the desired output visualization, such as the height of bars (measured in pixels) in a histogram.
+
+양자 스케일은 연속적인 범위가 아닌 분절된 범위를 위한 선형 스케일의 변종이다.
 
 <a name="quantize" href="Quantitative-Scales#wiki-quantize">#</a> d3.scale.<b>quantize</b>()
 
