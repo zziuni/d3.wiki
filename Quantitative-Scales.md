@@ -244,54 +244,83 @@ scale.ticks(20, formatCurrency);
 
 ## Quantize Scales
 
-Quantize scales are a variant of linear scales with a discrete rather than continuous range. The input domain is still continuous, and divided into uniform segments based on the number of values in (the cardinality of) the output range. The mapping is *linear* in that the output range value *y* can be expressed as a linear function of the input domain value *x*: *y* = *mx* + *b*. The input domain is typically a dimension of the data that you want to visualize, such as the height of students (measured in meters) in a sample population. The output range is typically a dimension of the desired output visualization, such as the height of bars (measured in pixels) in a histogram.
-
-양자 스케일은 연속적인 범위가 아닌 분절된 범위를 위한 선형 스케일의 변종이다.
+양자 스케일은 연속적 범위를 분절한 선형 스케일의 변종이다. 정의역은 여전히 연속적 범위를 가지는 값들이지만 치역 크기(cardinality)에서 원소의 수를 기반으로 동일 간격으로 나뉜다. 치역 값 *y* 을 위한 매핑은 정의역 값 *x* 의 선형 함수 *y* = *mx* + *b* 기반으로  설명될 수 있다. 정의역은 일반적으로 표본 집단중 학생들의 키(측정단위 미터) 같은 시각화를 위한 데이터이다. 치역은 일반적으로 히스토그램의 막대 높이(측정단위 픽셀) 처럼 출력 시각화로 결정된 값이다.
 
 <a name="quantize" href="Quantitative-Scales#wiki-quantize">#</a> d3.scale.<b>quantize</b>()
 
-Constructs a new quantize scale with the default domain [0,1] and the default range [0,1]. Thus, the default quantize scale is equivalent to the [[round|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Math/round]] function for numbers; for example quantize(0.49) returns 0, and quantize(0.51) returns 1.
+정의역 [0, 1]과 치역 [0, 1]를 기본값으로 하는 양자 스케일을 신규로 생성한다. 기본 양자 스케일은 숫자들을 위해서 [[round|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Math/round]] 함수를 사용한 것과 동일하다. 예를 들어 quantize(0.49)는 0을 반환하고, quantize(0.51)은 1을 반환한다.
 
 <a name="_quantize" href="Quantitative-Scales#wiki-_quantize">#</a> <b>quantize</b>(<i>x</i>)
 
-Given a value *x* in the input domain, returns the corresponding value in the output range.
+정의역에 *x*를 입력한다. 그러면 그에 해당하는 치역 값을 반환한다.
 
 <a name="quantize_domain" href="Quantitative-Scales#wiki-quantize_domain">#</a> quantize.<b>domain</b>([<i>numbers</i>])
 
-If *numbers* is specified, sets the scale's input domain to the specified two-element array of numbers. If the array contains more than two numbers, only the first and last number are used. If the elements in the given array are not numbers, they will be coerced to numbers; this coercion happens similarly when the scale is called. Thus, a quantize scale can be used to encode any type that can be converted to numbers. If *numbers* is not specified, returns the scale's current input domain.
+전달인자 *numbers*를 지정하면 두개의 값을 가진 숫자 배열로 정의역을 지정한다. *numbers* 배열이 원소를 두개 이상 가지고 있으면 첫 번째 수와 마지막 수만 사용한다. 주어진 배열의 원소가 숫자가 아니면 숫자로 강제한다. 이 스케일을 호출할 때 비슷한 동작이 발생한다. 이처럼 숫자로 변환 가능항 타입을 인코딩하는데 양자 스케일을 사용할 수 있다. 전달인자 *numbers*를 지정하지 않으면 스케일의 현재 정의역을 반환한다.
 
 <a name="quantize_range" href="Quantitative-Scales#wiki-quantize_range">#</a> quantize.<b>range</b>([<i>values</i>])
 
-If *values* is specified, sets the scale's output range to the specified array of values. The array may contain any number of discrete values. The elements in the given array need not be numbers; any value or type will work. If *values* is not specified, returns the scale's current output range.
+전달인자 *values* 를 지정하면 지정한 배열의 값으로 치역을 지정한다. 이 배열은 개수 제한 없고 모든 이산 값이 가능하다. 주어진 개별의 원소는 숫자일 필요도 없다. 모든 값, 어떤 타입도 가능하다. 전달인자 *values* 를 지정하지 않으면 현재 치역을 반환한다.
 
 <a name="quantize_copy" href="#wiki-quantize_copy">#</a> quantize.<b>copy</b>()
 
-Returns an exact copy of this scale. Changes to this scale will not affect the returned scale, and vice versa.
+해당 선형 스케일의 정밀 복제를 반환한다. 해당 스케일의 변화는 반환 스케일에 영향을 주지 않는다. 반대도 마찬가지다.
 
 ## Quantile Scales
 
-Quantile scales map an input domain to a discrete range. Although the input domain is continuous and the scale will accept any reasonable input value, the input domain is specified as a discrete set of values. The number of values in (the cardinality of) the output range determines the number of quantiles that will be computed from the input domain. To compute the quantiles, the input domain is sorted, and treated as a [[population of discrete values|http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population]]. The input domain is typically a dimension of the data that you want to visualize, such as the daily change of the stock market. The output range is typically a dimension of the desired output visualization, such as a diverging color scale.
+사분위(quantile) 스케일은 정의역을 이산 범위로 매핑한다. 입력할 정의역 값이 연속적이며 해당 스케일이 적절한 입력값을 받을 지라도, 정의역은 이산(discrete)된 값의 집합으로 지정된다. 출력되는 치역의 크기(cardinality)에서 원소의 수는 입력되는 정의역 기반으로 계산될 사분위 수를 나타낸다. 사분위를 계산하기 위해서 입력되는 정의역은 저장되고 [[이산 값의 집합|http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population]]으로 다뤄진다. 일반적으로 입력되는 정의역은 시각화 하기를 원한는 주식시장의 일일 변량같은 데이터의 량이고, 출력되는 치역은 구분된 색상 스케일 같은 출력 시각화로 결정된 값이다.
 
 <a name="quantile" href="Quantitative-Scales#wiki-quantile">#</a> d3.scale.<b>quantile</b>()
 
-Constructs a new quantile scale with an empty domain and an empty range. The quantile scale is invalid until both a domain and range is specified.
+비어있는 정의역과 치역으로 사분위 스케일을 신규로 생성한다. 사분위 스케일은 정의역과 치역을 지정하기 전까지는 유효하지 않다.
 
 <a name="_quantile" href="Quantitative-Scales#wiki-_quantile">#</a> <b>quantile</b>(<i>x</i>)
 
-Given a value *x* in the input domain, returns the corresponding value in the output range.
+정의역에 *x*를 입력한다. 그러면 그에 해당하는 치역 값을 반환한다.
 
 <a name="quantile_domain" href="Quantitative-Scales#wiki-quantile_domain">#</a> quantile.<b>domain</b>([<i>numbers</i>])
 
-If *numbers* is specified, sets the input domain of the quantile scale to the specified set of discrete numeric values. The array must not be empty, and must contain at least one numeric value; NaN, null and undefined values are ignored and not considered part of the sample population. If the elements in the given array are not numbers, they will be coerced to numbers; this coercion happens similarly when the scale is called. A copy of the input array is sorted and stored internally. Thus, a quantile scale can be used to encode any type that can be converted to numbers. If *numbers* is not specified, returns the scale's current input domain.
+전달인자 *numbers* 를 지정하면 이산 값(숫자)의 집합으로 사분위 스케일의 정의역을 지정한다. 이 배열을 원소가 반드시 있어야 하며, 하나이상이 숫자여야 한다. 값이 NaN, null, undefined 이면 무시하고 샘플 집단으로 고려하지 않는다. 주어진 배열의 원소가 숫자가 아니면 강제로 강제한다. 이 스케일을 호출할 때 비슷한 동작이 발생한다. 입력 배열의 사본을 정렬해서 내부적으로 저장한다. 이처럼 숫자로 변환 가능항 타입을 인코딩하는데 사분위 스케일을 사용할 수 있다. 전달인자 *numbers* 를 지정하지 않으면, 스케일의 현재 정의역을 반환한다.
 
 <a name="quantile_range" href="Quantitative-Scales#wiki-quantile_range">#</a> quantile.<b>range</b>([<i>values</i>])
 
-If *values* is specified, sets the discrete values in the output range. The array must not be empty, and may contain any type of value. The number of values in (the cardinality, or length, of) the *values* array determines the number of quantiles that are computed. For example, to compute quartiles, *values* must be an array of four elements such as [0, 1, 2, 3]. If *values* is not specified, returns the current output range.
+전달인자 *values* 를 지정하면 지정한 배열의 값으로 치역을 지정한다. 이 배열은 원소가 반드시 있어야 하며, 모든 타입이 가능하다.  *values* 배열의 원소의 수는 계산된 사분위 수여야 한다. 예를 들어, 사분위를 계산하기 위해서 *value* 는 [0, 1, 2, 3] 같이 원소가 네 개인 배열이여야 한다. *values* 전달인자가 없으면, 현재 치역 범위를 반환한다.
 
 <a name="quantile_quantiles" href="Quantitative-Scales#wiki-quantile_quantiles">#</a> quantile.<b>quantiles</b>()
 
-Returns the quantile thresholds. If the output range contains *n* discrete values, the returned threshold array will contain *n* - 1 values. Values less than the first element in the thresholds array, quantiles()[0], are considered in the first quantile; greater values less than the second threshold are in the second quantile, and so on. Internally, the thresholds array is used with [[d3.bisect|Arrays#wiki-d3_bisect]] to find the output quantile associated with the given input value.
+사분위 임계값들을 반환한다. 치역에 *n* 개의 이산 값이 있다면, 반환 인계값 배열을 *n* - 1개의 값을 가지고 있다. 임계값 배열의 첫번 째 원소(quantiles()[0])보다 적은 값들은, 그 첫 사분위 수로 결정된다. 이보다 크고 두 번째 임계값 보다 작은 값들은 두 번째 사분위 수, 그런식이다. 내부적으로 임계값 배열은 주어진 입력값으로 관련된 사분위 값을 찾기위해서 [[d3.bisect|Arrays#wiki-d3_bisect]]와 사용된다.
+
 
 <a name="quantile_copy" href="#wiki-quantile_copy">#</a> quantile.<b>copy</b>()
 
-Returns an exact copy of this scale. Changes to this scale will not affect the returned scale, and vice versa.
+해당 선형 스케일의 정밀 복제를 반환한다. 해당 스케일의 변화는 반환 스케일에 영향을 주지 않는다. 반대도 마찬가지다.
+
+## Threshold Scales
+
+임계값 스케일은 양자 스케일(quantize scales)과 비슷하다. 단 정의역의 임의의 하위집합을 치역의 이산 값들로 매핑할 수 있다. 정의역의 값은 여전히 연속적이고 임계값 집합에 기초해 조각들로 분할된다. 정의역은 일반적으로 표본 집단중 학생들의 키(측정단위 미터) 같은 시각화를 위한 데이터이다. 치역은 일반적으로 히스토그램의 막대 높이(측정단위 픽셀) 처럼 출력 시각화로 결정된 값이다.
+
+<a name="threshold" href="#wiki-threshold">#</a> d3.scale.<b>threshold</b>()
+
+정의역이 [.5]이고 치역이 [0,1]인 임계값 스케일을 새로 생성한다. 이처럼 기본 양자 스케일은 숫자를 위한 자바스크립트의 [[round|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Math/round]] 함수와 동일하다. 예를 들면 threshold(0.49) 는 0을 반환하고 threshold(0.51)은 1을 반환한다.
+
+<a name="_threshold" href="#wiki-_threshold">#</a> <b>threshold</b>(<i>x</i>)
+
+정의역에 *x*를 입력한다. 그러면 그에 해당하는 치역 값을 반환한다.
+
+<a name="threshold_domain" href="#wiki-threshold_domain">#</a> threshold.<b>domain</b>([<i>domain</i>])
+
+전달인자 *domain* 를 지정하면, 지정한 배열로 정의역을 지정한다. 배열의 값은 순차정렬되어 있어야 한다. 그렇지 않으면 그 스케일의 동작은 undefined된다. 값들은 일반적으로는 숫자지만, 모든 자연적인 순서의 값들(문자열 같은)은 동작할 것이다. 이처럼 임계값 스케일은 정렬된 어떤 타입을 인코딩하기 위해서 사용될 수 있다. 스케일 치역의 값들의 개수가 N + 1이면, 스케일의 정의역 값들의 개수는 N이여야만 한다. 정의역의 원소수가 N보다 적으면, 치역의 남는 값은 무시된다. 정의역의 원소수가 N보다 많으면, 그 스케일은 몇개의 입력값에 대해서 undefined를 반환한다. *domain* 를 지정하지 않으면, 현재 정의역을 반환한다.
+
+<a name="threshold_range" href="#wiki-threshold_range">#</a> threshold.<b>range</b>([<i>values</i>])
+
+전달인자 *values* 를 지정하면 지정한 배열로 치역을 지정한다. 이 스케일의 정의역 값의 개수가 N개면, 그 스케일의 치역 값의 개수는 N + 1여야 한다. 치역의 원소 개수가 N+1보다 적으면, 그 스케일은 몇개의 입력값에 대해서 undefined를 반환한다. 치역의 원소 개수가 N + 1보다 많으면, 남은 값들은 무시된다. 주어진 배열안의 원소들은 숫자일 필요는 없다. 모든 값과 타입이 동작한다. *values* 를 지정하지 않으면, 스케일의 현재 치역 범위를 반환한다.
+
+<a name="threshold_copy" href="#wiki-threshold_copy">#</a> threshold.<b>copy</b>()
+
+해당 선형 스케일의 정밀 복제를 반환한다. 해당 스케일의 변화는 반환 스케일에 영향을 주지 않는다. 반대도 마찬가지다.
+
+
+
+
+
+
