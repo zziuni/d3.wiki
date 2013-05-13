@@ -195,6 +195,56 @@ D3는 [[의미론적 버전 지정법|http://semver.org]]을 사용한다. D3의
 * [[linear.ticks|Quantitative-Scales#wiki-linear_ticks]] - 도메인에서 대표적인 구분값들을 가져온다.
 * [[linear.tickFormat|Quantitative-Scales#wiki-linear_tickFormat]] - 출력용 구분값을 위한 포매터를 가져온다.
 * [[linear.copy|Quantitative-Scales#wiki-linear_copy]] - 존재하는 스케일에서 신규 스케일을 생성한다.
+* [[d3.scale.sqrt|Quantitative-Scales#wiki-sqrt]] - construct a quantitative scale with a square root transform.
+* [[d3.scale.pow|Quantitative-Scales#wiki-pow]] - construct a quantitative scale with an exponential transform.
+* [[pow|Quantitative-Scales#wiki-_pow]] - get the range value corresponding to a given domain value.
+* [[pow.invert|Quantitative-Scales#wiki-pow_invert]] - get the domain value corresponding to a given range value.
+* [[pow.domain|Quantitative-Scales#wiki-pow_domain]] - get or set the scale's input domain.
+* [[pow.range|Quantitative-Scales#wiki-pow_range]] - get or set the scale's output range.
+* [[pow.rangeRound|Quantitative-Scales#wiki-pow_rangeRound]] - set the scale's output range, and enable rounding.
+* [[pow.interpolate|Quantitative-Scales#wiki-pow_interpolate]] - get or set the scale's output interpolator.
+* [[pow.clamp|Quantitative-Scales#wiki-pow_clamp]] - enable or disable clamping of the output range.
+* [[pow.nice|Quantitative-Scales#wiki-pow_nice]] - extend the scale domain to nice round numbers.
+* [[pow.ticks|Quantitative-Scales#wiki-pow_ticks]] - get representative values from the input domain.
+* [[pow.tickFormat|Quantitative-Scales#wiki-pow_tickFormat]] - get a formatter for displaying tick values.
+* [[pow.exponent|Quantitative-Scales#wiki-pow_exponent]] - get or set the exponent power.
+* [[pow.copy|Quantitative-Scales#wiki-pow_copy]] - create a new scale from an existing scale.
+* [[d3.scale.log|Quantitative-Scales#wiki-log]] - construct a quantitative scale with an logarithmic transform.
+* [[log|Quantitative-Scales#wiki-_log]] - get the range value corresponding to a given domain value.
+* [[log.invert|Quantitative-Scales#wiki-log_invert]] - get the domain value corresponding to a given range value.
+* [[log.domain|Quantitative-Scales#wiki-log_domain]] - get or set the scale's input domain.
+* [[log.range|Quantitative-Scales#wiki-log_range]] - get or set the scale's output range.
+* [[log.rangeRound|Quantitative-Scales#wiki-log_rangeRound]] - set the scale's output range, and enable rounding.
+* [[log.interpolate|Quantitative-Scales#wiki-log_interpolate]] - get or set the scale's output interpolator.
+* [[log.clamp|Quantitative-Scales#wiki-log_clamp]] - enable or disable clamping of the output range.
+* [[log.nice|Quantitative-Scales#wiki-log_nice]] - extend the scale domain to nice powers of ten.
+* [[log.ticks|Quantitative-Scales#wiki-log_ticks]] - get representative values from the input domain.
+* [[log.tickFormat|Quantitative-Scales#wiki-log_tickFormat]] - get a formatter for displaying tick values.
+* [[log.copy|Quantitative-Scales#wiki-log_copy]] - create a new scale from an existing scale.
+* [[d3.scale.quantize|Quantitative-Scales#wiki-quantize]] - construct a linear quantitative scale with a discrete output range.
+* [[quantize|Quantitative-Scales#wiki-_quantize]] - get the range value corresponding to a given domain value.
+* [[quantize.domain|Quantitative-Scales#wiki-quantize_domain]] - get or set the scale's input domain.
+* [[quantize.range|Quantitative-Scales#wiki-quantize_range]] - get or set the scale's output range (as discrete values).
+* [[quantize.copy|Quantitative-Scales#wiki-quantize_copy]] - create a new scale from an existing scale.
+* [[d3.scale.threshold|Quantitative-Scales#wiki-threshold]] - construct a threshold scale with a discrete output range.
+* [[threshold|Quantitative-Scales#wiki-_threshold]] - get the range value corresponding to a given domain value.
+* [[threshold.domain|Quantitative-Scales#wiki-threshold_domain]] - get or set the scale's input domain.
+* [[threshold.range|Quantitative-Scales#wiki-threshold_range]] - get or set the scale's output range (as discrete values).
+* [[threshold.copy|Quantitative-Scales#wiki-threshold_copy]] - create a new scale from an existing scale.
+* [[d3.scale.quantile|Quantitative-Scales#wiki-quantile]] - construct a quantitative scale mapping to quantiles.
+* [[quantile|Quantitative-Scales#wiki-_quantile]] - get the range value corresponding to a given domain value.
+* [[quantile.domain|Quantitative-Scales#wiki-quantile_domain]] - get or set the scale's input domain (as discrete values).
+* [[quantile.range|Quantitative-Scales#wiki-quantile_range]] - get or set the scale's output range (as discrete values).
+* [[quantile.quantiles|Quantitative-Scales#wiki-quantile_quantiles]] - get the scale's quantile bin thresholds.
+* [[quantile.copy|Quantitative-Scales#wiki-quantile_copy]] - create a new scale from an existing scale.
+* [[d3.scale.identity|Quantitative-Scales#wiki-identity]] - construct a linear identity scale.
+* [[identity|Quantitative-Scales#wiki-_identity]] - the identity function.
+* [[identity.invert|Quantitative-Scales#wiki-_identity]] - equivalent to identity; the identity function.
+* [[identity.domain|Quantitative-Scales#wiki-identity_domain]] - get or set the scale's domain and range.
+* [[identity.range|Quantitative-Scales#wiki-identity_domain]] - equivalent to identity.domain.
+* [[identity.ticks|Quantitative-Scales#wiki-identity_ticks]] - get representative values from the domain.
+* [[identity.tickFormat|Quantitative-Scales#wiki-identity_tickFormat]] - get a formatter for displaying tick values.
+* [[identity.copy|Quantitative-Scales#wiki-identity_copy]] - create a new scale from an existing scale.
 
 ### [[Ordinal|Ordinal-Scales#ordinal]]
 * [[d3.scale.category10|Ordinal-Scales#category10]] - 10개의 색상 카테고리로 순차 스케일 생성.
