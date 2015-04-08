@@ -20,7 +20,7 @@ D3는 소위 '모던 브라우저'를 지원한다. 이 말은 일반적으로 I
 최신 버전은 여기서 다운 받는다.
 * <http://d3js.org/d3.v3.zip>
 
-최신 버전을 바로 링크 걸고 싶다면 다름 코드를 복사한다.
+최신 버전을 바로 링크 걸고 싶다면 다음 코드를 복사한다.
 
 ```html
 <script src="http://d3js.org/d3.v3.min.js"></script>
@@ -30,7 +30,7 @@ D3는 소위 '모던 브라우저'를 지원한다. 이 말은 일반적으로 I
 
 <https://github.com/mbostock/d3/zipball/master>
 
-아니면 컴맨드 명령어.
+아니면 커맨드 명령어.
 
 ```bash
 git clone git://github.com/mbostock/d3.git
